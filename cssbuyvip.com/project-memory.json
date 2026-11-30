@@ -286,6 +286,20 @@
       }
     ],
     "languages": "24 UI translations share canonical URLs; no separate language URL sitemaps",
-    "validation": "Child URL union exactly matches all 4786 previous sitemap URLs; submission pending"
+    "validation": "Python syntax, XML, URL uniqueness and exact preservation of all 4786 source URLs passed; build generates both child maps and index; all three live XML files verified",
+    "submission": {
+      "date": "2026-11-30",
+      "google": {
+        "index": "Success; recognized as Sitemap index",
+        "pages": "Success; 15 discovered",
+        "products": "Success; 4771 discovered after one fetch retry"
+      },
+      "bing": {
+        "index": "Submitted; processing",
+        "pages": "Success; 15 discovered",
+        "products": "Submitted; processing"
+      },
+      "note": "Submission/fetch success does not imply page indexing"
+    }
   }
 }
