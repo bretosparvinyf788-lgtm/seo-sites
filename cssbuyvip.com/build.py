@@ -2,6 +2,7 @@ from pathlib import Path
 import json,html,re,hashlib
 from urllib.parse import quote,urlsplit,urlunsplit,parse_qsl,urlencode
 root=Path(__file__).parent/'dist';template=(root/'index.html').read_text();data=json.loads((root/'catalog.json').read_text());origin='https://cssbuyvip.com'
+template=re.sub(r'<link\b(?=[^>]*rel="(?:canonical|alternate)")[^>]*>', '', template)
 config=json.loads((root.parent/'site-config.json').read_text())
 agents=json.loads((root/'platforms.json').read_text())
 def agent_url(a,item):
@@ -60,6 +61,9 @@ app_source=re.sub(r"import\('/visual-search\.js(?:\?[^']*)?'\)","import('/visual
 app_source=re.sub(r'const DATA_VERSIONS=\{[^;]*\};','const DATA_VERSIONS='+json.dumps(versions,separators=(',',':'))+';',app_source)
 (root/'app.js').write_text(app_source)
 experience_version=hashlib.sha256((root/'experience.js').read_bytes()).hexdigest()[:12]
+routing_version=hashlib.sha256((root/'language-routing.js').read_bytes()).hexdigest()[:12]
+template=re.sub(r'<script src="/language-routing\.js[^"]*"></script>', '',template)
+template=template.replace('<script src="/experience.js','<script src="/language-routing.js?v='+routing_version+'"></script><script src="/experience.js')
 template=re.sub(r'src="/experience\.js(?:\?[^"]*)?"', 'src="/experience.js?v='+experience_version+'"',template)
 app_bytes=(root/'app.js').read_bytes();app_version=hashlib.sha256(app_bytes).hexdigest()[:12]
 app_path='assets/app-'+app_version+'.js';(root/app_path).write_bytes(app_bytes)
@@ -93,4 +97,7 @@ for name,group in sitemap_groups.items():
 assert not any('googletagmanager.com' in p.read_text() or 'gtag(' in p.read_text() for p in root.rglob('*.html')),'Preview analytics must stay disabled'
 print('Generated',len(paths),'routes; preview analytics disabled')
 
-(root/'404.html').write_text(template.replace('<div class="loading">Loading the finds…</div>','<section class="hero"><h1>Page not found</h1><a href="/spreadsheet/">Browse the spreadsheet</a></section>'))
+(root/'404.html').write_text(re.sub(r'<main id="app">.*?</main>', '<main id="app"><section class="hero"><h1>Page not found</h1><a href="/spreadsheet/">Browse the spreadsheet</a></section></main>',template,flags=re.S))
+
+from build_languages import build as build_languages
+build_languages()

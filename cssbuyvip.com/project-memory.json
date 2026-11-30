@@ -285,7 +285,7 @@
         "urls": 4771
       }
     ],
-    "languages": "24 UI translations share canonical URLs; no separate language URL sitemaps",
+    "languages": "24 stable language URL sets: English canonical URLs unchanged; other languages use /{language}/ prefixes, localized HTML and navigation",
     "validation": "Python syntax, XML, URL uniqueness and exact preservation of all 4786 source URLs passed; build generates both child maps and index; all three live XML files verified",
     "submission": {
       "date": "2026-11-30",
@@ -301,5 +301,47 @@
       },
       "note": "Submission/fetch success does not imply page indexing"
     }
+  },
+  "language_sitemap_revision": {
+    "date": "2026-11-30",
+    "request": "语言子地图也要提交",
+    "languages": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "nl",
+      "pl",
+      "sv",
+      "da",
+      "no",
+      "fi",
+      "cs",
+      "ro",
+      "hu",
+      "el",
+      "tr",
+      "ru",
+      "uk",
+      "ar",
+      "ja",
+      "ko",
+      "zh-CN",
+      "th"
+    ],
+    "urls_per_map": 4786,
+    "total_language_urls": 114864,
+    "url_scheme": "English unchanged; /fr/, /de/, /zh-CN/, etc. for 23 other languages",
+    "implementation": "Existing Cloudflare Pages project; advanced-mode function handles language-prefixed HTML only, translates pre-rendered source HTML and preserves all product IDs/referrals. Assets and English static pages bypass the function.",
+    "seo": "Self canonical and reciprocal 24-language plus x-default alternates, URL-derived locale, no preference-based redirect; unavailable locales return 503/noindex",
+    "checks": [
+      "Full existing source integrity audit: 4771 products, 4777 source records, 71565 platform URLs; zero failures",
+      "24 XML maps, 4786 unique URLs each, exact route preservation, 26 sitemap index entries",
+      "115 real workerd translated route responses; canonical, alternates, navigation, RTL, referrals; missing routes, redirects and HEAD",
+      "Build repeated successfully without duplicate script/canonical tags"
+    ],
+    "submission": "Pending live verification and Google/Bing individual submission"
   }
 }
