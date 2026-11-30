@@ -342,6 +342,30 @@
       "115 real workerd translated route responses; canonical, alternates, navigation, RTL, referrals; missing routes, redirects and HEAD",
       "Build repeated successfully without duplicate script/canonical tags"
     ],
-    "submission": "Pending live verification and Google/Bing individual submission"
+    "submission": {
+      "date": "2026-11-30",
+      "google": {
+        "submitted": 24,
+        "success": 24,
+        "discovered_per_language": 4786
+      },
+      "bing": {
+        "submitted": 24,
+        "success": 23,
+        "processing": [
+          "ja"
+        ]
+      },
+      "indexes": "Main sitemap index resubmitted to Google and Bing; live index contains all 26 children",
+      "note": "Fetch success does not mean all page URLs are indexed"
+    },
+    "live_validation": {
+      "domain": "https://cssbuyvip.com",
+      "locale_routes": "French home and product; switch French to German preserves item ID and separate currency",
+      "gallery": "Product 7913134209: 38 style images and 4 QC images still render",
+      "pagination": "/de/spreadsheet/?page=2: 48 cards, page 2/100; product URLs keep /de/ prefix",
+      "search": "/de/spreadsheet/?q=7913134209: one exact matching product and language preserved",
+      "metadata": "Self canonical and 25 hreflang entries verified"
+    }
   }
 }
