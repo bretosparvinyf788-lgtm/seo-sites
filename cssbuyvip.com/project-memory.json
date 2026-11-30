@@ -270,5 +270,22 @@
       "actual_upload": "File chooser shoe photo: preview visible120shoe matches48onfirstpage24onpage3;currency switch retains120matchesandpreview"
     }
   },
-  "latest_full_audit": "functional-audit.json.latest_full_regression"
+  "latest_full_audit": "functional-audit.json.latest_full_regression",
+  "sitemap_revision": {
+    "date": "2026-11-30",
+    "request": "Submit child sitemaps",
+    "index": "https://cssbuyvip.com/sitemap.xml",
+    "children": [
+      {
+        "name": "sitemap-pages.xml",
+        "urls": 15
+      },
+      {
+        "name": "sitemap-products.xml",
+        "urls": 4771
+      }
+    ],
+    "languages": "24 UI translations share canonical URLs; no separate language URL sitemaps",
+    "validation": "Child URL union exactly matches all 4786 previous sitemap URLs; submission pending"
+  }
 }

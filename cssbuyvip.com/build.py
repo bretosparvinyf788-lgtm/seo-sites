@@ -83,7 +83,12 @@ for p in data:
  for legacy in p.get('legacyIds',[]):
   alias=root/'product'/legacy/'index.html';alias.parent.mkdir(parents=True,exist_ok=True);alias.write_text((root/'product'/p['id']/'index.html').read_text())
 paths=['','spreadsheet/','categories/','guide/','image-search/']+[f'category/{i}/' for i in range(10)]+['product/'+p['id']+'/' for p in data]
-(root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+origin+'/'+p+'</loc></url>' for p in paths)+'</urlset>')
+# Keep the existing submitted URL as the index and expose both child sitemaps.
+sitemap_groups={'sitemap-pages.xml':[p for p in paths if not p.startswith('product/')],
+                'sitemap-products.xml':[p for p in paths if p.startswith('product/')]}
+for name,group in sitemap_groups.items():
+ (root/name).write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+origin+'/'+p+'</loc></url>' for p in group)+'</urlset>',encoding='utf-8')
+(root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<sitemap><loc>'+origin+'/'+name+'</loc></sitemap>' for name in sitemap_groups)+'</sitemapindex>',encoding='utf-8')
 (root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
 assert not any('googletagmanager.com' in p.read_text() or 'gtag(' in p.read_text() for p in root.rglob('*.html')),'Preview analytics must stay disabled'
 print('Generated',len(paths),'routes; preview analytics disabled')
