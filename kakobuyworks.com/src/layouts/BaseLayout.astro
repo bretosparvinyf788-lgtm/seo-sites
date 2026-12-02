@@ -35,9 +35,10 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || ''
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '';
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} translate="no">
   <head>
     <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />

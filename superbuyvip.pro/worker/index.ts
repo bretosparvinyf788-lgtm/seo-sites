@@ -46,6 +46,18 @@ const worker = {
       }, allowedWidths);
     }
 
+    // The only application route is the homepage. Guides and other public
+    // documents are generated assets; unknown URLs must retain a 404 response.
+    if ((request.method === "GET" || request.method === "HEAD") &&
+        url.pathname !== "/" && !url.pathname.startsWith("/_") &&
+        !url.pathname.startsWith("/api/")) {
+      const asset = await env.ASSETS.fetch(request);
+      if (asset.status !== 404) return asset;
+      const headers = new Headers(asset.headers);
+      headers.set("X-Robots-Tag", "noindex, follow");
+      return new Response(asset.body, { status: 404, headers });
+    }
+
     return handler.fetch(request, env, ctx);
   },
 };
