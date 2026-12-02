@@ -199,7 +199,7 @@ export default {
     if (!contentType.includes('text/html')) return response;
 
     const headers = new Headers(response.headers);
-    headers.set('X-Robots-Tag', 'index, follow');
+    headers.set('X-Robots-Tag', response.status === 404 ? 'noindex, follow' : 'index, follow');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('X-Content-Type-Options', 'nosniff');
 
