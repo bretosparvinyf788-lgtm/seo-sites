@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
     [...staticRoutes, ...categoryRoutes].map((route) => sitemapUrlEntry(lang, route, SITE_LASTMOD))
   );
   urls.push(...languageOrder.flatMap((lang) => guides.map((guide) => sitemapUrlEntry(lang, `guides/${guide.slug}/`, guide.date))));
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`;
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`;
   return new Response(body, {
     headers: {
       'content-type': 'application/xml; charset=utf-8',

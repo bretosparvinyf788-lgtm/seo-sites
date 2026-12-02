@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
     // Keep the static sitemap available if the live source is temporarily unavailable.
   }
 
+  // Child maps retain all localized URLs; reciprocal language links live in page HTML.
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapUrls.map((url) => `<sitemap><loc>${xml(url)}</loc><lastmod>${SITE_LASTMOD}</lastmod></sitemap>`).join('')}</sitemapindex>`;
   return new Response(body, {
     headers: {
