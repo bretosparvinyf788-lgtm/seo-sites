@@ -1,9 +1,13 @@
 import type { APIRoute } from 'astro';
 import { getCategories, getProductPage } from '../lib/source';
 import { SITE, SITE_LASTMOD, xml } from '../lib/sitemap';
+import snapshot from '../data/sitemap-snapshot.json';
 
 export const GET: APIRoute = async () => {
-  let sitemapUrls = [`${SITE}/sitemaps/static.xml`];
+  let sitemapUrls = [
+    `${SITE}/sitemaps/static.xml`,
+    ...Object.keys(snapshot.productPages).map((key) => `${SITE}/sitemaps/category/${key}.xml`)
+  ];
   try {
     const categories = (await getCategories()).filter((category) => category.id !== '1');
     const totals = await Promise.all(categories.map(async (category) => {
@@ -11,13 +15,13 @@ export const GET: APIRoute = async () => {
       return { id: category.id, totalPages: result.totalPages };
     }));
     sitemapUrls = [
-      ...sitemapUrls,
+      `${SITE}/sitemaps/static.xml`,
       ...totals.flatMap(({ id, totalPages }) =>
         Array.from({ length: totalPages }, (_, index) => `${SITE}/sitemaps/category/${id}/${index + 1}.xml`)
       )
     ];
   } catch {
-    // Keep the static sitemap available if the live source is temporarily unavailable.
+    // Keep all verified maps discoverable if the live source is unavailable.
   }
 
   // Child maps retain all localized URLs; reciprocal language links live in page HTML.
