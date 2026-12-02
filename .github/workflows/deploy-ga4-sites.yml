@@ -1,7 +1,7 @@
 name: Deploy GA4-tagged sites
 
-# Deploy superbuyvip.pro automatically when its source changes.
-# Manual runs default to that site only; choose "all" to deploy every Pages site too.
+# Cloudflare native Git integration publishes superbuyvip.pro as Pages.
+# Verify its output here; manual "all" retains the legacy multi-site Pages task.
 on:
   workflow_dispatch:
     inputs:
@@ -119,12 +119,9 @@ jobs:
 
   deploy-superbuyvip-pro:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.target == 'superbuyvip-pro' || inputs.target == 'all'))
-    name: Deploy superbuyvip.pro Worker
+    name: Verify superbuyvip.pro Pages package
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -136,11 +133,10 @@ jobs:
           cache: npm
           cache-dependency-path: superbuyvip.pro/package-lock.json
 
-      - name: Build and deploy Worker
+      - name: Build and verify Pages output
         working-directory: superbuyvip.pro
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN"
-          test -n "$CLOUDFLARE_ACCOUNT_ID"
           npm ci
           npm run build
-          npx wrangler deploy --config wrangler.jsonc
+          npm run pages:package
+          npm run test:pages

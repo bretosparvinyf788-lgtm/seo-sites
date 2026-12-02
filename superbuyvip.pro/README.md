@@ -27,25 +27,18 @@ npm test
 
 The deployable Worker is written to `dist/server/index.js`; static assets are written to `dist/client`.
 
-## Deploy to Cloudflare Workers
+## Production: existing Git-connected Cloudflare Pages project
 
-```bash
-npm ci
-npx wrangler login
-npm run deploy
-```
+The formal domain uses the `superbuyvip-pro` Pages project in the existing Cloudflare account. Keep that project and its custom-domain binding.
 
-The included `wrangler.jsonc` publishes the server Worker and its static assets. After the first deployment, add `superbuyvip.pro` as a custom domain in Cloudflare and configure the DNS record Cloudflare requests.
+- Repository: `bretosparvinyf788-lgtm/seo-sites`, branch `main`
+- Root directory: `superbuyvip.pro`
+- Build command: `npm ci && npm run build && npm run pages:package`
+- Output directory: `pages-dist`
 
-## Deploy from GitHub
+`pages:package` copies the standalone homepage, guide and product assets, SEO files, public verification file **and `public/404.html`**. The error document is required: without it, Pages treats the static site as an SPA and returns the homepage with status 200 for missing URLs. A successful homepage build alone does not prove that the error page was published.
 
-1. Create a repository and upload the contents of this package at the repository root.
-2. In Cloudflare Workers & Pages, choose **Create application → Import a repository**.
-3. Use `npm ci && npm run build` as the build command.
-4. Use `npx wrangler deploy --config wrangler.jsonc` as the deploy command when your Cloudflare workflow asks for it.
-5. Store `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as protected repository or platform secrets if automated deployment requires them.
-
-Do not commit passwords, API tokens, account IDs or `.env` files.
+Validate packaging with `npm run test:pages`. Native Cloudflare Git integration publishes the production build; the separate Worker configuration is for optional Worker development and is not the formal Pages publish path. Production Pages does not require adding Cloudflare API credentials to the repository.
 
 ## Google Search Console
 
