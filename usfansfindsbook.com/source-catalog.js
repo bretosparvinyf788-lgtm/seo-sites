@@ -129,6 +129,10 @@ export async function serveLivePage(request,env,ctx){
   return request.method==='HEAD'?new Response(null,{headers:responseHTML('').headers}):responseHTML(html);
  }catch(error){
   console.error(JSON.stringify({event:'source_catalog_error',path:u.pathname,message:String(error.message)}));
+  if(detail){
+   const cached=await env.ASSETS.fetch(request);
+   if(cached.ok)return cached;
+  }
   const body=`<section class="section empty"><h1>${escapeHTML(t.sourceError)}</h1><p>${escapeHTML(t.explorer.storageError)}</p><a class="secondary" href="${escapeHTML(u.pathname+u.search)}">${escapeHTML(t.explorer.retry)}</a></section>`;
   return responseHTML(html.replace(/<main id="main">[\s\S]*?<\/main>/,`<main id="main">${body}</main>`),503);
  }

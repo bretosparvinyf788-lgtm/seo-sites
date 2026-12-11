@@ -25,6 +25,7 @@ def product(p,t,l):
  return f'<article class="product" data-id="{p["id"]}" data-category="{p["category"]}" data-cost="{p["price"]}" data-qc="{int(bool(p.get("qc_images")))}"><div class="product-img"><a href="{url(l,"products/"+p["id"]+"/")}"><img src="{p["image"]}" alt="{e(name(p,l))}" loading="lazy" width="360" height="360"></a>{savebutton(p,t)}</div><div class="card-copy"><div class="product-meta"><span>{t["cats"][cats.index(p["category"])]}</span><span class="qc-count">{"QC · "+str(len(p.get("qc_images",[]))) if p.get("qc_images") else ""}</span></div><h3><a href="{url(l,"products/"+p["id"]+"/")}">{e(name(p,l))}</a></h3><strong data-price="{p["price"]}">${p["price"]:.2f}</strong></div></article>'
 HOME=json.loads((R/'home-featured.json').read_text()) if (R/'home-featured.json').exists() else P[:10]
 HOME_DISPLAY=HOME+P[10:]
+DETAIL_PRODUCTS={p["id"]:p for p in [*P,*HOME]}.values()
 def explorer(t,l):
  w=t['explorer']
  return f'''<section class="explorer" id="discover"><div class="view-tabs" aria-label="{e(w['explore'])}"><button data-view="discover" aria-pressed="true" class="active">{w['explore']}</button><button data-view="saved" aria-pressed="false">{w['saved']} <span data-saved-count>0</span></button><button data-view="recent" aria-pressed="false">{w['recent']}</button></div><div role="navigation" class="category-rail" aria-label="{e(w['allCategories'])}"><a class="active" href="{url(l,'spreadsheet/')}">{w['allCategories']}</a>{''.join(f'<a href="{url(l,"categories/"+cat+"/")}">{icons[i]}{t["cats"][i]}</a>' for i,cat in enumerate(cats))}</div><div class="filter-tools"><label>{w['sortLabel']}<select id="exploreSort">{''.join(f'<option value="{i}">{x}</option>' for i,x in enumerate(t['sort']))}</select></label><button class="reset-filters" id="resetFilters">{w['reset']}</button></div><div class="result-heading"><p id="resultCount" role="status">{w['results'].format(shown=10,total=len(HOME_DISPLAY))}</p><button id="clearRecent" hidden>{w['clearRecent']}</button></div><div class="list-state" id="listState" hidden><p id="listStateText"></p><button class="secondary" id="retryList" hidden>{w['retry']}</button><button class="secondary" id="backDiscover" hidden>{w['browseAgain']}</button></div><div class="product-grid explore-grid" id="exploreGrid">{''.join(product(p,t,l).replace('<article ', '<article hidden ' if i>=10 else '<article ',1) for i,p in enumerate(HOME_DISPLAY))}</div><div class="load-more"><a class="secondary" id="browseAll" href="{url(l,'spreadsheet/')}">{t['all']}</a><button class="secondary" id="loadMore" hidden>{w['more']}</button><p>{t['priceNote']}</p></div><p class="storage-note" id="storageNote" hidden>{w['storageNote']}</p><noscript><p><a href="{url(l,'spreadsheet/')}">{t['all']}</a></p></noscript></section>'''
@@ -116,11 +117,12 @@ def shell(body,t,l,path,title,desc,schema=None):
 def write(l,path,body,title,desc,schema=None):
  if not SHOW_GUIDES and path.startswith("guides/"): return
  d=D/url(l,path).lstrip('/');d.mkdir(parents=True,exist_ok=True);(d/'index.html').write_text(shell(body,C[l],l,path,title,desc,schema))
+detail_ids={p['id'] for p in DETAIL_PRODUCTS}
 for l,t in C.items():
  product_dir=D/url(l,'products/').lstrip('/')
  if product_dir.exists():
   for old in product_dir.iterdir():
-   if old.is_dir() and old.name not in {p['id'] for p in P}: shutil.rmtree(old)
+   if old.is_dir() and old.name not in detail_ids: shutil.rmtree(old)
  if not SHOW_GUIDES:
   old_guides=D/url(l,"guides/").lstrip("/")
   if old_guides.exists(): shutil.rmtree(old_guides)
@@ -150,7 +152,7 @@ for l,t in C.items():
  for i,slug in enumerate(slugs):
   b=t['articleBodies'][i];body=f'<article class="article"><a class="text-link" href="{url(l,"guides/")}">{t["nav"][3]}</a><div class="kicker">{t["articleKickers"][i]} · 2026-10-05</div><h1>{t["articleTitles"][i]}</h1><div class="guide-art art-{i}"><span class="art-number">0{i+1}</span><span class="art-symbol">{["↗","⊙","▱"][i]}</span><span class="art-label">FINDSBOOK / NOTES</span></div><div class="article-body">'+''.join(f'<h2>{b[j]}</h2><p>{b[j+1]}</p>' for j in range(0,len(b),2))+f'</div></article><section class="section more-guides">{guidecards(t,l)}</section>'
   write(l,'guides/'+slug+'/',body,t['articleTitles'][i],b[1],{'@context':'https://schema.org','@type':'Article','headline':t['articleTitles'][i],'datePublished':'2026-10-05','inLanguage':l,'author':{'@type':'Organization','name':'USFans Findsbook'},'publisher':{'@type':'Organization','name':'USFans Findsbook'}})
- for p in P:
+ for p in DETAIL_PRODUCTS:
   trail=[(t["nav"][2],url(l,"categories/")),(t["cats"][cats.index(p["category"])],url(l,"categories/"+p["category"]+"/")),(name(p,l),None)]
   imgs=p['images'];body=f'<section class="section detail-page" data-current-product="{p["id"]}">{breadcrumbs(t,l,trail)}<div class="detail-grid"><div><div class="main-photo"><button class="main-image-zoom" data-zoom="{p["image"]}" aria-label="{t["viewImage"]}"><img id="mainPhoto" src="{p["image"]}" alt="{e(name(p,l))}"></button></div><div class="thumbnails"><button data-image="{p["image"]}"><img src="{p["image"]}" alt="1"></button>'+''.join(f'<button data-image="{e(x)}"><img src="{e(x)}" alt="{j+2}" loading="lazy"></button>' for j,x in enumerate(imgs[1:]))+f'</div></div><div class="detail-copy"><div class="detail-save">{savebutton(p,t)}<span>{t["explorer"]["saved"]}</span></div><div class="kicker">{t["cats"][cats.index(p["category"])]}</div><h1>{e(name(p,l))}</h1><p class="detail-price" data-price="{p["price"]}">${p["price"]:.2f}</p><p class="fine">{t["price"]} · {p['recorded_at']}</p><p>{t["priceNote"]}</p><p class="source-id">{t["itemId"]}: <strong>{p.get("item_id", "")}</strong></p>'
   if p['buy']:body+=f'<a class="button wide" href="{e(p["buy"])}" target="_blank" rel="sponsored noopener">{t["buy"]}</a>'

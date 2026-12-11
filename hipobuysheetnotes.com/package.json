@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
-    "build": "node scripts/embed-page.mjs && astro build && node scripts/package-pages.mjs",
+    "build": "npm run build:pages",
     "build:pages": "node scripts/build-pages.mjs",
     "preview": "astro preview --host 0.0.0.0",
     "deploy": "npm run build && wrangler pages deploy dist --project-name hipobuysheetnotes-com",

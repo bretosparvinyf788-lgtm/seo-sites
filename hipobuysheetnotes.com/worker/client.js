@@ -1,4 +1,4 @@
-  const pathname=location.pathname;
+  const pathname=location.pathname.replace(/\/+$/, '')||'/';
   const categoryMatch=pathname.match(/^\/category\/(\d+)\/?$/);
   const detailMatch=pathname.match(/^\/product\/([1-9]\d{0,9})\/?$/);
   const route=pathname==='/categories'?'categories':pathname==='/products'?'products':categoryMatch?'category':detailMatch?'detail':'home';

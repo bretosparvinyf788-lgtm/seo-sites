@@ -66,7 +66,20 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
         const r=await app.fetch(new Request(api),env,context);
         if(r.status!==200)throw new Error('Static API snapshot failed: '+api+' '+r.status);
         api.searchParams.sort();const key=api.pathname+(api.search?'?'+api.searchParams:'');
-        const data=JSON.stringify({[key]:await r.json()}).replaceAll('<','\\u003c');
+        const snapshot=await r.json();
+        if(pathname==='/'||pathname==='/products'||category){
+          // Client-rendered cards get their routes from this snapshot.
+          for(const item of snapshot.products){
+            const id=String(item.id);
+            if(!/^[1-9]\d{0,9}$/.test(id))throw new Error('Invalid catalog product ID: '+id);
+            const route='/product/'+id;
+            if(!products.has(route)){
+              products.add(route);
+              queue.push(route);
+            }
+          }
+        }
+        const data=JSON.stringify({[key]:snapshot}).replaceAll('<','\\u003c');
         html=html.replace('<head>','<head><script>window.__STATIC_API__='+data+'</script>');
       }
       const file=safeFile(pathname);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,html);count++;
