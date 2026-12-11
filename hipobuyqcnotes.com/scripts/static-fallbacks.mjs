@@ -32,14 +32,17 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
   for(const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)){
     const url=new URL(decode(m[1]));if(url.origin===origin)paths.add(url.pathname);
   }
-  const queue=[...paths];const products=new Set(queue.filter(p=>/^\/products?\/\d+\/?$/.test(p)));
+  const queue=[...paths];
+  const products=new Set(queue.filter(p=>/^\/products?\/\d+\/?$/.test(p)));
+  // These detail URLs were already published on the homepage before the catalog changed.
+  const previousHomeRoutes=[4437,4438,4439,4440,4441,4442,4443,4444,4445,4446].map(id=>'/product/'+id);
   const assets=new Set(['/style.css','/client.js','/logo.png','/favicon.png']);
   let count=0;
   try{
-    for(let i=0;i<queue.length;i++){
-      const pathname=queue[i];
-      if(pathname.includes('..')||pathname.startsWith('/api/')||pathname==='/saved')continue;
+    const processPage=async (pathname,previousHome=false)=>{
+      if(pathname.includes('..')||pathname.startsWith('/api/')||pathname==='/saved')return;
       const response=await fetchPage(pathname);
+      if(previousHome&&[404,503].includes(response.status))return;
       if(response.status!==200)throw new Error('Static page failed: '+origin+pathname+' '+response.status);
       if(!response.headers.get('content-type')?.includes('text/html'))throw new Error('Expected HTML: '+pathname);
       let html=await response.text();
@@ -64,6 +67,7 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
         if(category)api.searchParams.set('category',category[1]);
         if(product){api.pathname='/api/detail';api.searchParams.set('id',product[1]);}
         const r=await app.fetch(new Request(api),env,context);
+        if(previousHome&&[404,502].includes(r.status))return;
         if(r.status!==200)throw new Error('Static API snapshot failed: '+api+' '+r.status);
         api.searchParams.sort();const key=api.pathname+(api.search?'?'+api.searchParams:'');
         const snapshot=await r.json();
@@ -83,6 +87,10 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
         html=html.replace('<head>','<head><script>window.__STATIC_API__='+data+'</script>');
       }
       const file=safeFile(pathname);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,html);count++;
+    };
+    for(let i=0;i<queue.length;i++)await processPage(queue[i]);
+    for(const pathname of previousHomeRoutes){
+      if(!products.has(pathname))await processPage(pathname,true);
     }
     let assetCount=0;
     for(const pathname of assets){
