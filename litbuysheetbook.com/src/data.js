@@ -95,6 +95,8 @@ function parseSellerGallery(html,itemId){
  return {itemId,images,styles};
 }
 async function sellerGallery(p){
+ const verified=VERIFIED_SELLER_MEDIA[p.itemId];
+ if(verified?.images.length)return {itemId:p.itemId,...verified};
  if(!p.buy||!/^https:\/\/litbuy\.com\/product\/2\/\d+\?/.test(p.buy)||!p.itemId)throw Error('No verified seller ID');
  const url='https://weidian.com/item.html?itemID='+p.itemId;
  return parseSellerGallery(await readSource(url),p.itemId);

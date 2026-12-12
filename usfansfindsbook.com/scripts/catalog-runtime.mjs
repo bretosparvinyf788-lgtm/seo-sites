@@ -6,12 +6,15 @@ export async function runtimeSource(){
  for(const [lang,t] of Object.entries(content)){const [page,previous,next,sourceError]=pages[lang];const keys=['nav','cats','explorer','priceNote','itemId','buy','copy','copied','check','checks','qc','qcNote','noqc','photos','viewImage','empty'];locales[lang]=Object.fromEntries(keys.map(key=>[key,t[key]]));locales[lang].pagination={page,previous,next};locales[lang].sourceError=sourceError;locales[lang].referenceNote=t.articleBodies[1][1];}
  for(const [lang,[qcReference,sellerUnavailable]] of Object.entries(galleryCopy)){Object.assign(locales[lang],{qcReference,sellerUnavailable});}
  const featured=Object.fromEntries(products.map(p=>[p.id,{titles:p.titles,qc_images:p.qc_images||[]}]));
- return `export const runtimeData=${JSON.stringify({locales,featured})};\n`;
+ const sellerMedia=JSON.parse(await readFile(new URL('../../shared-product-media/seller.json',import.meta.url),'utf8'));
+ const covers=JSON.parse(await readFile(new URL('../../shared-product-media/covers.json',import.meta.url),'utf8'));
+ return `export const runtimeData=${JSON.stringify({locales,featured,sellerMedia,covers})};\n`;
 }
 export async function bundledWorker(){
  const products=JSON.parse(await readFile('catalog.json','utf8'));
  const data=(await runtimeSource()).replace('export const runtimeData','const runtimeData');
- const catalog=(await readFile('source-catalog.js','utf8')).replace(/^import .*;\n/,'').replace(/\bexport /g,'');
+ const catalog=(await readFile('source-catalog.js','utf8')).replace(/^import .*;\n/gm,'').replace(/\bexport /g,'');
  const worker=(await readFile('worker.js','utf8')).replace("import {productIds} from './product-ids.js';",`const productIds=${JSON.stringify(products.map(p=>p.id))};`).replace("import {serveLivePage,serveSavedProducts,validProductId,getLiveProduct} from './source-catalog.js';",'');
- return data+catalog+'\n'+worker;
+ const cover=(await readFile(new URL('../../shared-product-media/cover.js',import.meta.url),'utf8')).replace('export default ','');
+ return cover+'\n'+data+catalog+'\n'+worker;
 }

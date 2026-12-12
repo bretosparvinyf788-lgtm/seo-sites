@@ -1,4 +1,7 @@
-export type Product = { id: string; title: string; originalTitle: string; image: string; price: number; category: number; sourceUrl: string; gallery?: string[]; qc?: string[]; buy?: string; marketplaceUrl?: string; sourceReferences?: string[]; gallerySource?: 'weidian' };
+import verifiedMainCover from '../../shared-product-media/cover.js';
+import coverSnapshot from '../../shared-product-media/covers.json' with { type: 'json' };
+import sellerPhotoSnapshot from '../../shared-product-media/seller.json' with { type: 'json' };
+export type Product = { id: string; title: string; originalTitle: string; image: string; price: number; category: number; sourceUrl: string; gallery?: string[]; styles?: string[]; qc?: string[]; buy?: string; marketplaceUrl?: string; sourceReferences?: string[]; gallerySource?: 'weidian' };
 export const SOURCE = 'https://www.kakobuymake.com';
 export const REGISTER = 'https://usfans.com/register?ref=T2JMMC';
 export const SITE = 'https://usfansparcelguide.com';
@@ -143,13 +146,26 @@ const RECENT_DETAILS:Record<string,Product>={
   "4988": {"id":"4988","originalTitle":"Chrome Hearts Cross Print Zip Hoodie","title":"Chrome Hearts Cross Print Zip Hoodie Zip-up hoodie","image":"https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163340H7.jpg","price":21.55,"category":5,"gallery":[],"sourceReferences":["https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163340H7.jpg","https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163341B9.jpg","https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163341N4.jpg","https://www.kakobuymake.com/uploads/allimg/20261210/1-2612101633424A.jpg"],"qc":[],"buy":"https://www.usfans.com/product/3/7929873592?ref=T2JMMC","marketplaceUrl":"https://weidian.com/item.html?itemID=7929873592","sourceUrl":"https://www.kakobuymake.com/?m=home&c=View&a=index&aid=4988"}
 };
 
+export function productCover(product:Product){return verifiedMainCover(coverSnapshot,product.id,product.image);}
+function verifiedSellerPhotoSet(product:Product){
+ if(!product.marketplaceUrl)return null;
+ const itemId=new URL(product.marketplaceUrl).searchParams.get('itemID');
+ const entries:Record<string,{images:string[];styles:string[]}>=sellerPhotoSnapshot;
+ return itemId&&Object.hasOwn(entries,itemId)?entries[itemId]:null;
+}
+function withVerifiedSellerPhotos(product:Product):Product{
+ const media=verifiedSellerPhotoSet(product);
+ if(!media?.images.length)return product;
+ return {...product,gallery:media.images,styles:media.styles,gallerySource:'weidian'};
+}
 export async function getProduct(id:string) {
  if(!/^[1-9]\d{0,9}$/.test(id))throw new Error('Invalid product');
  const backup=Object.hasOwn(RECENT_DETAILS,id)?RECENT_DETAILS[id]:undefined;
- if(typeof process!=='undefined'&&process.env.USFANS_STATIC_EXPORT==='1'&&backup)return backup;
+ if(typeof process!=='undefined'&&process.env.USFANS_STATIC_EXPORT==='1'&&backup)return withVerifiedSellerPhotos(backup);
  let product;
  try{product=parseDetail(await readSource(`${SOURCE}/?m=home&c=View&a=index&aid=${id}`,4500),id);}
- catch(error){if(backup)return backup;throw error;}
+ catch(error){if(backup)return withVerifiedSellerPhotos(backup);throw error;}
+ if(verifiedSellerPhotoSet(product)?.images.length)return withVerifiedSellerPhotos(product);
  if(product.marketplaceUrl){const itemId=new URL(product.marketplaceUrl).searchParams.get('itemID')!;
   try{const photos=parseWeidianGallery(await readSource(product.marketplaceUrl),itemId);if(photos.length){product.gallery=photos;product.gallerySource='weidian';}}catch{}
  }

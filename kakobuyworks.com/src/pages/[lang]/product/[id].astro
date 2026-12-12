@@ -1,4 +1,5 @@
 ---
+import sellerPhotoSnapshot from '../../../../../shared-product-media/seller.json';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getProduct, SourceNotFoundError } from '../../../lib/source';
 import { getCopy, getQcCopy, isLang } from '../../../lib/i18n';
@@ -24,11 +25,17 @@ try {
 if (!product) return new Response(copy.product.unavailable, { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 const title = clampMeta(`${product.title} | Kakobuy`, 60);
 const description = clampMeta(`${product.title}. ${product.priceLabel}. ${copy.product.currentNotice} ${qc.body}`, 155);
+const sellerPhotoEntries: Record<string,{images:string[];styles:string[]}> = sellerPhotoSnapshot;
+const sellerPhotos = product.marketplaceId && Object.hasOwn(sellerPhotoEntries,product.marketplaceId)
+  ? sellerPhotoEntries[product.marketplaceId] : null;
+const carousel = sellerPhotos?.images.length ? sellerPhotos.images : product.gallery.slice(0,1);
+const referencePhotos = product.gallery.filter(image=>image!==product.image);
+const styleTitle = lang.startsWith('zh') ? '款式图' : 'Style photos';
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: product.title,
-  image: product.gallery,
+  image: carousel,
   category: product.category,
   offers: product.price ? { '@type': 'Offer', priceCurrency: 'USD', price: product.price, url: product.kakobuyUrl } : undefined
 };
@@ -38,9 +45,9 @@ const structuredData = {
     <div class="shell"><a class="detail-back" href={`/${lang}/spreadsheet/`}>← {copy.nav.spreadsheet}</a></div>
     <div class="shell product-detail-grid">
       <div>
-        <div class="gallery-main"><img id="main-product-image" src={product.gallery[0]} alt={product.title} referrerpolicy="no-referrer" /></div>
-        {product.gallery.length > 1 && <div class="gallery-thumbs" aria-label={copy.product.gallery}>
-          {product.gallery.map((image, index) => <button class:list={{ active: index === 0 }} type="button" data-image={image} aria-label={`${copy.product.gallery} ${index + 1}`}><img src={image} alt="" loading="lazy" referrerpolicy="no-referrer" /></button>)}
+        <div class="gallery-main"><img id="main-product-image" src={carousel[0]} alt={product.title} referrerpolicy="no-referrer" /></div>
+        {carousel.length > 1 && <div class="gallery-thumbs" aria-label={copy.product.gallery}>
+          {carousel.map((image, index) => <button class:list={{ active: index === 0 }} type="button" data-image={image} aria-label={`${copy.product.gallery} ${index + 1}`}><img src={image} alt="" loading="lazy" referrerpolicy="no-referrer" /></button>)}
         </div>}
       </div>
       <div class="product-details">
@@ -67,13 +74,19 @@ const structuredData = {
         <p class="detail-source">{copy.product.sourceRecord}: {product.id}{product.marketplaceId ? ` · ${product.marketplaceId}` : ''}</p>
       </div>
     </div>
+    {sellerPhotos?.styles.length ? <section class="shell product-styles">
+      <h2>{styleTitle}</h2>
+      <div class="qc-photo-grid">{sellerPhotos.styles.map((image,index)=>
+        <a href={image} target="_blank" rel="noopener noreferrer"><img src={image} alt={styleTitle+' '+(index+1)} loading="lazy" /></a>
+      )}</div>
+    </section> : null}
     <section class="shell qc-reference">
       <div class="qc-reference-head">
-        <div><span class="section-kicker">{copy.product.gallery}</span><h2>{qc.title}</h2><p>{qc.body}</p></div>
-        <strong>{product.gallery.length} {qc.photos}</strong>
+        <div><span class="section-kicker">{copy.product.gallery}</span><h2>{referencePhotos.length ? (lang.startsWith('zh') ? '主站参考图' : 'Main site reference photos') : qc.title}</h2><p>{qc.body}</p></div>
+        <strong>{referencePhotos.length} {qc.photos}</strong>
       </div>
       <div class="qc-photo-grid">
-        {product.gallery.map((image, index) => <img src={image} alt={`${product.title} — QC reference ${index + 1}`} loading="lazy" referrerpolicy="no-referrer" />)}
+        {referencePhotos.map((image, index) => <img src={image} alt={`${product.title} — ${index + 1}`} loading="lazy" referrerpolicy="no-referrer" />)}
       </div>
     </section>
   </section>
