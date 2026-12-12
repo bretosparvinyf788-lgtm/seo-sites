@@ -11,7 +11,7 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
   const responses=new Map();
   globalThis.fetch=async (input,options)=>{
     const url=String(input instanceof Request?input.url:input);
-    if(!url.startsWith('https://kakobuymake.com/'))return nativeFetch(input,options);
+    if(!/^https:\/\/(?:www\.)?kakobuymake\.com\//.test(url))return nativeFetch(input,options);
     if(!responses.has(url))responses.set(url,nativeFetch(input,options).then(async r=>({body:await r.arrayBuffer(),status:r.status,headers:[...r.headers]})));
     const r=await responses.get(url);return new Response(r.body.slice(0),r);
   };
