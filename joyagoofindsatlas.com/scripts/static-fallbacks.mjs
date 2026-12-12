@@ -40,6 +40,10 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
       const pathname=queue[i];
       if(pathname.includes('..')||pathname.startsWith('/api/')||pathname==='/saved')continue;
       const response=await fetchPage(pathname);
+      if(response.status===503&&/^\/product\/[1-9]\d{0,9}$/.test(pathname)){
+        console.warn('Historical product unavailable during static export: '+pathname);
+        continue;
+      }
       if(response.status!==200)throw new Error('Static page failed: '+origin+pathname+' '+response.status);
       if(!response.headers.get('content-type')?.includes('text/html'))throw new Error('Expected HTML: '+pathname);
       let html=await response.text();
