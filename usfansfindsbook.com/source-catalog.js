@@ -1,5 +1,4 @@
-import verifiedMainCover from '../shared-product-media/cover.js';
-import {runtimeData} from './catalog-runtime-data.js';
+import {catalogSnapshotPage,catalogSnapshotProduct,runtimeData,verifiedMainCover} from './catalog-runtime-data.js';
 
 export const sourceOrigin='https://www.kakobuymake.com';
 export const categorySlugs=['shoes','shirts','clothing','hoodies','pants','belts','bags','perfume','electronics','other'];
@@ -50,58 +49,6 @@ async function readSource(url,ctx,timeout=18000){
  if(cache){const put=cache.put(key,new Response(text,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300'}})).catch(()=>{});if(ctx)ctx.waitUntil(put);else await put;}
  return text;
 }
-const RECENT_PRODUCTS=[
-  {"id": "5037", "original_title": "Logo Shorts Collection", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-26121111314D42.jpg", "price": 35.78, "category": "pants"},
-  {"id": "5036", "original_title": "Straight Leg Jeans Collection", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-261211113125547.jpg", "price": 37.28, "category": "pants"},
-  {"id": "5035", "original_title": "Printed Short Sleeve Shirt", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-261211113114596.jpg", "price": 44.77, "category": "clothing"},
-  {"id": "5034", "original_title": "Brown Turtleneck Knit Sweater", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-261211113103196.jpg", "price": 65.58, "category": "clothing"},
-  {"id": "5033", "original_title": "Navy Crewneck Top", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-261211113040124.jpg", "price": 53.75, "category": "clothing"},
-  {"id": "5032", "original_title": "Long Sleeve Crewneck Top", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-2612111130295J.jpg", "price": 32.79, "category": "clothing"},
-  {"id": "5031", "original_title": "Long Sleeve Collared Top Collection", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-26121111301I08.jpg", "price": 55.25, "category": "clothing"},
-  {"id": "5030", "original_title": "Polo Pony Outerwear and Knitwear Collection", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-261211112K5O9.jpg", "price": 13.62, "category": "clothing"},
-  {"id": "5029", "original_title": "Branch Camo Wide Leg Jeans", "image": "https://kakobuymake.com/uploads/allimg/20261211/1-261211112325130.jpg", "price": 32.94, "category": "pants"},
-  {"id": "5028", "original_title": "Supreme Satin Logo Hoodie and Jogger Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101J011604.jpg", "price": 43.32, "category": "hoodies"},
-  {"id": "5027", "original_title": "Dior Logo Patch Denim Jeans", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101I942O5.jpg", "price": 40.17, "category": "pants"},
-  {"id": "5026", "original_title": "Half Zip Knit Sweater", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101I92VY.jpg", "price": 64.45, "category": "clothing"},
-  {"id": "5025", "original_title": "Adidas x Brain Dead V Neck Jersey", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101I914S6.jpg", "price": 37.32, "category": "shirts"},
-  {"id": "5024", "original_title": "Acne Studios Cropped Work Jacket", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101I53V64.jpg", "price": 44.82, "category": "clothing"},
-  {"id": "5023", "original_title": "Air Jordan 1 High and Low Sneaker Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101I344430.jpg", "price": 46.47, "category": "shoes"},
-  {"id": "5022", "original_title": "Contrast Stripe Cable Knit V Neck Sweater", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101I019143.jpg", "price": 41.82, "category": "clothing"},
-  {"id": "5021", "original_title": "Stainless Steel Link Bracelet", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H5521X.jpg", "price": 6.0, "category": "other"},
-  {"id": "5020", "original_title": "Lacoste Crocodile Chain Bracelet", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H532b8.jpg", "price": 20.23, "category": "other"},
-  {"id": "5019", "original_title": "Stainless Steel Link Bracelet Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H516413.jpg", "price": 16.49, "category": "other"},
-  {"id": "5018", "original_title": "Crystal Set Quartz Watch Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H459624.jpg", "price": 34.48, "category": "other"},
-  {"id": "5017", "original_title": "Submariner Style Stainless Steel Watch", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H436348.jpg", "price": 34.23, "category": "other"},
-  {"id": "5016", "original_title": "Shark Print Backpack Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H422G9.jpg", "price": 27.13, "category": "bags"},
-  {"id": "5015", "original_title": "Monogram Saddle Crossbody Bag", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H40M30.jpg", "price": 28.15, "category": "bags"},
-  {"id": "5014", "original_title": "Shark Graphic Backpack Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H3464N.jpg", "price": 26.12, "category": "bags"},
-  {"id": "5013", "original_title": "Backpack and Crossbody Bag Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H332N6.jpg", "price": 27.61, "category": "bags"},
-  {"id": "5012", "original_title": "Nike Elite Backpack Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H319326.jpg", "price": 25.51, "category": "bags"},
-  {"id": "5011", "original_title": "Nike NOCTA Tech Fleece Shorts", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H2562G.jpg", "price": 16.49, "category": "pants"},
-  {"id": "5010", "original_title": "Script Logo Embroidered Shorts", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H242130.jpg", "price": 26.83, "category": "pants"},
-  {"id": "5009", "original_title": "Script Logo Cotton Shorts", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H22N21.jpg", "price": 26.23, "category": "pants"},
-  {"id": "5008", "original_title": "Quick Dry Sports T-Shirt and Shorts Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H202414.jpg", "price": 6.03, "category": "clothing"},
-  {"id": "5007", "original_title": "Jordan Diamond Mesh Basketball Shorts", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H14G61.jpg", "price": 11.78, "category": "pants"},
-  {"id": "5006", "original_title": "Washed Wide Leg Flared Jeans", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H1331J.jpg", "price": 24.08, "category": "pants"},
-  {"id": "5005", "original_title": "Distressed Stretch Denim Jeans Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H1115U.jpg", "price": 24.9, "category": "pants"},
-  {"id": "5004", "original_title": "Corteiz Alcatraz Zip Hoodie and Jogger Set", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H05Tc.jpg", "price": 20.24, "category": "hoodies"},
-  {"id": "5003", "original_title": "Sp5der Graphic Hoodie Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H045455.jpg", "price": 20.05, "category": "hoodies"},
-  {"id": "5002", "original_title": "Polo Pony Zip Hoodie and Jogger Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H021107.jpg", "price": 29.83, "category": "clothing"},
-  {"id": "5001", "original_title": "Relaxed Sweatshirt and Jogger Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101H00A55.jpg", "price": 25.48, "category": "clothing"},
-  {"id": "5000", "original_title": "Reflective Zip Tracksuit Set", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101G9461O.jpg", "price": 32.19, "category": "clothing"},
-  {"id": "4999", "original_title": "Zip Hoodie and Jogger Set Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101G920194.jpg", "price": 29.08, "category": "hoodies"},
-  {"id": "4998", "original_title": "National Team Football Jersey Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101GZC40.jpg", "price": 26.23, "category": "shirts"},
-  {"id": "4997", "original_title": "Burberry Check Lined Zip Hoodie", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101GU2B5.jpg", "price": 39.57, "category": "hoodies"},
-  {"id": "4996", "original_title": "Essentials Hoodie and Shorts Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101GR34R.jpg", "price": 19.74, "category": "clothing"},
-  {"id": "4995", "original_title": "Wide Leg Fleece Jogger Pants", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101GP94Q.jpg", "price": 25.45, "category": "pants"},
-  {"id": "4994", "original_title": "BAPE Kids Graphic T-Shirt Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101GK5911.jpg", "price": 20.05, "category": "shirts"},
-  {"id": "4993", "original_title": "Long Sleeve Graphic T-Shirt Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101GI3Y1.jpg", "price": 23.05, "category": "shirts"},
-  {"id": "4992", "original_title": "BAPE Graphic T-Shirt Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101G625262.jpg", "price": 22.4, "category": "shirts"},
-  {"id": "4991", "original_title": "Embroidered Jeans and Tops Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101G601348.jpg", "price": 23.68, "category": "clothing"},
-  {"id": "4990", "original_title": "Supreme Graphic Hoodie and Sweatshirt Collection", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101G53O39.jpg", "price": 35.22, "category": "hoodies"},
-  {"id": "4989", "original_title": "Stone Island Sleeve Badge Crewneck Sweatshirt", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-2612101634149B.jpg", "price": 5.06, "category": "clothing"},
-  {"id": "4988", "original_title": "Chrome Hearts Cross Print Zip Hoodie", "image": "https://kakobuymake.com/uploads/allimg/20261210/1-261210163340H7.jpg", "price": 21.55, "category": "hoodies"}
-];
 
 export async function getLiveCatalog(category,page=1,sort='0',ctx){
  const u=new URL(sourceOrigin);u.searchParams.set('m','home');u.searchParams.set('c','Lists');u.searchParams.set('a','index');u.searchParams.set('tid',String(category?categorySlugs.indexOf(category)+2:1));u.searchParams.set('page',String(page));
@@ -111,10 +58,8 @@ export async function getLiveCatalog(category,page=1,sort='0',ctx){
   if(!data.products.length)throw Error('No products');
   return data;
  }catch(error){
-  if(page!==1)throw error;
-  const products=RECENT_PRODUCTS.filter(item=>!category||item.category===category);
-  if(sort!=='0')products.sort((a,b)=>sort==='1'?a.price-b.price:b.price-a.price);
-  return {products,totalPages:1,totalItems:products.length,partial:true};
+  const backup=catalogSnapshotPage({category:category?categorySlugs.indexOf(category)+2:0,page,sort:{'1':'price-low','2':'price-high'}[sort]});
+  return {...backup,products:backup.products.map(snapshotUSFansProduct)};
  }
 }
 const RECENT_DETAILS={
@@ -170,10 +115,18 @@ const RECENT_DETAILS={
   "4988": {"id":"4988","original_title":"Chrome Hearts Cross Print Zip Hoodie","image":"https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163340H7.jpg","images":["https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163340H7.jpg","https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163341B9.jpg","https://www.kakobuymake.com/uploads/allimg/20261210/1-261210163341N4.jpg","https://www.kakobuymake.com/uploads/allimg/20261210/1-2612101633424A.jpg"],"qc_images":[],"category":"hoodies","price":21.55,"buy":"https://usfans.com/product/3/7929873592?ref=T2JMMC","item_id":"7929873592","market":"https://weidian.com/item.html?itemID=7929873592","source":"https://www.kakobuymake.com/?m=home&c=View&a=index&aid=4988"}
 };
 
+function snapshotUSFansProduct(p){
+ return {...p,original_title:p.title,category:categorySlugs[p.category-2],images:[p.image,...p.references],qc_images:[],
+  buy:'https://usfans.com/product/3/'+p.itemId+'?ref=T2JMMC',item_id:p.itemId,
+  market:'https://weidian.com/item.html?itemID='+p.itemId,source:sourceOrigin+'/?m=home&c=View&a=index&aid='+p.id};
+}
 export async function getLiveProduct(id,ctx){
  if(!validProductId(id))throw Error('Invalid ID');
  try{return parseSourceProduct(await readSource(new URL(`/?m=home&c=View&a=index&aid=${id}`,sourceOrigin),ctx,4500),id);}
- catch(error){if(Object.hasOwn(RECENT_DETAILS,id))return structuredClone(RECENT_DETAILS[id]);throw error;}
+ catch(error){if(Object.hasOwn(RECENT_DETAILS,id))return structuredClone(RECENT_DETAILS[id]);
+  const archived=catalogSnapshotProduct(id);
+  if(archived)return snapshotUSFansProduct(archived);
+  throw error;}
 }
 function sellerImage(value){if(typeof value!=='string')return '';try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='si.geilicdn.com'?u.href:'';}catch{return '';}}
 export function parseWeidianGallery(html,itemId){

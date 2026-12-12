@@ -6,8 +6,8 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "vinext dev",
-    "build": "node --experimental-strip-types scripts/generate-static-seo.mjs && vinext build && node scripts/build-pages.mjs",
+    "dev": "node ../shared-product-media/build-source-snapshot.mjs lib/source-snapshot.generated.js && vinext dev",
+    "build": "node ../shared-product-media/build-source-snapshot.mjs lib/source-snapshot.generated.js && node --experimental-strip-types scripts/generate-static-seo.mjs && vinext build && node scripts/build-pages.mjs",
     "verify": "node scripts/verify-pages.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },

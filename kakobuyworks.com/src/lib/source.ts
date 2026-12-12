@@ -1,3 +1,4 @@
+import {catalogSnapshotPage,catalogSnapshotProduct} from '../../../shared-product-media/source-snapshot-vite.js';
 import { load } from 'cheerio';
 import catalogBackup from './catalog-backup.json';
 import homeSelection from '../../../shared-product-media/home-selection.json';
@@ -238,6 +239,13 @@ export async function getRecentProducts(): Promise<SourceProduct[]> {
   return catalogBackup.products;
 }
 
+function snapshotSourceProduct(p: NonNullable<ReturnType<typeof catalogSnapshotProduct>>): SourceProduct {
+  return {
+    id:p.id,title:p.title,image:p.image,price:p.price,priceLabel:'$'+p.price.toFixed(2),
+    sourceUrl:'https://kakobuymake.com/?m=home&c=View&a=index&aid='+p.id,
+  };
+}
+
 export async function getProductPage(options: {
   categoryId?: string;
   query?: string;
@@ -267,10 +275,10 @@ export async function getProductPage(options: {
     products = parseProducts(html);
     totals = parseCatalogTotals(html, products.length);
   } catch (error) {
-    if (!(error instanceof SourceUnavailableError) || page !== 1 || options.query ||
-      (options.categoryId && options.categoryId !== '1')) throw error;
-    products = await getRecentProducts();
-    totals = { totalPages: 1, totalProducts: products.length };
+    if (!(error instanceof SourceUnavailableError)) throw error;
+    const backup = catalogSnapshotPage({category:Number(options.categoryId || 0),query:options.query,page,sort:options.sort});
+    return {products:backup.products.map(snapshotSourceProduct),page,totalPages:backup.totalPages,totalProducts:backup.totalItems};
+
   }
   const fallbackIds = !options.query && options.categoryId ? (CATEGORY_FALLBACK_IDS[options.categoryId] || []) : [];
   totals.totalProducts += fallbackIds.length;
@@ -302,8 +310,16 @@ export async function getProduct(id: string): Promise<SourceProductDetail | null
   let html: string;
   try { html = await fetchSource(path); }
   catch (error) {
-    if (error instanceof SourceUnavailableError && Object.hasOwn(catalogBackup.details,id)) {
-      return (catalogBackup.details as Record<string, SourceProductDetail>)[id];
+    if (error instanceof SourceUnavailableError) {
+      if (Object.hasOwn(catalogBackup.details,id)) return (catalogBackup.details as Record<string, SourceProductDetail>)[id];
+      const archive = catalogSnapshotProduct(id);
+      if (archive) return {
+        ...snapshotSourceProduct(archive),
+        category:catalogBackup.categories.find(category=>Number(category.id)===archive.category)?.name || '',
+        gallery:[archive.image,...archive.references],
+        marketplaceId:archive.itemId,
+        kakobuyUrl:withKakobuyAffiliateCode('https://kakobuy.com/item/details?'+new URLSearchParams({url:'https://weidian.com/item.html?itemID='+archive.itemId})),
+      };
     }
     throw error;
   }

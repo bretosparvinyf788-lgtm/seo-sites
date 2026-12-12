@@ -5,3 +5,5 @@ dist/
 .wrangler/
 .env*
 *.tsbuildinfo
+
+/lib/source-snapshot.generated.js

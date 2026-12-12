@@ -1,3 +1,4 @@
+import {sourceSnapshotCode} from '../../shared-product-media/build-source-snapshot.mjs';
 import {catalogFallbackSource} from './catalog-fallbacks.mjs';
 import {homeFallbackSource} from './home-fallbacks.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -9,7 +10,7 @@ const tag=`<!-- Google tag (gtag.js) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YXWSVE47YC');</script>`;
 const embed=(html,script)=>html.replace('<head>','<head>'+tag).replace('__CLIENT_SCRIPT__',()=>script.replace(/<\/script/gi,'<\\/script')).replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi,'');
 const recovery=await read('worker/catalog-snapshot.json');
-let code=(await read('../shared-product-media/cover.js')).replace('export default ','')+'\nconst VERIFIED_MAIN_COVERS='+await read('../shared-product-media/covers.json')+';\n'+'const HOME_SELECTION='+await read('../shared-product-media/home-selection.json')+';\n'+'const VERIFIED_SELLER_MEDIA='+await read('../shared-product-media/seller.json')+';\n'+homeFallbackSource(page,'Hipobuy QC Notes')+catalogFallbackSource(page,client,'Hipobuy QC Notes')+template.replace('__RECOVERY_CATALOG__',()=>recovery).replace('__PAGE__',()=>JSON.stringify(embed(page,client))).replace('__GUIDE_PAGE__',()=>JSON.stringify(embed(guides,guideClient))).replace('export default {async fetch(request,env={})', 'const application={async fetch(request,env={})');
+let code=sourceSnapshotCode()+(await read('../shared-product-media/cover.js')).replace('export default ','')+'\nconst VERIFIED_MAIN_COVERS='+await read('../shared-product-media/covers.json')+';\n'+'const HOME_SELECTION='+await read('../shared-product-media/home-selection.json')+';\n'+'const VERIFIED_SELLER_MEDIA='+await read('../shared-product-media/seller.json')+';\n'+homeFallbackSource(page,'Hipobuy QC Notes')+catalogFallbackSource(page,client,'Hipobuy QC Notes')+template.replace('__RECOVERY_CATALOG__',()=>recovery).replace('__PAGE__',()=>JSON.stringify(embed(page,client))).replace('__GUIDE_PAGE__',()=>JSON.stringify(embed(guides,guideClient))).replace('export default {async fetch(request,env={})', 'const application={async fetch(request,env={})');
 code+=`\nconst PUBLIC_ORIGIN='https://hipobuyqcnotes.com';
 const paths=['/','/products','/categories','/guides','/guides/reading-qc-photos','/guides/measurement-checks','/guides/extra-photo-requests',...Array.from({length:10},(_,i)=>'/category/'+(i+2))];
 export default {async fetch(request,env,ctx){

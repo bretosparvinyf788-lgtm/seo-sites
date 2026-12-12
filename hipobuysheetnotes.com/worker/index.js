@@ -20,16 +20,9 @@ function featuredCatalog(){
 }
 
 function recoveryCatalog(category,page,sort,query){
-  if(sort==='views'||(page!==1&&!(category===1&&page===12&&!sort&&!query)))return null;
-  const keyword=query.toLowerCase();
-  const items=RECOVERY_CATALOG.products.filter(item=>
-    (category<=1||item.categoryId===category)&&(!keyword||item.title.toLowerCase().includes(keyword)||item.id===keyword)
-  );
-  const amount=item=>Number(item.price.replace(/[^\d.]/g,''));
-  if(sort==='price_asc'||sort==='price_desc')items.sort((a,b)=>
-    sort==='price_asc'?amount(a)-amount(b):amount(b)-amount(a)
-  );
-  return {categories:RECOVERY_CATALOG.categories,products:items.map(p=>({...p,image:verifiedMainCover(VERIFIED_MAIN_COVERS,p.id,p.image)})),page:1,sort,totalPages:items.length?1:0,totalItems:items.length,fetchedAt:RECOVERY_CATALOG.fetchedAt,partial:true};
+  const backup=catalogSnapshotPage({category,page,sort,query});
+  const products=backup.products.map(p=>({...p,categoryId:p.category,price:'$'+p.price.toFixed(2),sourceUrl:ORIGIN+'/?m=home&c=View&a=index&aid='+p.id}));
+  return {...backup,products,categories:RECOVERY_CATALOG.categories,page,sort,fetchedAt:RECOVERY_CATALOG.fetchedAt};
 }
 
 function withCatalogSnapshot(html,params,catalog,endpoint='/api/catalog'){
@@ -40,7 +33,14 @@ function withCatalogSnapshot(html,params,catalog,endpoint='/api/catalog'){
 }
 
 async function readDetail(id,building=false){
-  const backup=Object.hasOwn(RECOVERY_CATALOG.details,id)?RECOVERY_CATALOG.details[id]:null;
+  const archived=catalogSnapshotProduct(id);
+  const backup=RECOVERY_CATALOG.details[id] || (archived && {
+    id,title:archived.title,image:archived.image,images:[archived.image],price:'$'+archived.price.toFixed(2),
+    sourceUrl:ORIGIN+'/?m=home&c=View&a=index&aid='+id,
+    buy:'https://hipobuy.com/product/weidian/'+archived.itemId+'?inviteCode=7INJEO667',
+    qcPhotos:archived.references,qcStatus:archived.references.length?'source-gallery':'missing',
+    galleryStatus:'unavailable',
+  });
   if(building&&backup)return structuredClone(backup);
   try{return detail(await source(ORIGIN+'/?m=home&c=View&a=index&aid='+id,4500),id);}
   catch(error){if(backup)return structuredClone(backup);throw error;}

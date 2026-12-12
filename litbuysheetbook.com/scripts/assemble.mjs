@@ -1,3 +1,4 @@
+import {sourceSnapshotCode} from '../../shared-product-media/build-source-snapshot.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const data=fs.readFileSync('src/data.js','utf8');
@@ -14,7 +15,7 @@ for(const p of products){const path='fixtures/image-'+p.id+'.jpg';if(fs.existsSy
 // These two unmodified images are the front/back reference photos for source item 2932.
 for(const n of [0,1])assets['/reference/stussy-'+n+'.jpg']={type:'image/jpeg',data:fs.readFileSync('fixtures/qc-studio-'+n+'.jpg').toString('base64')};
 for(const file of fs.readdirSync('fixtures/guide-shots').filter(f=>/\.(png|jpg)$/.test(f)))assets['/guide-shots/'+file]={type:file.endsWith('.png')?'image/png':'image/jpeg',data:fs.readFileSync('fixtures/guide-shots/'+file).toString('base64')};
-const constants=fs.readFileSync(new URL('../../shared-product-media/cover.js',import.meta.url),'utf8').replace('export default ','')+'\nconst VERIFIED_MAIN_COVERS='+ fs.readFileSync(new URL('../../shared-product-media/covers.json',import.meta.url),'utf8') +';\n'+'const HOME_SELECTION='+fs.readFileSync(new URL('../../shared-product-media/home-selection.json',import.meta.url),'utf8')+';\n'+'const VERIFIED_SELLER_MEDIA='+ fs.readFileSync(new URL('../../shared-product-media/seller.json',import.meta.url),'utf8') +';\nconst SNAPSHOT='+JSON.stringify(products)+';\nconst RATES='+JSON.stringify(rates)+';\nconst ASSETS='+JSON.stringify(assets)+';\n';
+const constants=sourceSnapshotCode()+fs.readFileSync(new URL('../../shared-product-media/cover.js',import.meta.url),'utf8').replace('export default ','')+'\nconst VERIFIED_MAIN_COVERS='+ fs.readFileSync(new URL('../../shared-product-media/covers.json',import.meta.url),'utf8') +';\n'+'const HOME_SELECTION='+fs.readFileSync(new URL('../../shared-product-media/home-selection.json',import.meta.url),'utf8')+';\n'+'const VERIFIED_SELLER_MEDIA='+ fs.readFileSync(new URL('../../shared-product-media/seller.json',import.meta.url),'utf8') +';\nconst SNAPSHOT='+JSON.stringify(products)+';\nconst RATES='+JSON.stringify(rates)+';\nconst ASSETS='+JSON.stringify(assets)+';\n';
 fs.writeFileSync('worker/index.js',constants+data+'\n'+content+'\nconst CSS='+JSON.stringify(fs.readFileSync('src/style.css','utf8'))+';\nconst CLIENT='+JSON.stringify('const TERMS='+JSON.stringify(vm.runInContext('TERMS',context))+';\n'+context.title.toString()+';\n'+fs.readFileSync('src/client.js','utf8'))+';\n'+fs.readFileSync('src/render.js','utf8')+'\n'+fs.readFileSync('src/server.js','utf8'));
 fs.writeFileSync('fixtures/snapshot.json',JSON.stringify(products,null,2));
 console.log('Assembled',products.length,'verified products, rate date',rates.date);

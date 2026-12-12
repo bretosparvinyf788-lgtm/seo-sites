@@ -28,7 +28,26 @@ test('catalog HTML exposes translated links, distinct titles, page navigation an
  }finally{globalThis.fetch=original;}
 });
 
-test('upstream outages return a retryable 503 rather than indexable empty catalog content',async()=>{
+test('upstream outages serve paginated category and search results from the saved catalog',async()=>{
  const original=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline')};
- try{const response=await app.fetch(new Request(origin+'/products'));assert.equal(response.status,503);assert.match(response.headers.get('x-robots-tag'),/noindex/);assert.equal(response.headers.get('retry-after'),'60');}finally{globalThis.fetch=original;}
+ try{
+  const first=await app.fetch(new Request(origin+'/products'));
+  assert.equal(first.status,200);
+  assert.match(await first.text(),/class="product-card"/);
+  const filtered=await app.fetch(new Request(origin+'/api/catalog?category=6&page=2'));
+  const data=await filtered.json();
+  assert.equal(data.partial,true);
+  assert.equal(data.page,2);
+  assert.ok(data.totalPages>2);
+  assert.equal(data.products.length,50);
+  assert.ok(data.products.every(item=>item.categoryId===6));
+  const search=await app.fetch(new Request(origin+'/api/catalog?q=7916152524'));
+  assert.equal((await search.json()).products[0].id,'4811');
+  const later=await app.fetch(new Request(origin+'/products?page=2'));
+  assert.equal(later.status,200);
+  assert.match(await later.text(),/class="product-card"/);
+  const detail=await app.fetch(new Request(origin+'/product/4811'),{BUILD_STATIC:true});
+  assert.equal(detail.status,200);
+  assert.match(await detail.text(),/hipobuy\.com\/product\/weidian\/7916152524/);
+ }finally{globalThis.fetch=original;}
 });
