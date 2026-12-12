@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import GuideCard from '../../components/GuideCard.astro';
-import { getCategories, getRecentProducts } from '../../lib/source';
+import { getCategories, getFeaturedProducts } from '../../lib/source';
 import { getLocalizedGuides, getGuideUi } from '../../lib/guides';
 import { getCopy, isLang } from '../../lib/i18n';
 
@@ -17,8 +17,7 @@ let categories = [];
 let products = [];
 let sourceUnavailable = false;
 try {
-  [categories, products] = await Promise.all([getCategories(), getRecentProducts()]);
-  products = products.slice(0, 12);
+  [categories, products] = await Promise.all([getCategories(), getFeaturedProducts()]);
 } catch (error) {
   console.error('SOURCE_HOME_ERROR', error);
   sourceUnavailable = true;

@@ -91,3 +91,11 @@ async function readDirectoryDetail(id,building){
 }
 async function detail(id,building=false){return await readDirectoryDetail(id,building)}
 async function gallery(itemId){const verified=VERIFIED_SELLER_MEDIA[itemId];if(verified?.images.length)return verified.images;const h=await source('https://weidian.com/item.html?itemID='+itemId),raw=cap(h,/<script\b[^>]*id="__rocker-render-inject__"[^>]*data-obj="([^"]+)"/i);const data=JSON.parse(decode(raw))?.result?.default_model?.item_info;if(String(data?.item_id)!==itemId)throw Error('Item mismatch');const images=[...new Set((data.imgs||[]).map(imageUrl).filter(Boolean))];if(!images.length)throw Error('No seller gallery');return images.slice(0,30)}
+
+function featuredProducts(){
+  return HOME_SELECTION.map(({id,image})=>{
+    const product=RECENT_DETAILS[id];
+    if(!product)throw new Error('Missing featured product '+id);
+    return {...product,image};
+  });
+}

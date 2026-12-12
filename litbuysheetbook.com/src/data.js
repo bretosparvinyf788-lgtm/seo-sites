@@ -160,3 +160,11 @@ async function getCatalogDetail(id,building=false){
  try{return parseDetail(await readSource(ORIGIN+'/?m=home&c=View&a=index&aid='+id,4500),id);}
  catch(error){if(Object.hasOwn(RECENT_DETAILS,id))return RECENT_DETAILS[id];throw error;}
 }
+
+function featuredProducts(){
+  return HOME_SELECTION.map(({id,image})=>{
+    const product=RECENT_DETAILS[id];
+    if(!product)throw new Error('Missing featured product '+id);
+    return {...product,image};
+  });
+}

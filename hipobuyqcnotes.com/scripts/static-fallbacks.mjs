@@ -61,7 +61,7 @@ export async function writeStaticFallbacks({out,worker,origin,productLimit=60}) 
       }
       if(origin.includes('hipobuy')){
         const api=new URL('/api/catalog',origin);
-        if(pathname==='/'){api.searchParams.set('category','1');api.searchParams.set('page',origin.includes('sheetnotes')?'12':'9');}
+        if(pathname==='/')api.pathname='/api/featured';
         if(pathname==='/products')api.searchParams.set('category','1');
         const category=pathname.match(/^\/category\/(\d+)$/),product=pathname.match(/^\/product\/(\d+)$/);
         if(category)api.searchParams.set('category',category[1]);

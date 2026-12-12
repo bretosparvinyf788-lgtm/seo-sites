@@ -93,3 +93,11 @@ async function detail(id,building=false){const p=await readDirectoryDetail(id,bu
 function parseWeidianItem(h,itemId){const raw=cap(h,/<script\b[^>]*id="__rocker-render-inject__"[^>]*data-obj="([^"]+)"/i),data=JSON.parse(decode(raw))?.result?.default_model?.item_info;if(String(data?.item_id)!==itemId)throw Error('Item mismatch');return data}
 async function weidianItem(itemId){return parseWeidianItem(await source('https://weidian.com/item.html?itemID='+itemId,6000),itemId)}
 async function gallery(itemId){const verified=VERIFIED_SELLER_MEDIA[itemId];if(verified?.images.length)return verified.images;const data=await weidianItem(itemId);const images=[...new Set((data.imgs||[]).map(imageUrl).filter(Boolean))];if(!images.length)throw Error('No seller gallery');return images.slice(0,30)}
+
+function featuredProducts(){
+  return HOME_SELECTION.map(({id,image})=>{
+    const product=RECENT_DETAILS[id];
+    if(!product)throw new Error('Missing featured product '+id);
+    return {...product,image};
+  });
+}

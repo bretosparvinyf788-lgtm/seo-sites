@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
 import catalogBackup from './catalog-backup.json';
+import homeSelection from '../../../shared-product-media/home-selection.json';
 
 const runtimeEnv = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env;
 const SOURCE_SITE = (runtimeEnv?.SOURCE_SITE || (typeof process !== 'undefined' ? process.env.SOURCE_SITE : undefined) || 'https://kakobuymake.com').replace(/\/$/, '');
@@ -217,6 +218,14 @@ export async function getCategories(): Promise<SourceCategory[]> {
   });
 
   return categories;
+}
+
+export function getFeaturedProducts(): SourceProduct[] {
+  return homeSelection.map(({id,image})=>{
+    const product = catalogBackup.products.find(item=>item.id===id);
+    if(!product)throw new Error('Missing featured product '+id);
+    return {...product,image};
+  });
 }
 
 export async function getRecentProducts(): Promise<SourceProduct[]> {
