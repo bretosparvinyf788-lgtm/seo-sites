@@ -30,24 +30,9 @@ async function catalog(category,page,sort){
  }
 }
 
-function sellerImage(value){if(typeof value!=='string')return '';try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='si.geilicdn.com'?u.href:''}catch{return ''}}
-function parseSellerGallery(html,itemId){
- const encoded=html.match(/<script\b[^>]*id="__rocker-render-inject__"[^>]*data-obj="([^"]+)"/i)?.[1];
- if(!encoded)throw Error('Seller gallery missing');
- const model=JSON.parse(decode(encoded))?.result?.default_model,item=model?.item_info;
- if(String(item?.item_id)!==itemId||!Array.isArray(item?.imgs))throw Error('Seller item mismatch');
- const uniq=a=>[...new Set(a.map(sellerImage).filter(Boolean))].slice(0,40);
- const images=uniq(item.imgs),sku=model.sku_properties||{};
- const styles=uniq([...(Array.isArray(sku.attr_list)?sku.attr_list:[]).flatMap(g=>Array.isArray(g?.attr_values)?g.attr_values.map(v=>v?.img):[]),...Object.values(sku.sku||{}).map(v=>v?.img)]).filter(x=>!images.includes(x));
- if(!images.length)throw Error('No seller pictures');
- return {itemId,images,styles};
-}
-async function sellerGallery(p){
- const verified=VERIFIED_SELLER_MEDIA[p.itemId];
- if(verified?.images.length)return {itemId:p.itemId,...verified};
- if(!p.buy||!/^https:\/\/litbuy\.com\/product\/2\/\d+\?/.test(p.buy)||!p.itemId)throw Error('No verified seller ID');
- const url='https://weidian.com/item.html?itemID='+p.itemId;
- return parseSellerGallery(await readSource(url),p.itemId);
+async function sellerGallery(p,building=false){
+ if(!p.itemId||!/^https:\/\/litbuy\.com\/product\/2\/\d+\?/.test(p.buy||''))return null;
+ return getWeidianPhotos(p.itemId,VERIFIED_SELLER_MEDIA[p.itemId],{staticExport:building});
 }
 
 const RECENT_DETAILS={

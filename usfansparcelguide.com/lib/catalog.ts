@@ -1,3 +1,4 @@
+import {getWeidianPhotos} from '../../shared-product-media/weidian-photos.js';
 import {catalogSnapshotPage,catalogSnapshotProduct} from './source-snapshot.generated.js';
 import homeSelection from '../../shared-product-media/home-selection.json' with { type: 'json' };
 import verifiedMainCover from '../../shared-product-media/cover.js';
@@ -92,14 +93,6 @@ export async function getCatalog(category=0,page=1,sort='newest') {
   }))};
  }
 }
-export function parseWeidianGallery(html:string,itemId:string):string[]{
- const tag=html.match(/<script\b[^>]*id=["']__rocker-render-inject__["'][^>]*>/i)?.[0];
- const payload=tag?.match(/data-obj="([^"]*)"/i)?.[1];if(!payload)return [];
- try{const data=JSON.parse(decode(payload));const info=data?.result?.default_model?.item_info;
-  if(String(info?.item_id)!==itemId||!Array.isArray(info.imgs))return [];
-  return [...new Set<string>(info.imgs.filter((value:unknown):value is string=>typeof value==='string').map((value:string)=>{try{const u=new URL(value);return u.protocol==='https:'&&(u.hostname==='geilicdn.com'||u.hostname.endsWith('.geilicdn.com'))?u.href:'';}catch{return '';}}).filter(Boolean))].slice(0,50);
- }catch{return [];}
-}
 const RECENT_DETAILS:Record<string,Product>={
   "5037": {"id":"5037","originalTitle":"Logo Shorts Collection","title":"Logo Shorts Collection","image":"https://www.kakobuymake.com/uploads/allimg/20261211/1-26121111314D42.jpg","price":35.78,"category":6,"gallery":[],"sourceReferences":["https://www.kakobuymake.com/uploads/allimg/20261211/1-26121111314D42.jpg"],"qc":[],"buy":"https://www.usfans.com/product/3/7926795433?ref=T2JMMC","marketplaceUrl":"https://weidian.com/item.html?itemID=7926795433","sourceUrl":"https://www.kakobuymake.com/?m=home&c=View&a=index&aid=5037"},
   "5036": {"id":"5036","originalTitle":"Straight Leg Jeans Collection","title":"Straight Leg Jeans Collection","image":"https://www.kakobuymake.com/uploads/allimg/20261211/1-261211113125547.jpg","price":37.28,"category":6,"gallery":[],"sourceReferences":["https://www.kakobuymake.com/uploads/allimg/20261211/1-261211113125547.jpg"],"qc":[],"buy":"https://www.usfans.com/product/3/7926787543?ref=T2JMMC","marketplaceUrl":"https://weidian.com/item.html?itemID=7926787543","sourceUrl":"https://www.kakobuymake.com/?m=home&c=View&a=index&aid=5036"},
@@ -154,16 +147,15 @@ const RECENT_DETAILS:Record<string,Product>={
 };
 
 export function productCover(product:Product){return verifiedMainCover(coverSnapshot,product.id,product.image);}
-function verifiedSellerPhotoSet(product:Product){
- if(!product.marketplaceUrl)return null;
+async function withSellerPhotos(product:Product,staticExport:boolean):Promise<Product>{
+ if(!product.marketplaceUrl)return product;
  const itemId=new URL(product.marketplaceUrl).searchParams.get('itemID');
+ if(!itemId)return product;
  const entries:Record<string,{images:string[];styles:string[]}>=sellerPhotoSnapshot;
- return itemId&&Object.hasOwn(entries,itemId)?entries[itemId]:null;
-}
-function withVerifiedSellerPhotos(product:Product):Product{
- const media=verifiedSellerPhotoSet(product);
- if(!media?.images.length)return product;
- return {...product,gallery:media.images,styles:media.styles,gallerySource:'weidian'};
+ const media=await getWeidianPhotos(itemId,entries[itemId],{staticExport});
+ if(!media)return product;
+ return {...product,styles:media.styles,
+  ...(media.images.length?{gallery:media.images,gallerySource:'weidian' as const}:{})};
 }
 function snapshotProduct(p: NonNullable<ReturnType<typeof catalogSnapshotProduct>>): Product {
  return {...p,title:englishTitle(p.title,p.category),originalTitle:p.title,sourceUrl:SOURCE+'/?m=home&c=View&a=index&aid='+p.id,
@@ -174,13 +166,10 @@ export async function getProduct(id:string) {
  if(!/^[1-9]\d{0,9}$/.test(id))throw new Error('Invalid product');
  const archived=catalogSnapshotProduct(id);
  const backup=RECENT_DETAILS[id] || (archived && snapshotProduct(archived));
- if(typeof process!=='undefined'&&process.env.USFANS_STATIC_EXPORT==='1'&&backup)return withVerifiedSellerPhotos(backup);
+ const staticExport=typeof process!=='undefined'&&process.env.USFANS_STATIC_EXPORT==='1';
+ if(staticExport&&backup)return withSellerPhotos(backup,true);
  let product;
  try{product=parseDetail(await readSource(`${SOURCE}/?m=home&c=View&a=index&aid=${id}`,4500),id);}
- catch(error){if(backup)return withVerifiedSellerPhotos(backup);throw error;}
- if(verifiedSellerPhotoSet(product)?.images.length)return withVerifiedSellerPhotos(product);
- if(product.marketplaceUrl){const itemId=new URL(product.marketplaceUrl).searchParams.get('itemID')!;
-  try{const photos=parseWeidianGallery(await readSource(product.marketplaceUrl),itemId);if(photos.length){product.gallery=photos;product.gallerySource='weidian';}}catch{}
- }
- return product;
+ catch(error){if(!backup)throw error;product=backup;}
+ return withSellerPhotos(product,staticExport);
 }

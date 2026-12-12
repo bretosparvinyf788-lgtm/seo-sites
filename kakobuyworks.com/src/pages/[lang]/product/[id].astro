@@ -1,4 +1,5 @@
 ---
+import {getWeidianPhotos} from '../../../../../shared-product-media/weidian-photos.js';
 import sellerPhotoSnapshot from '../../../../../shared-product-media/seller.json';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getProduct, SourceNotFoundError } from '../../../lib/source';
@@ -26,8 +27,9 @@ if (!product) return new Response(copy.product.unavailable, { status: 404, heade
 const title = clampMeta(`${product.title} | Kakobuy`, 60);
 const description = clampMeta(`${product.title}. ${product.priceLabel}. ${copy.product.currentNotice} ${qc.body}`, 155);
 const sellerPhotoEntries: Record<string,{images:string[];styles:string[]}> = sellerPhotoSnapshot;
-const sellerPhotos = product.marketplaceId && Object.hasOwn(sellerPhotoEntries,product.marketplaceId)
-  ? sellerPhotoEntries[product.marketplaceId] : null;
+const sellerPhotos = product.marketplaceId
+  ? await getWeidianPhotos(product.marketplaceId, sellerPhotoEntries[product.marketplaceId])
+  : null;
 const carousel = sellerPhotos?.images.length ? sellerPhotos.images : product.gallery.slice(0,1);
 const referencePhotos = product.gallery.filter(image=>image!==product.image);
 const styleTitle = lang.startsWith('zh') ? '款式图' : 'Style photos';

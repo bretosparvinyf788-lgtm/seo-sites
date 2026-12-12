@@ -1,4 +1,4 @@
-import {catalogSnapshotPage,catalogSnapshotProduct,runtimeData,verifiedMainCover} from './catalog-runtime-data.js';
+import {catalogSnapshotPage,catalogSnapshotProduct,runtimeData,verifiedMainCover,parseWeidianPhotos,getWeidianPhotos} from './catalog-runtime-data.js';
 
 export const sourceOrigin='https://www.kakobuymake.com';
 export const categorySlugs=['shoes','shirts','clothing','hoodies','pants','belts','bags','perfume','electronics','other'];
@@ -130,27 +130,11 @@ export async function getLiveProduct(id,ctx){
   if(archived)return snapshotUSFansProduct(archived);
   throw error;}
 }
-function sellerImage(value){if(typeof value!=='string')return '';try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='si.geilicdn.com'?u.href:'';}catch{return '';}}
-export function parseWeidianGallery(html,itemId){
- const encoded=capture(html,/<script\b[^>]*id="__rocker-render-inject__"[^>]*data-obj="([^"]+)"/i);
- if(!encoded)throw Error('Seller gallery missing');
- const item=JSON.parse(decode(encoded))?.result?.default_model?.item_info;
- if(String(item?.item_id)!==itemId||!Array.isArray(item?.imgs))throw Error('Seller item mismatch');
- const images=[...new Set(item.imgs.map(sellerImage).filter(Boolean))].slice(0,40);
- if(!images.length)throw Error('Seller images unavailable');
- return {itemId,images};
-}
-export async function getSellerGallery(product,ctx){
- const verified=runtimeData.sellerMedia?.[product.item_id];
- if(verified?.images.length)return {itemId:product.item_id,...verified};
- if(!/^https:\/\/weidian\.com\/item\.html\?itemID=\d+$/.test(product.market||'')||!/^\d+$/.test(product.item_id||''))throw Error('No verified Weidian listing');
- const url=new URL(product.market),key=new Request(url);let cache;
- try{if(typeof caches!=='undefined'){cache=caches.default;const hit=await cache.match(key);if(hit)return parseWeidianGallery(await boundedText(hit),product.item_id);}}catch{}
- const response=await fetch(url,{headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(15000)});
- if(!response.ok)throw Error(`Seller status ${response.status}`);
- const html=await boundedText(response),gallery=parseWeidianGallery(html,product.item_id);
- if(cache){const put=cache.put(key,new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300'}})).catch(()=>{});if(ctx)ctx.waitUntil(put);else await put;}
- return gallery;
+export const parseWeidianGallery=parseWeidianPhotos;
+export async function getSellerGallery(product){
+ const itemId=product.item_id;
+ if(product.market!=='https://weidian.com/item.html?itemID='+itemId)return null;
+ return getWeidianPhotos(itemId,runtimeData.sellerMedia?.[itemId]);
 }
 export function localizedTitle(p,lang){
  const known=runtimeData.featured[p.id]?.titles?.[lang];if(known)return known;
@@ -192,7 +176,7 @@ export async function serveLivePage(request,env,ctx){
   }else{
    const p=await getLiveProduct(segments[1],ctx),title=localizedTitle(p,lang),category=t.cats[categorySlugs.indexOf(p.category)];
    if(!p.qc_images.length)p.qc_images=runtimeData.featured[p.id]?.qc_images||[];
-   let seller;try{seller=await getSellerGallery(p,ctx)}catch(error){console.error(JSON.stringify({event:'seller_gallery_error',id:p.id,message:error.message}));}
+   const seller=await getSellerGallery(p);
    const sellerImages=seller?.images||[];
    const images=sellerImages.map((im,i)=>`<button data-image="${escapeHTML(im)}"><img src="${escapeHTML(im)}" alt="${escapeHTML(title)} ${i+1}" loading="lazy"></button>`).join('');
    const references=p.qc_images.length?p.qc_images:p.images.filter(src=>src!==p.image);
