@@ -32,6 +32,13 @@ function withCatalogSnapshot(html,params,catalog){
   return html.replace('<head>','<head><script>window.__STATIC_API__='+data+'</script>');
 }
 
+async function readDetail(id,building=false){
+  const backup=Object.hasOwn(RECOVERY_CATALOG.details,id)?RECOVERY_CATALOG.details[id]:null;
+  if(building&&backup)return structuredClone(backup);
+  try{return detail(await source(ORIGIN+'/?m=home&c=View&a=index&aid='+id,4500),id);}
+  catch(error){if(backup)return structuredClone(backup);throw error;}
+}
+
 async function readCatalog(target,{category,page,sort,query}){
   try{
     const html=await source(target,4500);
@@ -84,5 +91,5 @@ if(u.pathname==='/api/rate'){
   }catch(e){console.error('rate upstream:',e?.message);return json({error:'Exchange rate unavailable'},503)}
 }
 if(u.pathname==='/api/catalog'){const q=(u.searchParams.get('q')||'').trim().slice(0,100);const category=Number(u.searchParams.get('category')||0);const page=Number(u.searchParams.get('page')||1);const sort=u.searchParams.get('sort')||'';const sortMap={newest:['new','desc'],price_asc:['price','asc'],price_desc:['price','desc'],views:['click','desc']};if(sort&&(!Object.hasOwn(sortMap,sort)||q))return json({error:'Unsupported sort'},400);if(category&&(!Number.isInteger(category)||category<1||category>999))return json({error:'Invalid category'},400);if(!Number.isInteger(page)||page<1||page>1000)return json({error:'Invalid page'},400);const target=new URL(ORIGIN);target.searchParams.set('m','home');target.searchParams.set('c',q?'Search':category?'Lists':'Index');target.searchParams.set('a',q?'lists':'index');if(q){target.searchParams.set('keywords',q);target.searchParams.set('method','1');target.searchParams.set('channelid','2')}if(category)target.searchParams.set('tid',String(category));if(sort){target.searchParams.set('sort',sortMap[sort][0]);target.searchParams.set('sort_asc',sortMap[sort][1])}if(page>1)target.searchParams.set('page',String(page));try{return json(await readCatalog(target,{category,page,sort,query:q}))}catch(e){console.error('catalog upstream:',e?.name,e?.message);return json({error:'Source unavailable'},502)}}
-if(u.pathname==='/api/detail'){const id=u.searchParams.get('id')||'';if(!/^[1-9]\d{0,9}$/.test(id))return json({error:'Invalid product ID'},400);try{const item=detail(await source(`${ORIGIN}/?m=home&c=View&a=index&aid=${id}`),id);const gallery=env.BUILD_STATIC?{images:[item.image],galleryStatus:'unavailable'}:await sellerImages(item.buy,item.image);item.images=gallery.images;item.galleryStatus=gallery.galleryStatus;item.image=item.images[0];return json(item)}catch(e){console.error('detail upstream:',e?.name,e?.message);return json({error:'Source unavailable'},502)}}
+if(u.pathname==='/api/detail'){const id=u.searchParams.get('id')||'';if(!/^[1-9]\d{0,9}$/.test(id))return json({error:'Invalid product ID'},400);try{const item=await readDetail(id,env.BUILD_STATIC);const gallery=env.BUILD_STATIC?{images:[item.image],galleryStatus:'unavailable'}:await sellerImages(item.buy,item.image);item.images=gallery.images;item.galleryStatus=gallery.galleryStatus;item.image=item.images[0];return json(item)}catch(e){console.error('detail upstream:',e?.name,e?.message);return json({error:'Source unavailable'},502)}}
 return new Response('Not found',{status:404})}};

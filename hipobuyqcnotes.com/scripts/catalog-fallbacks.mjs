@@ -24,7 +24,7 @@ async function renderCatalogFallback(html,url,env={}){
  if(!Number.isSafeInteger(page)||page<1||page>1000||(sort&&!Object.hasOwn(sorts,sort)))return {html:'Invalid filters',status:400};
  try{
   if(id){
-   const p=detail(await source(ORIGIN+'/?m=home&c=View&a=index&aid='+id),id);
+   const p=await readDetail(id,env.BUILD_STATIC);
    title=productName(p);
    body='<div class="detail-layout"><img src="'+esc(p.image)+'" alt="'+esc(title)+'" style="max-width:100%;height:auto"><div><h1>'+esc(title)+'</h1><p>'+esc(p.price)+'</p><p>'+esc(t.sourceNote)+'</p>'+(p.buy?'<a class="primary-button" href="'+esc(p.buy)+'" rel="sponsored noopener">'+esc(t.buy)+'</a>':'')+'</div></div>';
   }else{

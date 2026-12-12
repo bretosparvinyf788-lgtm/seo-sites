@@ -1,4 +1,5 @@
 import { load } from 'cheerio';
+import catalogBackup from './catalog-backup.json';
 
 const runtimeEnv = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env;
 const SOURCE_SITE = (runtimeEnv?.SOURCE_SITE || (typeof process !== 'undefined' ? process.env.SOURCE_SITE : undefined) || 'https://kakobuymake.com').replace(/\/$/, '');
@@ -196,7 +197,12 @@ function parseCatalogTotals(html: string, productCount: number) {
 }
 
 export async function getCategories(): Promise<SourceCategory[]> {
-  const html = await fetchSource('/');
+  let html: string;
+  try { html = await fetchSource('/'); }
+  catch (error) {
+    if (error instanceof SourceUnavailableError) return catalogBackup.categories;
+    throw error;
+  }
   const $ = load(html);
   const categories: SourceCategory[] = [];
   const seen = new Set<string>();
@@ -214,9 +220,13 @@ export async function getCategories(): Promise<SourceCategory[]> {
 }
 
 export async function getRecentProducts(): Promise<SourceProduct[]> {
-  const products = parseProducts(await fetchSource('/'));
-  if (!products.length) throw new SourceUnavailableError('Source homepage contained no products');
-  return products;
+  try {
+    const products = parseProducts(await fetchSource('/'));
+    if (products.length) return products;
+  } catch (error) {
+    if (!(error instanceof SourceUnavailableError)) throw error;
+  }
+  return catalogBackup.products;
 }
 
 export async function getProductPage(options: {
@@ -280,7 +290,14 @@ export async function getProducts(options: {
 export async function getProduct(id: string): Promise<SourceProductDetail | null> {
   if (!/^\d+$/.test(id)) return null;
   const path = `/?m=home&c=View&a=index&aid=${encodeURIComponent(id)}`;
-  const html = await fetchSource(path);
+  let html: string;
+  try { html = await fetchSource(path); }
+  catch (error) {
+    if (error instanceof SourceUnavailableError && Object.hasOwn(catalogBackup.details,id)) {
+      return (catalogBackup.details as Record<string, SourceProductDetail>)[id];
+    }
+    throw error;
+  }
   const $ = load(html);
   const title = $('main.product-detail h1.product-title').first().text().replace(/\s+/g, ' ').trim();
   if (!title) return null;
