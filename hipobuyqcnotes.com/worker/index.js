@@ -5,9 +5,44 @@ function decode(s=''){return s.replace(/&(?:amp|quot|#39|lt|gt|nbsp);|&#(?:x[0-9
 function text(s=''){return decode(s.replace(/<[^>]*>/g,'').trim())}
 function capture(s,re){return s.match(re)?.[1]||''}
 function img(s){const path=decode(s);try{const u=new URL(path,ORIGIN);return u.origin===ORIGIN&&u.pathname.startsWith('/uploads/')?u.href:''}catch{return ''}}
-async function source(url){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);try{const r=await fetch(url,{headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (compatible; SheetNotes/1.0)'},signal:ctrl.signal});if(!r.ok)throw new Error('Source '+r.status);const html=await r.text();if(html.length>3000000)throw new Error('Source too large');return html}finally{clearTimeout(timer)}}
+async function source(url,timeout=20000){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(url,{headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (compatible; SheetNotes/1.0)'},signal:ctrl.signal});if(!r.ok)throw new Error('Source '+r.status);const html=await r.text();if(html.length>3000000)throw new Error('Source too large');return html}finally{clearTimeout(timer)}}
 function categories(html){const found=new Map();for(const m of html.matchAll(/<a\b[^>]*href="[^"]*[?&]tid=(\d+)[^"]*"[^>]*class="filter-option[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)){const id=Number(m[1]);const name=text(m[2]);if(id>1&&id<1000&&name)found.set(id,{id,name})}return [...found.values()]}
 function products(html){const found=new Map();for(const m of html.matchAll(/<a\b[^>]*href="[^"]*[?&]aid=(\d+)[^"]*"[^>]*class="product-card[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)){const id=m[1],block=m[2];const title=text(capture(block,/<h3\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h3>/i));const image=img(capture(block,/<img\b[^>]*data-src="([^"]+)"/i)||capture(block,/<img\b[^>]*src="([^"]+)"/i));const price=text(capture(block,/<span\b[^>]*class="price"[^>]*>([\s\S]*?)<\/span>/i));if(id&&title&&image)found.set(id,{id,title,image,price,sourceUrl:`${ORIGIN}/?m=home&c=View&a=index&aid=${id}`})}return [...found.values()]}
+const RECOVERY_CATALOG=__RECOVERY_CATALOG__;
+const FEATURED_PAGE=9;
+
+function recoveryCatalog(category,page,sort,query){
+  if(sort==='views'||(page!==1&&!(category===1&&page===FEATURED_PAGE&&!sort&&!query)))return null;
+  const keyword=query.toLowerCase();
+  const items=RECOVERY_CATALOG.products.filter(item=>
+    (category<=1||item.categoryId===category)&&(!keyword||item.title.toLowerCase().includes(keyword)||item.id===keyword)
+  );
+  const amount=item=>Number(item.price.replace(/[^\d.]/g,''));
+  if(sort==='price_asc'||sort==='price_desc')items.sort((a,b)=>
+    sort==='price_asc'?amount(a)-amount(b):amount(b)-amount(a)
+  );
+  return {categories:RECOVERY_CATALOG.categories,products:items,page:1,sort,totalPages:items.length?1:0,totalItems:items.length,fetchedAt:RECOVERY_CATALOG.fetchedAt,partial:true};
+}
+
+function withCatalogSnapshot(html,params,catalog){
+  params.sort();
+  const key='/api/catalog'+(params.size?'?'+params:'');
+  const data=JSON.stringify({[key]:catalog}).replaceAll('<','\\u003c');
+  return html.replace('<head>','<head><script>window.__STATIC_API__='+data+'</script>');
+}
+
+async function readCatalog(target,{category,page,sort,query}){
+  try{
+    const html=await source(target,4500);
+    const cats=categories(html),items=products(html);
+    if(!cats.length||(!query&&category<=1&&page===1&&!items.length))throw new Error('Missing catalog');
+    return {categories:cats,products:items,page,sort,...pagination(html),fetchedAt:new Date().toISOString()};
+  }catch(error){
+    const backup=recoveryCatalog(category,page,sort,query);
+    if(backup)return backup;
+    throw error;
+  }
+}
 function pagination(html){const match=html.match(/共\s*<strong>(\d+)<\/strong>\s*页\s*<strong>(\d+)<\/strong>\s*条/i);return {totalPages:match?Number(match[1]):0,totalItems:match?Number(match[2]):0}}
 function purchase(html){for(const m of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)){try{const u=new URL(decode(m[1]));if(u.origin==='https://hipobuy.com'&&/^\/product\/weidian\/\d+$/.test(u.pathname)&&u.searchParams.get('inviteCode')==='7INJEO667'&&[...u.searchParams.keys()].every(k=>k==='inviteCode'))return u.href}catch{}}return ''}
 function hipobuyImage(value){if(typeof value!=='string')return '';try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='si.geilicdn.com'?url.href:''}catch{return ''}}
@@ -30,6 +65,6 @@ if(u.pathname==='/api/rate'){
     return new Response(JSON.stringify({currency,rate,date:data.date,source:'Frankfurter'}),{headers:{'content-type':'application/json','cache-control':'public, max-age=14400','x-content-type-options':'nosniff'}});
   }catch(e){console.error('rate upstream:',e?.message);return json({error:'Exchange rate unavailable'},503)}
 }
-if(u.pathname==='/api/catalog'){const q=(u.searchParams.get('q')||'').trim().slice(0,100);const category=Number(u.searchParams.get('category')||0);const page=Number(u.searchParams.get('page')||1);const sort=u.searchParams.get('sort')||'';const sortMap={newest:['new','desc'],price_asc:['price','asc'],price_desc:['price','desc'],views:['click','desc']};if(sort&&(!Object.hasOwn(sortMap,sort)||q))return json({error:'Unsupported sort'},400);if(category&&(!Number.isInteger(category)||category<1||category>999))return json({error:'Invalid category'},400);if(!Number.isInteger(page)||page<1||page>1000)return json({error:'Invalid page'},400);const target=new URL(ORIGIN);target.searchParams.set('m','home');target.searchParams.set('c',q?'Search':category?'Lists':'Index');target.searchParams.set('a',q?'lists':'index');if(q){target.searchParams.set('keywords',q);target.searchParams.set('method','1');target.searchParams.set('channelid','2')}if(category)target.searchParams.set('tid',String(category));if(sort){target.searchParams.set('sort',sortMap[sort][0]);target.searchParams.set('sort_asc',sortMap[sort][1])}if(page>1)target.searchParams.set('page',String(page));try{const html=await source(target);const cats=categories(html);return json({categories:cats,products:products(html),page,sort,...pagination(html),fetchedAt:new Date().toISOString()})}catch(e){console.error('catalog upstream:',e?.name,e?.message);return json({error:'Source unavailable'},502)}}
+if(u.pathname==='/api/catalog'){const q=(u.searchParams.get('q')||'').trim().slice(0,100);const category=Number(u.searchParams.get('category')||0);const page=Number(u.searchParams.get('page')||1);const sort=u.searchParams.get('sort')||'';const sortMap={newest:['new','desc'],price_asc:['price','asc'],price_desc:['price','desc'],views:['click','desc']};if(sort&&(!Object.hasOwn(sortMap,sort)||q))return json({error:'Unsupported sort'},400);if(category&&(!Number.isInteger(category)||category<1||category>999))return json({error:'Invalid category'},400);if(!Number.isInteger(page)||page<1||page>1000)return json({error:'Invalid page'},400);const target=new URL(ORIGIN);target.searchParams.set('m','home');target.searchParams.set('c',q?'Search':category?'Lists':'Index');target.searchParams.set('a',q?'lists':'index');if(q){target.searchParams.set('keywords',q);target.searchParams.set('method','1');target.searchParams.set('channelid','2')}if(category)target.searchParams.set('tid',String(category));if(sort){target.searchParams.set('sort',sortMap[sort][0]);target.searchParams.set('sort_asc',sortMap[sort][1])}if(page>1)target.searchParams.set('page',String(page));try{return json(await readCatalog(target,{category,page,sort,query:q}))}catch(e){console.error('catalog upstream:',e?.name,e?.message);return json({error:'Source unavailable'},502)}}
 if(u.pathname==='/api/detail'){const id=u.searchParams.get('id')||'';if(!/^[1-9]\d{0,9}$/.test(id))return json({error:'Invalid product ID'},400);try{const item=detail(await source(`${ORIGIN}/?m=home&c=View&a=index&aid=${id}`),id);const gallery=env.BUILD_STATIC?{images:[item.image],galleryStatus:'unavailable'}:await sellerImages(item.buy,item.image);item.images=gallery.images;item.galleryStatus=gallery.galleryStatus;item.image=item.images[0];return json(item)}catch(e){console.error('detail upstream:',e?.name,e?.message);return json({error:'Source unavailable'},502)}}
 return new Response('Not found',{status:404})}};

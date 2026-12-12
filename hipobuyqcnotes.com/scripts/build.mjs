@@ -8,7 +8,8 @@ const tag=`<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YXWSVE47YC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YXWSVE47YC');</script>`;
 const embed=(html,script)=>html.replace('<head>','<head>'+tag).replace('__CLIENT_SCRIPT__',()=>script.replace(/<\/script/gi,'<\\/script')).replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi,'');
-let code=homeFallbackSource(page,'Hipobuy QC Notes')+catalogFallbackSource(page,client,'Hipobuy QC Notes')+template.replace('__PAGE__',()=>JSON.stringify(embed(page,client))).replace('__GUIDE_PAGE__',()=>JSON.stringify(embed(guides,guideClient))).replace('export default {async fetch(request,env={})', 'const application={async fetch(request,env={})');
+const recovery=await read('worker/catalog-snapshot.json');
+let code=homeFallbackSource(page,'Hipobuy QC Notes')+catalogFallbackSource(page,client,'Hipobuy QC Notes')+template.replace('__RECOVERY_CATALOG__',()=>recovery).replace('__PAGE__',()=>JSON.stringify(embed(page,client))).replace('__GUIDE_PAGE__',()=>JSON.stringify(embed(guides,guideClient))).replace('export default {async fetch(request,env={})', 'const application={async fetch(request,env={})');
 code+=`\nconst PUBLIC_ORIGIN='https://hipobuyqcnotes.com';
 const paths=['/','/products','/categories','/guides','/guides/reading-qc-photos','/guides/measurement-checks','/guides/extra-photo-requests',...Array.from({length:10},(_,i)=>'/category/'+(i+2))];
 export default {async fetch(request,env,ctx){
@@ -26,8 +27,11 @@ export default {async fetch(request,env,ctx){
  const canonical=canonicalUrl.href.replaceAll('&','&amp;');
  if(url.searchParams.get('q'))headers.set('x-robots-tag','noindex,follow');
  let html=await response.text(),status=response.status;
- if(url.pathname!=='/'&&['/products','/categories'].includes(url.pathname)||/^\\/(?:category|product)\\/\\d+$/.test(url.pathname)){const rendered=await renderCatalogFallback(html,url);html=rendered.html;status=rendered.status;if(status!==200){headers.set('x-robots-tag','noindex,follow');headers.set('retry-after','60');}}
- if(url.pathname==='/')html=renderHomeFallback(html,lang||'en');
+ if(url.pathname!=='/'&&['/products','/categories'].includes(url.pathname)||/^\\/(?:category|product)\\/\\d+$/.test(url.pathname)){const rendered=await renderCatalogFallback(html,url,env);html=rendered.html;status=rendered.status;if(status!==200){headers.set('x-robots-tag','noindex,follow');headers.set('retry-after','60');}}
+ if(url.pathname==='/'){
+  html=renderHomeFallback(html,lang||'en');
+  if(!env?.BUILD_STATIC)html=withCatalogSnapshot(html,new URLSearchParams({category:'1',page:String(FEATURED_PAGE)}),recoveryCatalog(1,FEATURED_PAGE,'',''));
+ }
  html=html.replace(/<link\\b[^>]*rel=["']canonical["'][^>]*>/gi,'');
  html=html.replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');
  return new Response(html,{status,headers});

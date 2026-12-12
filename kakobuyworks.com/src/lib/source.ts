@@ -213,6 +213,12 @@ export async function getCategories(): Promise<SourceCategory[]> {
   return categories;
 }
 
+export async function getRecentProducts(): Promise<SourceProduct[]> {
+  const products = parseProducts(await fetchSource('/'));
+  if (!products.length) throw new SourceUnavailableError('Source homepage contained no products');
+  return products;
+}
+
 export async function getProductPage(options: {
   categoryId?: string;
   query?: string;
@@ -235,9 +241,18 @@ export async function getProductPage(options: {
   }
   if (page > 1) params.set('page', String(page));
 
-  const html = await fetchSource(`/?${params.toString()}`);
-  const products = parseProducts(html);
-  const totals = parseCatalogTotals(html, products.length);
+  let products: SourceProduct[];
+  let totals: ReturnType<typeof parseCatalogTotals>;
+  try {
+    const html = await fetchSource(`/?${params.toString()}`);
+    products = parseProducts(html);
+    totals = parseCatalogTotals(html, products.length);
+  } catch (error) {
+    if (!(error instanceof SourceUnavailableError) || page !== 1 || options.query ||
+      (options.categoryId && options.categoryId !== '1')) throw error;
+    products = await getRecentProducts();
+    totals = { totalPages: 1, totalProducts: products.length };
+  }
   const fallbackIds = !options.query && options.categoryId ? (CATEGORY_FALLBACK_IDS[options.categoryId] || []) : [];
   totals.totalProducts += fallbackIds.length;
   if (fallbackIds.length && page === totals.totalPages) {

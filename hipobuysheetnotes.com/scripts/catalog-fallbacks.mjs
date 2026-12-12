@@ -8,7 +8,7 @@ export function catalogFallbackSource(page,client,siteName){
  return 'const CATALOG_COPY='+JSON.stringify(data.copy)+';\nconst CATALOG_LANGS='+JSON.stringify(data.languages)+';\nconst CATALOG_SITE_NAME='+JSON.stringify(siteName)+';\nconst CATALOG_CATEGORY_NAMES='+categoryNames+';\n'+String(renderCatalogFallback).replace('/* PRODUCT_NAMES */',()=>names)+'\n';
 }
 
-async function renderCatalogFallback(html,url){
+async function renderCatalogFallback(html,url,env={}){
  const languageBases={'en-GB':'en','en-AU':'en','en-NZ':'en','en-CA':'en','pt-BR':'pt','es-MX':'es','de-CH':'de'};
  const lang=Object.hasOwn(CATALOG_LANGS,url.searchParams.get('lang'))?url.searchParams.get('lang'):'en';
  const state={lang},baseLang=()=>languageBases[lang]||lang,t=CATALOG_COPY[baseLang()];
@@ -31,7 +31,16 @@ async function renderCatalogFallback(html,url){
    const target=new URL(ORIGIN);target.search=new URLSearchParams({m:'home',c:query?'Search':'Lists',a:query?'lists':'index',tid:String(categoryId||1),page:String(page)});
    if(query){target.searchParams.set('keywords',query);target.searchParams.set('method','1');target.searchParams.set('channelid','2');}
    if(sort&&!query){target.searchParams.set('sort',sorts[sort][0]);target.searchParams.set('sort_asc',sorts[sort][1]);}
-   const sourceHtml=await source(target.href),cats=categories(sourceHtml),items=products(sourceHtml),info=pagination(sourceHtml);
+   const info=await readCatalog(target,{category:categoryId||1,page,sort,query});
+   const {categories:cats,products:items}=info;
+   if(!env.BUILD_STATIC){
+    const params=new URLSearchParams();
+    if(!query||categoryId)params.set('category',String(categoryId||1));
+    if(query)params.set('q',query);
+    if(sort)params.set('sort',sort);
+    if(page>1)params.set('page',String(page));
+    html=withCatalogSnapshot(html,params,info);
+   }
    const catName=x=>CATALOG_CATEGORY_NAMES[x.id]?.[baseLang()]||x.name;
    if(categoryId&&!cats.some(x=>x.id===categoryId))return {html:'Not found',status:404};
    if(page>1&&info.totalPages&&page>info.totalPages)return {html:'Not found',status:404};
