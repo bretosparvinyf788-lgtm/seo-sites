@@ -59,7 +59,9 @@ export async function getLiveCatalog(category,page=1,sort='0',ctx){
   return data;
  }catch(error){
   const backup=catalogSnapshotPage({category:category?categorySlugs.indexOf(category)+2:0,page,sort:{'1':'price-low','2':'price-high'}[sort]});
-  return {...backup,products:backup.products.map(snapshotUSFansProduct)};
+  return {...backup,products:backup.products.map(({id,title,image,price,category})=>({
+   id,original_title:title,image,price,category:categorySlugs[category-2],
+  }))};
  }
 }
 const RECENT_DETAILS={

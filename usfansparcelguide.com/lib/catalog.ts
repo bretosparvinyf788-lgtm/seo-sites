@@ -87,7 +87,9 @@ export async function getCatalog(category=0,page=1,sort='newest') {
   return {...data,partial:false};
  } catch(error) {
   const backup=catalogSnapshotPage({category,page,sort});
-  return {...backup,products:backup.products.map(snapshotProduct)};
+  return {...backup,products:backup.products.map(({id,title,image,price,category})=>({
+   id,originalTitle:title,title:englishTitle(title,category),image,price,category,sourceUrl:SOURCE+'/?m=home&c=View&a=index&aid='+id,
+  }))};
  }
 }
 export function parseWeidianGallery(html:string,itemId:string):string[]{

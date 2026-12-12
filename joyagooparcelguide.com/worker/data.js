@@ -23,7 +23,7 @@ async function catalog(category,page,sort='default',featured=false){
     return data;
   }catch(error){
   const backup=catalogSnapshotPage({category,page,sort});
-  return {...backup,products:backup.products.map(snapshotCatalogProduct)};
+  return {...backup,products:backup.products.map(({id,title,image,price,category})=>({id,originalTitle:title,image,price,category}))};
   }
 }
 function parseDetail(html,id){const originalTitle=clean(cap(html,/<h1\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h1>/i));const image=imageUrl(cap(html,/<img\b[^>]*id="mainImage"[^>]*src="([^"]+)"/i));if(!originalTitle||!image)throw Error('Missing product');const block=cap(html,/<div\b[^>]*class="thumbnail-carousel"[^>]*>([\s\S]*?)<\/div>/i);const photos=[...new Set([...block.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map(m=>imageUrl(m[1])).filter(x=>x&&x!==image))];let itemId='';for(const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/gi)){let raw=decode(m[1]);try{raw=decodeURIComponent(raw)}catch{}const hit=raw.match(/weidian\.com\/item\.html\?itemID=(\d{5,15})/i)||raw.match(/(?:joyagoo|joyabuy)\.com\/product\/\?shop_type=weidian&id=(\d{5,15})/i)||raw.match(/litbuy\.com\/product\/2\/(\d{5,15})/i);if(hit){itemId=hit[1];break}}return {id,originalTitle,image,photos,itemId,category:infer(originalTitle),price:Number(clean(cap(html,/<span\b[^>]*class="current-price price"[^>]*>([\s\S]*?)<\/span>/i)).replace(/[^0-9.]/g,''))}}

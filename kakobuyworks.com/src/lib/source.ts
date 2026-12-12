@@ -56,6 +56,7 @@ export type SourceProductPage = {
   page: number;
   totalPages: number;
   totalProducts: number;
+  partial?: boolean;
 };
 
 function absoluteUrl(value?: string | null) {
@@ -277,7 +278,7 @@ export async function getProductPage(options: {
   } catch (error) {
     if (!(error instanceof SourceUnavailableError)) throw error;
     const backup = catalogSnapshotPage({category:Number(options.categoryId || 0),query:options.query,page,sort:options.sort});
-    return {products:backup.products.map(snapshotSourceProduct),page,totalPages:backup.totalPages,totalProducts:backup.totalItems};
+    return {products:backup.products.map(snapshotSourceProduct),page,totalPages:backup.totalPages,totalProducts:backup.totalItems,partial:true};
 
   }
   const fallbackIds = !options.query && options.categoryId ? (CATEGORY_FALLBACK_IDS[options.categoryId] || []) : [];

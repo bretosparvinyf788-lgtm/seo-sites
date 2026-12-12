@@ -20,7 +20,9 @@ function featuredCatalog(){
 
 function recoveryCatalog(category,page,sort,query){
   const backup=catalogSnapshotPage({category,page,sort,query});
-  const products=backup.products.map(p=>({...p,categoryId:p.category,price:'$'+p.price.toFixed(2),sourceUrl:ORIGIN+'/?m=home&c=View&a=index&aid='+p.id}));
+  const products=backup.products.map(({id,title,image,price,category})=>({
+    id,title,image,categoryId:category,price:'$'+price.toFixed(2),sourceUrl:ORIGIN+'/?m=home&c=View&a=index&aid='+id,
+  }));
   return {...backup,products,categories:RECOVERY_CATALOG.categories,page,sort,fetchedAt:RECOVERY_CATALOG.fetchedAt};
 }
 

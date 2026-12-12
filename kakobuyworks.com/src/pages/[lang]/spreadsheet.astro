@@ -15,6 +15,7 @@ let categories = [];
 let totalPages = 0;
 let totalProducts = 0;
 let sourceUnavailable = false;
+let usingSnapshot = false;
 let invalidPage = false;
 try {
   const [sourceCategories, productPage] = await Promise.all([getCategories(), getProductPage({ categoryId: '1', page, sort })]);
@@ -22,6 +23,7 @@ try {
   products = productPage.products;
   totalPages = productPage.totalPages;
   totalProducts = productPage.totalProducts;
+  usingSnapshot = productPage.partial === true;
 } catch (error) {
   if (error instanceof SourceNotFoundError) invalidPage = true;
   else {
@@ -56,6 +58,7 @@ const canonicalPath = page > 1 ? `/${lang}/spreadsheet/?page=${page}` : `/${lang
           </select>
         </form>
       </div>
+      {usingSnapshot && <p role="status">{lang === 'zh' ? '实时来源暂不可用，当前显示已保存的商品目录。' : 'Showing the saved catalog while the live source is unavailable.'}</p>}
       <ProductGrid products={invalidPage ? [] : products} lang={lang} detailsLabel={copy.sections.details} emptyText={sourceUnavailable ? copy.listing.sourceError : copy.listing.noResults} />
       {products.length > 0 && <nav class="pagination" aria-label="Pagination">
         <span class="pagination-summary">{page} / {totalPages} · {totalProducts.toLocaleString(lang)}</span>

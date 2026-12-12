@@ -25,7 +25,9 @@ async function catalog(category,page,sort){
   return data;
  }catch(error){
   const backup=catalogSnapshotPage({category,page,sort});
-  return {...backup,products:backup.products.map(snapshotCatalogProduct)};
+  return {...backup,products:backup.products.map(({id,title,image,price,category,itemId,references})=>({
+   id,originalTitle:title,image,price,category,itemId,photos:references,
+  }))};
  }
 }
 
