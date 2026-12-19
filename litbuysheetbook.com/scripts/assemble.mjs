@@ -22,4 +22,4 @@ fs.writeFileSync('fixtures/snapshot.json',JSON.stringify(products,null,2));
 console.log('Assembled',products.length,'verified products, rate date',rates.date);
 
 // Site-local build revision: balanced product layout, 2026-12-19.
-console.log("Product detail layout revision: 20261219b");
+console.log("Product detail layout revision: 20261219e");
