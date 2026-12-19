@@ -3,13 +3,14 @@ import {sourceSnapshotCode} from '../../shared-product-media/build-source-snapsh
 import {catalogFallbackSource} from './catalog-fallbacks.mjs';
 import {homeFallbackSource} from './home-fallbacks.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const layout=await readFile(new URL('../../product-layout-v1.js',import.meta.url),'utf8');
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
 const [template,page,client,guides,guideClient]=await Promise.all(['worker/index.js','worker/page.html','worker/client.js','worker/guides-page.html','worker/guides-client.js'].map(read));
 const tag=`<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YXWSVE47YC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YXWSVE47YC');</script>`;
-const embed=(html,script)=>html.replace('<head>','<head>'+tag).replace('__CLIENT_SCRIPT__',()=>script.replace(/<\/script/gi,'<\\/script')).replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi,'');
+const embed=(html,script)=>html.replace('<head>','<head>'+tag).replace('__CLIENT_SCRIPT__',()=>(script+'\n'+layout).replace(/<\/script/gi,'<\\/script')).replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi,'');
 const recovery=await read('worker/catalog-snapshot.json');
 let code=sourceSnapshotCode()+weidianPhotosCode()+(await read('../shared-product-media/cover.js')).replace('export default ','')+'\nconst VERIFIED_MAIN_COVERS='+await read('../shared-product-media/covers.json')+';\n'+'const HOME_SELECTION='+await read('../shared-product-media/home-selection.json')+';\n'+'const VERIFIED_SELLER_MEDIA='+await read('../shared-product-media/seller.json')+';\n'+homeFallbackSource(page,'Hipobuy QC Notes')+catalogFallbackSource(page,client,'Hipobuy QC Notes')+template.replace('__RECOVERY_CATALOG__',()=>recovery).replace('__PAGE__',()=>JSON.stringify(embed(page,client))).replace('__GUIDE_PAGE__',()=>JSON.stringify(embed(guides,guideClient))).replace('export default {async fetch(request,env={})', 'const application={async fetch(request,env={})');
 code+=`\nconst PUBLIC_ORIGIN='https://hipobuyqcnotes.com';

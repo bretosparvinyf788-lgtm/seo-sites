@@ -1,0 +1,16 @@
+/* Unified product detail layout; scoped to existing detail components. */
+.product-detail{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:36px!important;align-items:start!important}
+.product-detail>.gallery,.product-detail>.detail-info{min-width:0}
+.product-detail .gallery-main{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;position:relative}
+.product-detail .gallery-main img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+.product-detail .thumbnails{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto!important;max-width:100%;padding-bottom:8px}
+.product-detail .thumbnails button{flex:0 0 78px!important;width:78px!important;height:78px!important}
+.product-detail .thumbnails img,.product-detail .product-styles img{width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:1/1!important;background:#fff}
+.product-detail .product-styles{margin:24px 0 0!important;padding:0!important;width:100%!important}
+.product-detail .product-styles .qc-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;max-height:310px;overflow-y:auto}
+.product-detail .product-styles .qc-grid a{min-width:0;aspect-ratio:1/1;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+.photo-section{border-top:1px solid #ddd;margin-top:36px!important;padding-top:32px!important}
+.photo-section .reference-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+.photo-section .reference-grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:8px}
+@media(max-width:950px){.product-detail{gap:24px!important}.product-detail .product-styles .qc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){.product-detail{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}.photo-section .reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
