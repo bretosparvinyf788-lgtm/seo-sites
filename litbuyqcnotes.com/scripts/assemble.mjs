@@ -24,4 +24,4 @@ for(const file of ['render.js','beginner.js','server.js'])code+=fs.readFileSync(
 fs.mkdirSync('worker',{recursive:true});fs.writeFileSync('worker/index.js',code);console.log('Assembled QC Notes:',snapshot.length,'new source products,',archive.length,'previous selection items retained for bookmarks,',Object.values(references).flat().length,'local references.');
 
 // Site-local build revision: balanced product layout, 2026-12-19.
-console.log("Product detail layout revision: 20261219e");
+console.log("Product detail layout revision: 20261219f");
