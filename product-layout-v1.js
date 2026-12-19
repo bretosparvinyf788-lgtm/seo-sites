@@ -1,7 +1,7 @@
 ;(()=>{
   const isProduct=()=>/\/(?:product|products)\/\d+(?:\/|$)/i.test(location.pathname);
   const doc=document;
-  const id='km-product-layout-v2';
+  const id='km-product-layout-v2a';
   const css=`
 .km-detail-layout{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:36px!important;align-items:start!important;max-width:100%!important}
 .km-detail-left,.km-detail-right{min-width:0!important;max-width:100%!important}
@@ -49,8 +49,8 @@
   const layouts='.detail-layout,.product-detail,.detail-grid,.detail';
   const sell='.seller-thumbs,.gallery-strip,.thumbnails,.thumbs,.detail-thumbs,.seller-gallery-strip,.gallery-thumbs,[data-seller-thumbs]';
   const styleSection='.product-styles,.gallery-styles,.style-photos,.pages-style-photos,.style-section,.variant-section,.style-gallery,.product-variants';
-  const styleGrid='.pages-style-grid,.style-grid,.styles-grid,.variant-grid,.style-thumbs,.variant-thumbs,.qc-grid,.qcgrid,.style-photos-grid';
-  const qcGrid='.qc-grid,.qcgrid,.qc-images,.qc-photos,.qc-photo-grid,.qc-list,.qc>.grid,.reference-grid';
+  const styleGrid='.pages-style-grid,.style-grid,.styles-grid,.variant-grid,.style-thumbs,.variant-thumbs,.qc-grid,.qcgrid,.style-photos-grid,.qc-gallery';
+  const qcGrid='.qc-grid,.qcgrid,.qc-images,.qc-photos,.qc-photo-grid,.qc-list,.qc>.grid,.reference-grid,.qc-panel>.qc-gallery';
   const section='.qc-section,.qc-panel,.qc-gallery,.qc,.reference-section,section';
   const isReact=()=>!!doc.querySelector('[id="__next"],script[src*="/_next/"],script[src*="/assets/index-"]');
   const tag=(el,cls)=>{if(el)el.classList.add(cls)};
@@ -108,7 +108,7 @@
     }
     for(const grid of doc.querySelectorAll(qcGrid)){
       if(grid.closest(styleSection)||grid.classList.contains('km-style-grid')||!grid.querySelector('img'))continue;
-      tag(grid,'km-qc-grid');const sec=grid.closest(section);if(sec&&!sec.contains(root))tag(sec,'km-qc-section');
+      tag(grid,'km-qc-grid');const sec=grid.parentElement?.closest(section)||grid.closest(section);if(sec&&!sec.contains(root))tag(sec,'km-qc-section');
     }
   }
   function schedule(){if(isProduct()&&!pending){pending=true;requestAnimationFrame(apply)}}
