@@ -20,3 +20,6 @@ const constants=sourceSnapshotCode()+weidianPhotosCode()+fs.readFileSync(new URL
 fs.writeFileSync('worker/index.js',constants+data+'\n'+content+'\nconst CSS='+JSON.stringify(fs.readFileSync('src/style.css','utf8'))+';\nconst CLIENT='+JSON.stringify('const TERMS='+JSON.stringify(vm.runInContext('TERMS',context))+';\n'+context.title.toString()+';\n'+(fs.readFileSync('src/client.js','utf8')+'\n'+fs.readFileSync(new URL('../../product-layout-v1.js',import.meta.url),'utf8')))+';\n'+fs.readFileSync('src/render.js','utf8')+'\n'+fs.readFileSync('src/server.js','utf8'));
 fs.writeFileSync('fixtures/snapshot.json',JSON.stringify(products,null,2));
 console.log('Assembled',products.length,'verified products, rate date',rates.date);
+
+// Site-local build revision: balanced product layout, 2026-12-19.
+console.log("Product detail layout revision: 20261219b");

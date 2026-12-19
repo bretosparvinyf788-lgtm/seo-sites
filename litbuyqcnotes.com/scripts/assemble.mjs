@@ -22,3 +22,6 @@ code+=localeExtension+'\n'+faqExtension+'\n'+beginnerExtension+'\n';
 code+='const CSS='+JSON.stringify(fs.readFileSync('src/style.css','utf8'))+';\nconst CLIENT='+JSON.stringify(titleCode+(fs.readFileSync('src/client.js','utf8')+'\n'+fs.readFileSync(new URL('../../product-layout-v1.js',import.meta.url),'utf8'))+'\n'+fs.readFileSync('src/retention-client.js','utf8'))+';\n';
 for(const file of ['render.js','beginner.js','server.js'])code+=fs.readFileSync('src/'+file,'utf8')+'\n';
 fs.mkdirSync('worker',{recursive:true});fs.writeFileSync('worker/index.js',code);console.log('Assembled QC Notes:',snapshot.length,'new source products,',archive.length,'previous selection items retained for bookmarks,',Object.values(references).flat().length,'local references.');
+
+// Site-local build revision: balanced product layout, 2026-12-19.
+console.log("Product detail layout revision: 20261219b");
