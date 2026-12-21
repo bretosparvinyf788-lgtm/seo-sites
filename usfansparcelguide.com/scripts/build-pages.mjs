@@ -18,3 +18,5 @@ await import('./prepare-indexnow.mjs');
 import {writeStaticFallbacks} from "./static-fallbacks.mjs";
 process.env.USFANS_STATIC_EXPORT="1";
 await writeStaticFallbacks({out:"cloudflare-output",worker:"cloudflare-output/_worker.js/index.js",origin:"https://usfansparcelguide.com"});
+
+console.log("Product detail alignment revision: 20261221h");

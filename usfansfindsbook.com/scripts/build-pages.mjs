@@ -11,3 +11,5 @@ await writeFile('dist/client/_routes.json',JSON.stringify({version:1,include:['/
 
 
 await import('./prepare-indexnow.mjs');
+
+console.log("Product detail alignment revision: 20261221h");

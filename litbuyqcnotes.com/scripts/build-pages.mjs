@@ -23,3 +23,5 @@ await import('./prepare-indexnow.mjs');
 
 import {writeStaticFallbacks} from "./static-fallbacks.mjs";
 await writeStaticFallbacks({"out": "dist", "worker": "dist/_worker.js", "origin": "https://litbuyqcnotes.com"});
+
+console.log("Product detail alignment revision: 20261221h");
