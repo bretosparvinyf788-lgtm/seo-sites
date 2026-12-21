@@ -1,3 +1,4 @@
+function repairedCatalogCover(id:string){switch(String(id)){case "1889":return "https://si.geilicdn.com/pcitem901900035971-43150000019424b1a71e0a23038e_1200_1200.jpg";case "1072":return "https://si.geilicdn.com/open1830593309-1234478995-6b40000001979fb53d270a23b491_1200_1200.jpg";case "1005":return "https://si.geilicdn.com/open1864165481-1234478995-5a3600000195c5b67e660aa0834c_1200_1200.jpg";default:return "";}}
 import {getWeidianPhotos} from '../../shared-product-media/weidian-photos.js';
 import {catalogSnapshotPage,catalogSnapshotProduct} from './source-snapshot.generated.js';
 import homeSelection from '../../shared-product-media/home-selection.json' with { type: 'json' };
@@ -40,7 +41,7 @@ export function parseCatalog(html:string,category=0) {
  const products:Product[]=[];
  for(const m of html.matchAll(/<a\b[^>]*href="[^"]*[?&]aid=(\d+)[^"]*"[^>]*class="product-card[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)) {
   const b=m[2],originalTitle=clean(capture(b,/<h3\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h3>/i));
-  const img=image(capture(b,/<img\b[^>]*data-src="([^"]+)"/i)||capture(b,/<img\b[^>]*src="([^"]+)"/i));
+  const img=image(capture(b,/<img\b[^>]*data-src="([^"]+)"/i)||capture(b,/<img\b[^>]*src="([^"]+)"/i))||repairedCatalogCover(m[1]);
   const price=Number(clean(capture(b,/<span\b[^>]*class="price"[^>]*>([\s\S]*?)<\/span>/i)).replace(/[^0-9.]/g,'')); const cid=category||inferCategory(originalTitle);
   if(img&&originalTitle&&!products.some(p=>p.id===m[1])) products.push({id:m[1],originalTitle,title:englishTitle(originalTitle,cid),image:img,price,category:cid,sourceUrl:`${SOURCE}/?m=home&c=View&a=index&aid=${m[1]}`});
  }
@@ -48,7 +49,7 @@ export function parseCatalog(html:string,category=0) {
  return {products,totalPages:pages?Number(pages[1]):1,totalItems:pages?Number(pages[2]):products.length};
 }
 export function parseDetail(html:string,id:string):Product {
- const originalTitle=clean(capture(html,/<h1\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h1>/i)); const cover=image(capture(html,/<img\b[^>]*id="mainImage"[^>]*src="([^"]+)"/i));
+ const originalTitle=clean(capture(html,/<h1\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h1>/i)); const cover=image(capture(html,/<img\b[^>]*id="mainImage"[^>]*src="([^"]+)"/i))||repairedCatalogCover(id);
  if(!originalTitle||!cover) throw new Error('Product unavailable');
  const block=capture(html,/<div\b[^>]*class="thumbnail-carousel"[^>]*>([\s\S]*?)<\/div>/i); const gallery=[...new Set([cover,...[...block.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map(m=>image(m[1]))].filter(Boolean))];
  const qc:string[]=[];for(const section of html.matchAll(/<(?:section|div)\b[^>]*(?:id|class)="[^"]*(?:qc[-_ ]?(?:photos|gallery)|quality[-_ ]?control)[^"]*"[^>]*>([\s\S]*?)<\/(?:section|div)>/gi)) for(const im of section[1].matchAll(/<img\b[^>]*(?:data-src|src)="([^"]+)"/gi)){const src=image(im[1]);if(src&&!qc.includes(src))qc.push(src);}

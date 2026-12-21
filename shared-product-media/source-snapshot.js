@@ -32,6 +32,9 @@ export function createCatalogSnapshot(historicalProducts, supplementalProducts, 
     });
   }
 
+  for (const [id,image] of Object.entries({"1889": "https://si.geilicdn.com/pcitem901900035971-43150000019424b1a71e0a23038e_1200_1200.jpg", "1072": "https://si.geilicdn.com/open1830593309-1234478995-6b40000001979fb53d270a23b491_1200_1200.jpg", "1005": "https://si.geilicdn.com/open1864165481-1234478995-5a3600000195c5b67e660aa0834c_1200_1200.jpg"})) {
+    const product=snapshotById.get(id); if(product)product.image=image;
+  }
   const snapshotProducts = [...snapshotById.values()].sort((a, b) => Number(b.id) - Number(a.id));
   const SNAPSHOT_PAGE_SIZE = 50;
 

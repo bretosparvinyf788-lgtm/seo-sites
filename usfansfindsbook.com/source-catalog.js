@@ -1,3 +1,4 @@
+function repairedCatalogCover(id){switch(String(id)){case "1889":return "https://si.geilicdn.com/pcitem901900035971-43150000019424b1a71e0a23038e_1200_1200.jpg";case "1072":return "https://si.geilicdn.com/open1830593309-1234478995-6b40000001979fb53d270a23b491_1200_1200.jpg";case "1005":return "https://si.geilicdn.com/open1864165481-1234478995-5a3600000195c5b67e660aa0834c_1200_1200.jpg";default:return "";}}
 import {catalogSnapshotPage,catalogSnapshotProduct,runtimeData,verifiedMainCover,parseWeidianPhotos,getWeidianPhotos} from './catalog-runtime-data.js';
 
 export const sourceOrigin='https://www.kakobuymake.com';
@@ -14,7 +15,7 @@ export function parseSourceCatalog(html,category){
  const products=[];
  for(const m of html.matchAll(/<a\b[^>]*href="[^"]*[?&]aid=(\d+)[^"]*"[^>]*class="product-card[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)){
   const original=clean(capture(m[2],/<h3\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h3>/i));
-  const image=sourceImage(capture(m[2],/<img\b[^>]*data-src="([^"]+)"/i)||capture(m[2],/<img\b[^>]*src="([^"]+)"/i));
+  const image=sourceImage(capture(m[2],/<img\b[^>]*data-src="([^"]+)"/i)||capture(m[2],/<img\b[^>]*src="([^"]+)"/i))||repairedCatalogCover(m[1]);
   const price=Number(clean(capture(m[2],/<span\b[^>]*class="price"[^>]*>([\s\S]*?)<\/span>/i)).replace(/[^0-9.]/g,''));
   if(original&&image&&!products.some(p=>p.id===m[1]))products.push({id:m[1],original_title:original,image,price,category:category||inferCategory(original)});
  }
@@ -24,7 +25,7 @@ export function parseSourceCatalog(html,category){
 }
 export function parseSourceProduct(html,id){
  const original=clean(capture(html,/<h1\b[^>]*class="product-title"[^>]*>([\s\S]*?)<\/h1>/i));
- const image=sourceImage(capture(html,/<img\b[^>]*id="mainImage"[^>]*src="([^"]+)"/i));
+ const image=sourceImage(capture(html,/<img\b[^>]*id="mainImage"[^>]*src="([^"]+)"/i))||repairedCatalogCover(id);
  if(!original||!image)throw Error('Product missing');
  const breadcrumb=clean(capture(html,/<div\b[^>]*class="product-breadcrumb"[^>]*>([\s\S]*?)<\/div>/i));
  const index=sourceNames.findIndex(s=>breadcrumb.includes(s));
