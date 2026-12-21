@@ -13,7 +13,7 @@ const patchProductHtml = `function latestProductLayout(response,url){
  if(!/\\/products\\/\\d+(?:\\/|$)/.test(url.pathname)||!response.headers.get('Content-Type')?.includes('text/html'))return response;
  return new HTMLRewriter()
  .on('script[src*="product-layout-v1.js"],script[src*="product-layout-clean.js"]',{element(e){e.remove()}})
- .on('body',{element(e){e.append('<script defer src="/product-layout-v1.js?v=20261221m"></script>',{html:true})}})
+ .on('body',{element(e){e.append('<script defer src="/product-layout-v1.js?v=20261221n"></script>',{html:true})}})
  .transform(response);
 }
 `;
@@ -27,4 +27,4 @@ await writeFile('dist/client/_routes.json',JSON.stringify({version:1,include:['/
 
 await import('./prepare-indexnow.mjs');
 
-console.log("Product detail alignment revision: 20261221m");
+console.log("Product detail alignment revision: 20261221n");
