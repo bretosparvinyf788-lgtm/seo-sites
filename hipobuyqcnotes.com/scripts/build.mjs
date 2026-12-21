@@ -53,4 +53,4 @@ import {writeStaticFallbacks} from "./static-fallbacks.mjs";
 await writeStaticFallbacks({"out": "dist", "worker": "dist/_worker.js", "origin": "https://hipobuyqcnotes.com"});
 
 // Site-local build revision: balanced product layout, 2026-12-19.
-console.log("Product detail layout revision: 20261221j");
+console.log("Product detail layout revision: 20261221k");
