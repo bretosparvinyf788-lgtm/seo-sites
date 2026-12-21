@@ -2,7 +2,7 @@ import {weidianPhotosCode} from '../../shared-product-media/build-weidian-photos
 import {sourceSnapshotCode} from '../../shared-product-media/build-source-snapshot.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-const read=f=>fs.readFileSync(new URL('../worker/'+f,import.meta.url),'utf8')+(f==='client.js'?'\n'+fs.readFileSync(new URL('../../product-layout-v1.js',import.meta.url),'utf8').replace('\n`;\n  const layouts','\n.km-detail-layout .km-detail-right .km-style-grid{margin:0!important;}\n`;\n  const layouts'):'');
+const read=f=>fs.readFileSync(new URL('../worker/'+f,import.meta.url),'utf8')+(f==='client.js'?'\n'+fs.readFileSync(new URL('../../product-layout-v1.js',import.meta.url),'utf8'):'');
 const logo=read('logo.js').replace('export default ','const LOGO=');
 const shotFiles=['registration.jpg','catalog.jpg','detail.jpg','currentoptions.jpg','payment.jpg','warehouse.jpg','estimation.jpg','tracking.jpg'];
 const assetMeta=JSON.parse(fs.readFileSync(new URL('../guide-assets/manifest.json',import.meta.url),'utf8'));
