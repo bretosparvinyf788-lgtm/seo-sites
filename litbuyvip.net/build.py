@@ -48,6 +48,13 @@ if (overrides / 'manifest.json').is_file():
             raise SystemExit('Override target missing: ' + entry['path'])
         target.write_bytes(content)
     print('Verified overrides: ' + ', '.join(entry['path'] for entry in patch_manifest['files']))
+app_version = hashlib.sha256((stage / 'app.js').read_bytes()).hexdigest()[:12]
+for page in stage.rglob('*.html'):
+    text = page.read_text()
+    updated = text.replace('src="/app.js"', 'src="/app.js?v=' + app_version + '"')
+    if updated != text:
+        page.write_text(updated)
+print('Versioned application script: ' + app_version)
 if out.exists():
     shutil.rmtree(out)
 stage.rename(out)
