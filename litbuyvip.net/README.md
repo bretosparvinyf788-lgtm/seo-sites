@@ -1,52 +1,20 @@
-# LitBuyVIP production website
+# LitBuy VIP production release
 
-Production-ready static site for **https://litbuyvip.net/**.
+Verified release of the current LitBuy VIP website for https://litbuyvip.net.
 
-## Included
-
-- Responsive homepage with 120 product records, category filters, pagination, QC finder, shipping tools and multilingual UI
-- Four crawlable intent hubs for the spreadsheet, QC Finder, shipping calculator and W2C categories
-- Independent Buyer Guides archive with 15 long-form English articles
-- `robots.txt`, `sitemap.xml`, canonical URLs, Open Graph metadata, structured data and a custom 404 page
-- Cloudflare Pages `_headers` and `_redirects`
-- PWA manifest, icons, `.nojekyll`, Git attributes and deployment checklist
-
-## GitHub
-
-Upload the contents of this folder to the root of the repository and commit to `main`.
-
-Command-line example:
-
-```bash
-git init
-git add .
-git commit -m "Deploy LitBuyVIP production site"
-git branch -M main
-git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
-git push -u origin main
-```
+- 5,971 products, 24 interface languages, 25 detailed FAQ answers.
+- Real product galleries and QC source records; source gaps remain explicit.
+- Both guides have 10 illustrated steps. Desktop steps 5–10 use explicitly labeled official mobile interface references.
+- GA4: G-GSFDB3SB4S. Referral code: E32JME4UQ.
 
 ## Cloudflare Pages
 
-Connect the GitHub repository to Cloudflare Pages.
+Keep the existing project and domain binding. Set root directory to `litbuyvip.net`, build command to `python3 build.py`, and output directory to `dist`.
 
-- Production branch: `main`
-- Framework preset: `None`
-- Build command: leave empty
-- Build output directory: `/` (repository root)
-- Custom domain: `litbuyvip.net`
+`python3 build.py` verifies every archive part and the complete SHA-256 checksum, extracts the complete static release, checks the catalog and required routes, and writes `dist/`. It uses Python's standard library and needs no network downloads or credentials.
 
-The `_headers` file prevents `*.pages.dev` preview URLs from being indexed while allowing the custom production domain to be indexed.
+The release package is split into small binary parts in `release/`; `release/release.json` identifies the exact source commit and checksums. The original output is included in full, with the Bing verification file retained and old top-level routes redirected to the replacement pages. No account credentials are included.
 
-## Google Search Console
+## Publish status
 
-1. Add `litbuyvip.net` as a Domain property and complete DNS verification, or use a URL-prefix property.
-2. Verify these URLs after deployment:
-   - `https://litbuyvip.net/robots.txt`
-   - `https://litbuyvip.net/sitemap.xml`
-3. Submit `https://litbuyvip.net/sitemap.xml` in Search Console.
-4. Inspect the homepage, the four intent hubs and the newest guide URLs, then request indexing after the live deployment is confirmed.
-
-## Important
-
-The site links to product images and product detail pages on `kakobuymake.com`. Confirm that those URLs remain available before each production release.
+The deployment branch prepares the complete release. Production cutover requires the Cloudflare account that owns litbuyvip.net; a source commit alone does not certify that the custom domain has updated.
