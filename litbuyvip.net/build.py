@@ -33,6 +33,21 @@ if len(catalog) != manifest['products']:
 for name in ['index.html','app.js','faq/index.html','guide/index.html','sitemap.xml','robots.txt','119fb29ea6f206f0ebde650e9eaed4e6.txt']:
     if not (stage / name).is_file():
         raise SystemExit('Missing production file: ' + name)
+overrides = ROOT / 'overrides'
+if (overrides / 'manifest.json').is_file():
+    patch_manifest = json.loads((overrides / 'manifest.json').read_text())
+    for entry in patch_manifest['files']:
+        source = overrides / entry['path']
+        target = stage / entry['path']
+        if not source.resolve().is_relative_to(overrides.resolve()) or not target.resolve().is_relative_to(stage.resolve()):
+            raise SystemExit('Invalid override path')
+        content = source.read_bytes()
+        if hashlib.sha256(content).hexdigest() != entry['sha256']:
+            raise SystemExit('Override checksum mismatch: ' + entry['path'])
+        if not target.is_file():
+            raise SystemExit('Override target missing: ' + entry['path'])
+        target.write_bytes(content)
+    print('Verified overrides: ' + ', '.join(entry['path'] for entry in patch_manifest['files']))
 if out.exists():
     shutil.rmtree(out)
 stage.rename(out)
