@@ -1,20 +1,21 @@
-# LitBuy VIP production release
+# LitBuy VIP — current production version
 
-Verified release of the current LitBuy VIP website for https://litbuyvip.net.
+This directory contains only the current verified release for https://litbuyvip.net. Legacy root pages, old assets and guide folders, obsolete deployment instructions and superseded overrides have been removed.
 
-- 5,971 products, 24 interface languages, 25 detailed FAQ answers.
-- Real product galleries and QC source records; source gaps remain explicit.
-- Both guides have 10 illustrated steps. Desktop steps 5–10 use explicitly labeled official mobile interface references.
-- GA4: G-GSFDB3SB4S. Referral code: E32JME4UQ.
+## Build and deploy
 
-## Cloudflare Pages
+Cloudflare Pages project: `litbuyvip-net`.
+Root: `litbuyvip.net`; build: `python3 build.py`; output: `dist`; production branch: `main`.
 
-Keep the existing project and domain binding. Set root directory to `litbuyvip.net`, build command to `python3 build.py`, and output directory to `dist`.
+The build reconstructs the current static site from the checksum-verified archive parts under `release/`. It uses only Python's standard library and requires no external downloads or credentials. The 12,085 published files match the previously verified production output byte for byte.
 
-`python3 build.py` verifies every archive part and the complete SHA-256 checksum, extracts the complete static release, checks the catalog and required routes, and writes `dist/`. It uses Python's standard library and needs no network downloads or credentials.
+## Current behavior
 
-The release package is split into small binary parts in `release/`; `release/release.json` identifies the exact source commit and checksums. The original output is included in full, with the Bing verification file retained and old top-level routes redirected to the replacement pages. No account credentials are included.
+- 5,971 catalog items, 24 languages, 25 detailed FAQ answers.
+- English default on URLs without `lang`; explicit language selections remain in site links.
+- Product carousel, style selection, QC galleries and referral links retained.
+- Desktop and mobile guides each have 10 illustrated steps; desktop steps5–10 clearly identify official mobile interface references.
+- GA4 `G-GSFDB3SB4S`; invitation code `E32JME4UQ`.
+- Search-engine verification and redirects from old public URLs are included in the release.
 
-## Publish status
-
-The deployment branch prepares the complete release. Production cutover requires the Cloudflare account that owns litbuyvip.net; a source commit alone does not certify that the custom domain has updated.
+Git history is preserved for the shared multi-site repository; this cleanup only replaces the current files of `litbuyvip.net` and does not change other sites.
