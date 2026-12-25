@@ -74,7 +74,7 @@ def main():
     already_absent = []
     for batch in range(1, 101):
         check_current()
-        listing = api('GET', '/deployments?page=1&per_page=100')
+        listing = api('GET', '/deployments?page=1&per_page=25')
         rows = listing.get('result')
         if not isinstance(rows, list):
             raise RuntimeError('Unexpected deployment list')
