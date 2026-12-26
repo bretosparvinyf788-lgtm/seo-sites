@@ -3,7 +3,7 @@ Read site-config.json, project-memory.json and catalog-coverage.json. Preserve t
 
 - Domain cssbuyvip.com; preview does not imply domain binding or search console setup.
 - Register https://cssb.uy/2JLm. Current user supplied promotionCode=b949d0d72e6d7314. This overrides the older 7cdb0223a163d67c value for THIS site only. Canonical link browser verified: /item-micro-{id}.html?promotionCode=b949d0d72e6d7314. Preserve each actual item ID; do not reuse the opaque encoded example ID.
-- Analytics G-S0L11KHDQ7 is config only, disabled in preview. Enable for formal production release only.
+- Analytics G-S0L11KHDQ7 is enabled for the formal production release. build.py inserts one host-guarded tag on every generated page; only cssbuyvip.com and www.cssbuyvip.com load Analytics. Preserve the preview-host exclusion.
 - Full catalogue: 4,777 published source records, 4,771 products, ten categories. Imported snapshot 2026-11-26. Images and mappings must stay traceable; don't claim current live stock.
 - Original carousel/SKU photos are separate from QC; QC at bottom. The source has 31 products with no separate style images, 3 QC gaps. Contact/QR audit incomplete; never claim all images checked.
 - New green/white directory design, compact heading CSSBuy Spreadsheet, 12 featured items, no screenshots on homepage, no hero right card.
