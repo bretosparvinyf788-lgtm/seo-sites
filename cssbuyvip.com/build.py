@@ -4,6 +4,17 @@ from urllib.parse import quote,urlsplit,urlunsplit,parse_qsl,urlencode
 root=Path(__file__).parent/'dist';template=(root/'index.html').read_text();data=json.loads((root/'catalog.json').read_text());origin='https://cssbuyvip.com'
 template=re.sub(r'<link\b(?=[^>]*rel="(?:canonical|alternate)")[^>]*>', '', template)
 config=json.loads((root.parent/'site-config.json').read_text())
+
+# Only custom-domain pages initialize Analytics; previews never load the tag.
+template=re.sub(r'<script id="cssbuyvip-analytics">.*?</script>', '', template, flags=re.S)
+def analytics_tag(settings, domain):
+ if not settings.get('enabled'): return ''
+ measurement_id=settings['measurement_id']
+ if not re.fullmatch(r'G-[A-Z0-9]+', measurement_id): raise ValueError('Invalid GA4 measurement ID')
+ allowed=json.dumps([domain, 'www.'+domain],separators=(',',':'))
+ return '<script id="cssbuyvip-analytics">(function(){if(!'+allowed+'.includes(location.hostname))return;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag("js",new Date());gtag("config","'+measurement_id+'");var tag=document.createElement("script");tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id='+measurement_id+'";document.head.appendChild(tag);})();</script>'
+template=template.replace('</head>',analytics_tag(config['analytics'],config['domain'])+'</head>')
+
 agents=json.loads((root/'platforms.json').read_text())
 def agent_url(a,item):
  if a.get('status')!='active':return None
@@ -94,8 +105,8 @@ for name,group in sitemap_groups.items():
  (root/name).write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+origin+'/'+p+'</loc></url>' for p in group)+'</urlset>',encoding='utf-8')
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<sitemap><loc>'+origin+'/'+name+'</loc></sitemap>' for name in sitemap_groups)+'</sitemapindex>',encoding='utf-8')
 (root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
-assert not any('googletagmanager.com' in p.read_text() or 'gtag(' in p.read_text() for p in root.rglob('*.html')),'Preview analytics must stay disabled'
-print('Generated',len(paths),'routes; preview analytics disabled')
+assert template.count('id="cssbuyvip-analytics"') == int(config['analytics'].get('enabled',False))
+print('Generated',len(paths),'routes; custom-domain analytics enabled:',config['analytics'].get('enabled',False))
 
 (root/'404.html').write_text(re.sub(r'<main id="app">.*?</main>', '<main id="app"><section class="hero"><h1>Page not found</h1><a href="/spreadsheet/">Browse the spreadsheet</a></section></main>',template,flags=re.S))
 
