@@ -374,6 +374,18 @@
     "cause": "Formal release retained preview analytics disabled config and build assertion",
     "change": "Enable config and inject a single custom-domain-only GA4 tag into the shared HTML template",
     "checks": "Python syntax, both JS syntax checks, production and preview hostname guard cases passed",
-    "live_validation": "Pending deployment and GA realtime receipt"
+    "deployment": {
+      "id": "bfa31dfe-69dc-47eb-ba7d-de741f7f1688",
+      "commit": "8a88e739e3962dd01bed0536d626c4a101f0e28c",
+      "status": "success",
+      "build_routes": 4786,
+      "language_maps": 24
+    },
+    "live_validation": {
+      "production": "Homepage, product page and French-prefixed product page load exactly one correct Google tag",
+      "preview": "pages.dev host does not load Google tag",
+      "ga_realtime": "Observed 1 active user, 2 page_view events, 1 session_start and 1 user_engagement; both home and product titles listed",
+      "scope": "Test visits, not evidence of organic visitor traffic"
+    }
   }
 }
