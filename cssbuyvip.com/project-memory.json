@@ -64,7 +64,7 @@
     "no_separate_styles_in_original_source": 31,
     "no_qc_in_source": 3
   },
-  "analytics_enabled": false,
+  "analytics_enabled": true,
   "publication": "Full regression fixes prepared for private preview publication",
   "category_card_revision": {
     "date": "2026-11-27",
@@ -367,5 +367,13 @@
       "search": "/de/spreadsheet/?q=7913134209: one exact matching product and language preserved",
       "metadata": "Self canonical and 25 hreflang entries verified"
     }
+  },
+  "analytics_repair": {
+    "date": "2026-12-26",
+    "measurement_id": "G-S0L11KHDQ7",
+    "cause": "Formal release retained preview analytics disabled config and build assertion",
+    "change": "Enable config and inject a single custom-domain-only GA4 tag into the shared HTML template",
+    "checks": "Python syntax, both JS syntax checks, production and preview hostname guard cases passed",
+    "live_validation": "Pending deployment and GA realtime receipt"
   }
 }
