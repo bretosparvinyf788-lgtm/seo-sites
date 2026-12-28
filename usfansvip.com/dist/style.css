@@ -243,10 +243,10 @@ dialog img{display:block;max-width:calc(100vw - 48px);max-height:calc(100dvh - 1
  header.open .controls>.join{display:flex}
 }
 @media(max-width:600px){
- header{grid-template-columns:minmax(0,1fr) 42px 68px 36px;gap:6px;padding:10px 12px}
+ header{grid-template-columns:minmax(0,1fr) 43px 72px 36px;gap:6px;padding:10px 12px}
  header>.brand{font-size:18px}header>.brand img{width:26px;height:26px;margin-inline-end:6px;margin-inline-start:0}
  .picker>button{font-size:12px;gap:5px}.picker .chevron{width:6px;height:6px}
  #language .picker-label{display:none}#language .picker-code{display:inline}
 }
 
-@media(max-width:350px){header>.brand{font-size:17px}header>.brand img{margin-inline-end:5px}}
+@media(max-width:350px){header>.brand{font-size:16px}header>.brand img{margin-inline-end:5px}}
