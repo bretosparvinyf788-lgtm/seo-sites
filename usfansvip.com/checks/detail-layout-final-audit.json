@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-26",
+  "catalogue_products": 6171,
+  "implementation": "One shared product renderer and one consolidated product CSS block; all catalogue entries use it.",
+  "full_catalogue_geometry": {
+    "viewports": [
+      320,
+      1440
+    ],
+    "product_viewport_checks": 12342,
+    "batches": 124,
+    "failed_batches": 0,
+    "method": "All actual catalogue entries rendered through the production product() function and CSS. Lightweight images used for geometry only; remote image availability is not implied."
+  },
+  "edge_geometry": {
+    "languages": 24,
+    "viewports": [
+      320,
+      390,
+      601,
+      768,
+      1024,
+      1440
+    ],
+    "product_viewport_checks": 1698,
+    "batches": 144,
+    "failed_batches": 0,
+    "coverage": "Every style count 0–40; short/long titles; no price; minimum/maximum carousel and QC counts; translated long-title and missing-price cases."
+  },
+  "live_production_template": {
+    "viewports": [
+      320,
+      390,
+      601,
+      1440
+    ],
+    "cases": 24,
+    "products": [
+      "7935992801",
+      "7935994681",
+      "7894358305",
+      "7734057264",
+      "7738755306",
+      "7938249474"
+    ],
+    "results": "Main images decode; no observed failed images in inspected detail regions; no horizontal overflow; fixed square thumbnails; correct style selection. Main/style/QC viewer behavior verified separately."
+  },
+  "layout_contract": {
+    "main_height_desktop": 360,
+    "main_height_tablet": 340,
+    "main_height_mobile_max": 320,
+    "thumbnail_size_desktop": 70,
+    "thumbnail_size_mobile": 64,
+    "thumbnail_gap": 8,
+    "title_price_gap_desktop": 14,
+    "title_price_gap_mobile": 12,
+    "price_actions_gap_desktop": 20,
+    "price_actions_gap_mobile": 18,
+    "buttons_height": 46,
+    "buttons_gap": 12,
+    "actions_styles_gap": 14,
+    "style_rows_visible": "at most 2; automatic height for 1 row",
+    "style_overflow": "vertical",
+    "style_columns": "fill available columns first (maximum 6 desktop / 4 mobile); never split small sets in half",
+    "no_styles": "hide empty style block; align actions with desktop panel bottom",
+    "title": "3-line display cap; scrollable full text; mobile short titles have no reserved blank lines",
+    "QC": "square contain thumbnails; 148px maximum on desktop, 3 columns on phone; 32px section gap and 24px top padding"
+  },
+  "limits": [
+    "This is exhaustive geometry checking, not exhaustive fresh remote-image decoding. Source rate limiting remains a limitation on all-image availability verification.",
+    "53 catalogue items still lack verifiable distinct style photos.",
+    "No new external platform checkout or order was submitted."
+  ],
+  "style_row_correction": {
+    "reported_product": "7935992801",
+    "desktop_6_styles": "six 70px thumbnails in one 70px-high row, with 8px gaps",
+    "sparse_sets": "no reserved empty second row",
+    "overflow": "vertical after two filled rows",
+    "latest_full_catalogue_checks": 12342,
+    "latest_edge_checks": 1698,
+    "latest_failures": 0
+  }
+}

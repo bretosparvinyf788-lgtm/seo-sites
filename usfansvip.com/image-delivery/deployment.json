@@ -1,0 +1,11 @@
+{
+  "script": "usfansvip-seller-images",
+  "account_id": "957cff16ad6c8cfb15c078cded9ac3dc",
+  "url": "https://usfansvip-seller-images.wengxianxian2.workers.dev",
+  "verified_image_get": {
+    "status": 200,
+    "content_type": "image/jpeg",
+    "bytes": 102677
+  },
+  "private_site_audience": "unchanged; public-image cache only"
+}

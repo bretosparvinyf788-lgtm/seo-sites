@@ -1,0 +1,36 @@
+{
+  "domain": "usfansvip.com",
+  "registration_url": "https://www.usfans.com/register?ref=T2JMMC",
+  "purchase_template": "https://www.usfans.com/product/3/{weidian_id}?ref=T2JMMC",
+  "example_id": "7939180544",
+  "analytics": {
+    "measurement_id": "G-N02E12R0P6",
+    "enabled": true,
+    "production_only": true
+  },
+  "preview_state": "Production release; Analytics initializes only on usfansvip.com and www.usfansvip.com.",
+  "exchange_rates": {
+    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "date": "2026-12-24",
+    "base": "USD",
+    "rates": {
+      "USD": 1,
+      "EUR": 0.93501636,
+      "GBP": 0.782777,
+      "CAD": 1.43637214,
+      "AUD": 1.53454885,
+      "JPY": 161.9541842,
+      "KRW": 1334.7545582,
+      "CNY": 6.67910238,
+      "HKD": 7.83777466,
+      "SGD": 1.29911173,
+      "CHF": 0.86479663,
+      "SEK": 10.50771388,
+      "NOK": 9.97101449,
+      "DKK": 6.98906031,
+      "PLN": 4.13679289,
+      "NZD": 1.85647499,
+      "THB": 33.91023843
+    }
+  }
+}

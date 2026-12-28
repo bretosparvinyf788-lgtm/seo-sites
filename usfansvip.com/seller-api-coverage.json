@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-26",
+  "checked_ids": 368,
+  "statuses": {
+    "verified": 291,
+    "source_error": 70,
+    "seller_has_no_style_images": 7
+  },
+  "stopped": true,
+  "stop_reason": "Official source returned code 90000 search risk error. Bulk stopped; one later same-source recovery still denied. No further live requests."
+}

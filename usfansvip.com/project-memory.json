@@ -1,0 +1,1217 @@
+{
+  "domain": "usfansvip.com",
+  "updated_at": "2026-12-26",
+  "configuration": {
+    "measurement_id": "G-N02E12R0P6",
+    "referral": "T2JMMC",
+    "example": "7939180544"
+  },
+  "status": "24-language desktop/mobile category search and pagination fully browser-verified; fixes ready for preview publication",
+  "catalog": {
+    "as_of": "2026-12-25",
+    "source": "https://kakobuymake.com",
+    "source_category_pages": 129,
+    "master_index_pages": 124,
+    "master_source_records": 6177,
+    "additional_uncategorized_source_ids": [
+      "609"
+    ],
+    "source_records": 6177,
+    "resolved_source_records": 6177,
+    "unique_storefront_products": 6171,
+    "merged_duplicate_source_records": 6,
+    "reference_images": 27862,
+    "unresolved_details": [],
+    "source_category_counts": {
+      "8": 52,
+      "7": 8,
+      "2": 550,
+      "9": 688,
+      "4": 752,
+      "5": 94,
+      "6": 338,
+      "0": 1667,
+      "1": 1365,
+      "3": 662
+    }
+  },
+  "galleries": {
+    "checked_at": "2026-12-26",
+    "catalogue_products": 6171,
+    "products_with_seller_gallery": 6164,
+    "products_with_style_photos": 6118,
+    "remaining_unverified_styles": 53,
+    "unique_seller_images": 151534,
+    "delivery": "Per-product manifests, local cache and allowlisted public-image caching Worker; max 3 gallery image requests per page; visible-area loading.",
+    "verification_limit": "All 6171 product/gallery manifest pairs validated; representative desktop and mobile browser checks passed. Remote images not exhaustively decoded: source-health bulk stopped on HTTP 429; one later same-source HEAD succeeded. Official live API stopped on search risk error.",
+    "qr_contact_audit": "not completed"
+  },
+  "translation": {
+    "de": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "fr": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "es": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "it": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "pt": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "nl": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "pl": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "sv": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "da": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "no": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "fi": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "cs": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "ro": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "hu": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "el": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "tr": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "ru": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "uk": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "ar": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "ja": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "ko": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "zh-CN": {
+      "translated": 5019,
+      "missing": 0
+    },
+    "th": {
+      "translated": 5019,
+      "missing": 0
+    }
+  },
+  "browser_verified": [
+    "desktop homepage",
+    "exact ID search returns one matching product",
+    "currency selector changes displayed amounts and survives navigation",
+    "Chinese home/product-name/FAQ translations",
+    "FAQ expansion",
+    "supplied example 7 carousel and 6 style controls, selected style changes main photo source",
+    "correct purchase referral parameter",
+    "390/320px product detail: corrected grid min-width overflow; document scrollWidth equals clientWidth",
+    "320px hamburger menu includes navigation, 24-language two-column menu, currency and Join; dropdown contained in viewport",
+    "sample original seller images cached locally; all 13 carousel/style placements decode",
+    "zoom dialog opens and closes"
+  ],
+  "pending": [
+    "complete seller carousel and style import beyond the 102/101 products currently imported",
+    "full image QR/contact review",
+    "verified mobile practical screenshot set",
+    "production custom domain, GitHub and Cloudflare Pages, GSC and Bing"
+  ],
+  "analytics_enabled": false,
+  "preview_project_id": "appgprj_6b2ddd0f159c8191afa87d27dd446fb0",
+  "preview_url": "https://usfansvip-com.bretosparvinyf788.chatgpt.site",
+  "category_alignment_20261225": {
+    "scope": "Spreadsheet and category listing pages",
+    "behavior": "All ten categories in one centered desktop row above 900px. At 900px and below, two columns and five rows with every category visible and no horizontal scrolling. Compact text styling retained.",
+    "status": "implemented; publishing preview"
+  },
+  "catalogue_layout_revision_20261225": {
+    "header": "Compact centered title, description and search; aligned with the category panel and product grid",
+    "categories": "Fixed equal-width grid; clear active state; no irregular wrapping",
+    "results": "Aligned count and sorting controls, with a full-width sort control on mobile"
+  },
+  "catalogue_compact_revision_20261225": {
+    "request": "Previous category layout is too large",
+    "changes": "Removed category panel and individual card borders/backgrounds; category controls reduced from 60 to 34px desktop and 54 to 36px mobile; spacing reduced. Kept two mobile columns and every category visible. Reduced title and search height.",
+    "status": "implemented; publishing preview"
+  },
+  "homepage_category_alignment_20261225": {
+    "behavior": "Homepage uses the same compact category navigation as the spreadsheet: one centered row of ten categories above 900px, two columns with all ten visible at 900px and below. No horizontal category scrolling.",
+    "status": "implemented; publishing preview"
+  },
+  "home_description_layout_20261226": {
+    "change": "Place homepage description below the title, aligned to the same left edge, with compact spacing. Preserve centered desktop category row and complete two-column mobile category grid.",
+    "status": "implemented; preview verification and publication pending",
+    "verification": "Desktop browser confirmed description below title with the same left edge; all ten category links remain in one row. JavaScript syntax check passed."
+  },
+  "faq_redesign_20261226": {
+    "scope": "Independent FAQ page with 25 detailed questions in five topics; six relevant homepage questions linked to the complete page.",
+    "content": "Site browsing, exact Weidian ID search, centered category navigation, sorting and loading, prices and display currency, gallery/style/QC distinctions, photo controls, purchase links and T2JMMC referral, sizing, separate shipping payment, order/parcel tracking and after-sales.",
+    "sources": "faq-content.json contains reviewed USFans official sources; no fixed fee, stock, return or delivery guarantee is promised.",
+    "translation": "faq-translation-coverage.json records coverage for every supported language",
+    "verification": [
+      "Desktop browser: all 24 languages each display 25 nonempty questions and answers, native accordion expansion works, no document overflow.",
+      "390px Chinese and 320px German browser frames: 25 questions, topic navigation, readable expanded answer and no horizontal overflow.",
+      "Source: five groups of five questions; complete editorial Chinese and translated FAQ labels/answers for all other supported languages."
+    ],
+    "status": "verified; preview publication pending"
+  },
+  "faq_expansion_and_navigation_20261226": {
+    "questions": 40,
+    "groups": 5,
+    "navigation": "FAQ link added after How to order in the shared header, visible in desktop navigation and the mobile hamburger menu; both link to /faq/.",
+    "content": "15 additional practical questions: online catalogue, changing results, saving/sharing links, single items vs sets, promotions and dates, comparing variants, duplicate seller photos, QC measurements, colours, cart checks, order notes, extra payment, address checks, billing weight, international tracking.",
+    "status": "verified; preview publication pending",
+    "verification": [
+      "Desktop header FAQ link was clicked from the homepage and opened /faq/ with 40 questions.",
+      "390px Chinese and 320px German hamburger menus: FAQ was visible; clicking it opened the independent page with 40 questions, kept the selected language, closed the menu and caused no horizontal overflow.",
+      "1024px German desktop header: no overlap between navigation and language/currency/Join controls.",
+      "All 24 languages were switched in the browser; all had 40 nonempty answers, working expansion, correct header FAQ target and no horizontal overflow."
+    ]
+  },
+  "homepage_guide_compact_20261226": {
+    "change": "Replace the large two-column buying-guide teaser and three-step list with a compact heading and guide-entry button. Use a narrow horizontal bar on desktop and compact stacked layout on mobile.",
+    "scope": "Homepage teaser only; independent 15-step buying guide is unchanged.",
+    "status": "Browser verified: desktop teaser height 82px, no step list, link opens all 15 guide steps; ready for preview publication."
+  },
+  "responsive_functional_audit_20261226": {
+    "changes": [
+      "Wrap translated hero titles, section links and footer links on narrow screens.",
+      "Keep language and currency panels within short mobile viewports and make the mobile menu scrollable.",
+      "Preserve cleared search drafts during rerenders.",
+      "Persist valid explicit URL language preferences across searches and navigation.",
+      "Add a 404 state and restrict route matching to valid shapes.",
+      "Translate page titles, show active navigation, improve disabled buttons and image viewer descriptions."
+    ],
+    "verified": [
+      "Core routes at 320,390,768,1024,1440px.",
+      "24 languages: homepage, listing, example product, FAQ and guide at 320 and 1024px. Final Russian guide link wrapping rechecked at 320px.",
+      "All 10 category routes at 320 and 1024px.",
+      "Search by exact ID and no-result search; clearing returns 6171 products; load-more 48 to 96; ascending-price sorting and grid-column control.",
+      "Example image controls: 7 carousel,6 style,7 QC; style changes main image, close and Escape exit viewer, copy link and referral target verified.",
+      "Mobile FAQ menu entry preserves selected language; currency selection survives language change; explicit English URL survives search and navigation.",
+      "Short mobile viewport 320x500: language panel top90 bottom480, all 24 options scrollable.",
+      "All static product routes and local assets exist; all requested interface/product/FAQ translation keys covered."
+    ],
+    "limitations": [
+      "Not every remote catalogue image has been network-tested. Seller galleries remain imported for 102 products and styles for 101.",
+      "13 source records lack a verified purchase ID and are disabled; 3 source records have no QC.",
+      "A verified mobile-specific buying-guide screenshot set is still pending.",
+      "Preview deployment only; production domain and Analytics data collection are outside this preview."
+    ],
+    "status": "checks passed; ready for publication"
+  },
+  "product_detail_minimal_20261226": {
+    "change": "Remove nonessential product descriptions, source notes, repeated category label, item-ID/conversion notes, guide link and QC subtitle. Retain name, price, stacked purchase/copy controls and genuine gallery/style/QC images. Keep unavailable purchase/QC state when needed.",
+    "layout": "Desktop gallery and style grid bottoms aligned; smaller main viewing area, uncropped images; two style rows and 14px button-to-style gap. Mobile single-column layout.",
+    "verification": "Desktop screenshot and 390px mobile DOM/screenshot checked; no extra product paragraphs or horizontal overflow. Example gallery/style counts preserved and style switching plus image open/close verified.",
+    "status": "ready for preview publication"
+  },
+  "qc_thumbnail_revision_20261226": {
+    "change": "Exclude QC entries that exactly match the catalogue main image or first seller-carousel image, and deduplicate repeated QC URLs. Preserve source records and all other QC entries.",
+    "scope": "Shared product template, all products.",
+    "layout": "Desktop 148px thumbnails; mobile 3 columns (about 105px at 390px viewport), images contained without cropping and click to enlarge.",
+    "verification": "Example 7939180544 now has 6 QC entries, excludes catalogue main image. Desktop thumbnails 148x148; mobile 390px has no document overflow and 3 columns. Image viewer open/close works on both."
+  },
+  "product_text_spacing_20261226": {
+    "change": "Remove desktop auto margin above price so image alignment no longer pushes text apart. Reduce title/price sizes and use fixed title-to-price and price-to-buttons spacing.",
+    "verification": "Desktop title-to-price 14px, price-to-actions 20px, actions-to-styles 14px; mobile390 title-to-price12px and price-to-actions18px, no horizontal overflow. Screenshot inspected.",
+    "status": "ready for preview publication"
+  },
+  "product_width_alignment_20261226": {
+    "change": "Widen product/QC/breadcrumb content to max1600 with24px desktop gutters and12px mobile gutters. Use full square main-photo frame instead of a short fixed-height frame. Bottom-align the compact product information and style group with the gallery, preserving fixed internal spacing. Mobile remains a single column.",
+    "verification": "Desktop mainframe636x636, bottom difference0; 1024px frame466.5x466.5, bottom difference0;390px gutters12, frame351x351, no document overflow. Title-price gap14 desktop/12mobile, copy-style gap14. Mobile style click updates main image.",
+    "status": "ready for preview publication"
+  },
+  "product_balanced_compact_20261226": {
+    "change": "Reduce oversized1600px detail layout to1040px centered content. Restore flexible360px desktop main-image minimum instead of636px square frame. Reduce desktop title cap28px and price24px; mobile main image max320px. Preserve uncropped images, bottom alignment, fixed14px action/style gap and compact text spacing.",
+    "verification": "Desktop screenshot inspected:1040px content,360px main image, bottom difference0. At1024px main image360px and bottom difference0. At390px main image320px and no horizontal overflow. Mobile style selection and viewer open/close work.",
+    "status": "ready for preview publication"
+  },
+  "uniform_product_panels_20261226": {
+    "change": "Use fixed shared desktop panels (460px),360px main image, reserved carousel row and uniform title area with full long-title text scrollable when required. Mobile main image320px, same title/actions/style sizes across records. Always retain empty image slots when unavailable without fabricating photos. Styles use three columns, two visible rows and vertical scrolling for subsequent rows; no horizontal style scrolling. Remove image-error minHeight override that enlarged failed thumbnails.",
+    "scope": "All6171 product routes load shared app.js/style.css; verified every route exists and loads both shared assets.",
+    "verification": "Five records (6styles,40styles,longest title,no gallery,unavailable purchase) at320,390,1024px. All desktop panels460px and main360px; mobile main320px and information414.78px. No page overflow. Desktop styles148px high,70px rows; mobile136px high,64px rows.40-style view scrolls vertically (1084px content,936px final scrollTop),scrollLeft0. Last style click updates mainImage. Failed images remain within70px thumbnail buttons.",
+    "status": "ready for preview publication"
+  },
+  "full_width_style_grid_audit_20261226": {
+    "trigger": "Screenshot product7939055506 showed style thumbnails clustered in a240px-wide region while its buttons were482px wide.",
+    "change": "Style viewport now matches full action-button width. Choose columns from style count to use two populated rows for small sets (ceil(count/2)), capped at6 desktop and4 mobile/tablet. Thumbnail sizes remain70px desktop and64px mobile; excess rows scroll vertically. Preserve uniform panel heights and fixed14px button-to-style spacing.",
+    "verification": "All101 catalogue products with existing styles individually browser-checked at320 and1024px:202 checks,0 layout failures. Each style viewport matches button width, has correct responsive column count, correct row sizes and viewport height (136mobile/148desktop), no horizontal overflow.40-style product: mobile scrollTop576 of712px content, desktop390 of538px content; scrollLeft0; selecting last image updates mainImage to the matching URL. Screenshot product5styles:3 evenly distributed columns,2 rows,482px total viewport width.",
+    "limitations": "The other catalogue records still lack imported styles. Some external seller-image requests failed in the checking browser; this audit verifies layout and selection wiring, not availability of every remote image.",
+    "status": "ready for preview publication"
+  },
+  "seller_gallery_update": {
+    "reference_sources": [
+      "Exact Weidian ID records from user-owned seo-sites2/hipobuysheetguide.com",
+      "Official USFans goods endpoint with exact goodsId/channel validation",
+      "296 exact-ID browser-proven style galleries from owned LitBuy VIP source 2e4184d0eb2761210f17d74ec7899cc89c39c7c1"
+    ],
+    "recovered_purchase_ids": 13,
+    "no_substitution": "Missing styles never replaced by main or QC images.",
+    "browser_qa": {
+      "viewports": [
+        390,
+        1024
+      ],
+      "products": [
+        "7939055506",
+        "7939180544",
+        "7935996523",
+        "7938463318",
+        "source-2978",
+        "7935994681"
+      ],
+      "result": "Main/style images decode; no item-page horizontal overflow; 148px desktop/136px mobile style area; 40 styles scroll vertically; last style selection loads in main photo; correct recovered purchase ID/referral."
+    },
+    "pending": [
+      {
+        "route_id": "7936082879",
+        "weidian_id": "7936082879",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 4,
+        "style_count": 0,
+        "source": "https://shop1845935823.v.weidian.com/item.html?itemID=7936082879"
+      },
+      {
+        "route_id": "7936006903",
+        "weidian_id": "7936006903",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 4,
+        "style_count": 0,
+        "source": "https://shop1811001375.v.weidian.com/item.html?itemID=7936006903"
+      },
+      {
+        "route_id": "7939048508",
+        "weidian_id": "7939048508",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 5,
+        "style_count": 0,
+        "source": "https://shop1811001375.v.weidian.com/item.html?itemID=7939048508"
+      },
+      {
+        "route_id": "7936070491",
+        "weidian_id": "7936070491",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://shop1811001375.v.weidian.com/item.html?itemID=7936070491"
+      },
+      {
+        "route_id": "7936072501",
+        "weidian_id": "7936072501",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 5,
+        "style_count": 0,
+        "source": "https://shop1811001375.v.weidian.com/item.html?itemID=7936072501"
+      },
+      {
+        "route_id": "7936116235",
+        "weidian_id": "7936116235",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 2,
+        "style_count": 0,
+        "source": "https://shop1811001375.v.weidian.com/item.html?itemID=7936116235"
+      },
+      {
+        "route_id": "7935431259",
+        "weidian_id": "7935431259",
+        "verification": "seller_has_no_dedicated_style_images",
+        "carousel_count": 2,
+        "style_count": 0,
+        "source": "https://shop1811001375.v.weidian.com/item.html?itemID=7935431259"
+      },
+      {
+        "route_id": "7938249474",
+        "weidian_id": "7938249474",
+        "verification": "not_available; live_source_source_error",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": ""
+      },
+      {
+        "route_id": "7938211052",
+        "weidian_id": "7938211052",
+        "verification": "not_available; live_source_source_error",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": ""
+      },
+      {
+        "route_id": "7934951757",
+        "weidian_id": "7934951757",
+        "verification": "not_available",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": ""
+      },
+      {
+        "route_id": "7937810210",
+        "weidian_id": "7937810210",
+        "verification": "not_available",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": ""
+      },
+      {
+        "route_id": "7934678831",
+        "weidian_id": "7934678831",
+        "verification": "not_available",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": ""
+      },
+      {
+        "route_id": "7937683448",
+        "weidian_id": "7937683448",
+        "verification": "not_available",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": ""
+      },
+      {
+        "route_id": "7934192493",
+        "weidian_id": "7934192493",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7934192493"
+      },
+      {
+        "route_id": "7937278220",
+        "weidian_id": "7937278220",
+        "verification": "stored_seller_record",
+        "carousel_count": 2,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7937278220"
+      },
+      {
+        "route_id": "7937171226",
+        "weidian_id": "7937171226",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7937171226"
+      },
+      {
+        "route_id": "7937252380",
+        "weidian_id": "7937252380",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7937252380"
+      },
+      {
+        "route_id": "7934258047",
+        "weidian_id": "7934258047",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7934258047"
+      },
+      {
+        "route_id": "7933108171",
+        "weidian_id": "7933108171",
+        "verification": "stored_seller_record",
+        "carousel_count": 6,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7933108171"
+      },
+      {
+        "route_id": "7933050939",
+        "weidian_id": "7933050939",
+        "verification": "stored_seller_record",
+        "carousel_count": 4,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7933050939"
+      },
+      {
+        "route_id": "7933086307",
+        "weidian_id": "7933086307",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7933086307"
+      },
+      {
+        "route_id": "7936233702",
+        "weidian_id": "7936233702",
+        "verification": "stored_seller_record",
+        "carousel_count": 3,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7936233702"
+      },
+      {
+        "route_id": "7936062652",
+        "weidian_id": "7936062652",
+        "verification": "stored_seller_record",
+        "carousel_count": 13,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7936062652"
+      },
+      {
+        "route_id": "7932970879",
+        "weidian_id": "7932970879",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7932970879"
+      },
+      {
+        "route_id": "7935284678",
+        "weidian_id": "7935284678",
+        "verification": "stored_seller_record",
+        "carousel_count": 5,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7935284678"
+      },
+      {
+        "route_id": "7932260499",
+        "weidian_id": "7932260499",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7932260499"
+      },
+      {
+        "route_id": "7932240575",
+        "weidian_id": "7932240575",
+        "verification": "stored_seller_record",
+        "carousel_count": 5,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7932240575"
+      },
+      {
+        "route_id": "7932316115",
+        "weidian_id": "7932316115",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7932316115"
+      },
+      {
+        "route_id": "7934460520",
+        "weidian_id": "7934460520",
+        "verification": "stored_seller_record",
+        "carousel_count": 5,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7934460520"
+      },
+      {
+        "route_id": "7934333058",
+        "weidian_id": "7934333058",
+        "verification": "stored_seller_record",
+        "carousel_count": 11,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7934333058"
+      },
+      {
+        "route_id": "7930934299",
+        "weidian_id": "7930934299",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7930934299"
+      },
+      {
+        "route_id": "7930898539",
+        "weidian_id": "7930898539",
+        "verification": "stored_seller_record",
+        "carousel_count": 10,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7930898539"
+      },
+      {
+        "route_id": "7930977979",
+        "weidian_id": "7930977979",
+        "verification": "stored_seller_record",
+        "carousel_count": 14,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7930977979"
+      },
+      {
+        "route_id": "7930930309",
+        "weidian_id": "7930930309",
+        "verification": "stored_seller_record",
+        "carousel_count": 2,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7930930309"
+      },
+      {
+        "route_id": "7926795433",
+        "weidian_id": "7926795433",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7926795433"
+      },
+      {
+        "route_id": "7926863135",
+        "weidian_id": "7926863135",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7926863135"
+      },
+      {
+        "route_id": "7926793461",
+        "weidian_id": "7926793461",
+        "verification": "stored_seller_record",
+        "carousel_count": 3,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7926793461"
+      },
+      {
+        "route_id": "7925182367",
+        "weidian_id": "7925182367",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7925182367"
+      },
+      {
+        "route_id": "7757317441",
+        "weidian_id": "7757317441",
+        "verification": "stored_seller_record",
+        "carousel_count": 7,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7757317441"
+      },
+      {
+        "route_id": "7757384359",
+        "weidian_id": "7757384359",
+        "verification": "stored_seller_record",
+        "carousel_count": 2,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7757384359"
+      },
+      {
+        "route_id": "7755918505",
+        "weidian_id": "7755918505",
+        "verification": "stored_seller_record",
+        "carousel_count": 7,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7755918505"
+      },
+      {
+        "route_id": "7755914455",
+        "weidian_id": "7755914455",
+        "verification": "stored_seller_record",
+        "carousel_count": 2,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7755914455"
+      },
+      {
+        "route_id": "7748618071",
+        "weidian_id": "7748618071",
+        "verification": "stored_seller_record",
+        "carousel_count": 8,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7748618071"
+      },
+      {
+        "route_id": "7737975733",
+        "weidian_id": "7737975733",
+        "verification": "stored_seller_record",
+        "carousel_count": 9,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7737975733"
+      },
+      {
+        "route_id": "7738948316",
+        "weidian_id": "7738948316",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7738948316"
+      },
+      {
+        "route_id": "7735889259",
+        "weidian_id": "7735889259",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7735889259"
+      },
+      {
+        "route_id": "7737934712",
+        "weidian_id": "7737934712",
+        "verification": "stored_seller_record",
+        "carousel_count": 0,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7737934712"
+      },
+      {
+        "route_id": "7724087926",
+        "weidian_id": "7724087926",
+        "verification": "stored_seller_record",
+        "carousel_count": 1,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7724087926"
+      },
+      {
+        "route_id": "7721029049",
+        "weidian_id": "7721029049",
+        "verification": "stored_seller_record",
+        "carousel_count": 9,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7721029049"
+      },
+      {
+        "route_id": "7722547414",
+        "weidian_id": "7722547414",
+        "verification": "stored_seller_record",
+        "carousel_count": 7,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7722547414"
+      },
+      {
+        "route_id": "7718466496",
+        "weidian_id": "7718466496",
+        "verification": "stored_seller_record",
+        "carousel_count": 6,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7718466496"
+      },
+      {
+        "route_id": "7717449752",
+        "weidian_id": "7717449752",
+        "verification": "stored_seller_record",
+        "carousel_count": 5,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7717449752"
+      },
+      {
+        "route_id": "7706386975",
+        "weidian_id": "7706386975",
+        "verification": "stored_seller_record",
+        "carousel_count": 4,
+        "style_count": 0,
+        "source": "https://weidian.com/item.html?itemID=7706386975"
+      }
+    ]
+  },
+  "layout_function_audit": {
+    "checked_at": "2026-12-26",
+    "scope": "USFans VIP private preview; shared templates and full catalogue structure",
+    "viewports": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "english_shared_template_checks": 36,
+    "english_pages": [
+      "home",
+      "spreadsheet",
+      "category listing",
+      "category directory",
+      "40-style product",
+      "product without styles",
+      "FAQ",
+      "15-step guide",
+      "privacy"
+    ],
+    "horizontal_overflow_after_render": 0,
+    "faq_languages_checked": 24,
+    "faq_questions_per_language": 40,
+    "faq_viewport_checks": 96,
+    "faq_toggle_checks": "first mobile and last desktop question in all 24 locales",
+    "long_copy_checks": {
+      "locales": [
+        "de",
+        "ar",
+        "zh-CN",
+        "th"
+      ],
+      "templates": [
+        "home",
+        "categories",
+        "product",
+        "FAQ",
+        "guide"
+      ],
+      "product_checks_after_hydration": 20,
+      "overflow_after_hydration": 0
+    },
+    "functional_results": {
+      "search": "Exact recovered Weidian ID returns one correct product",
+      "pagination": "48 to 96 cards",
+      "sort": "Ascending reference prices verified",
+      "grid": "3-column selection applied and retained",
+      "currency": "EUR and GBP conversions work; gallery remains usable after rerender",
+      "mobile_navigation": "FAQ, language, currency and Join visible; Escape closes menu",
+      "styles": "40-style list scrolls vertically; last option updates main photo",
+      "image_viewer": "Main/QC open; Escape, Enter and close-button click verified on normal page; close button placed within dialog",
+      "copy_product": "Repeated copy succeeds; fallback input deduplicated",
+      "links": "All static internal link/asset references resolve; product referrals use verified ID and T2JMMC"
+    },
+    "resilience_tests": [
+      "Three-request thumbnail queue recovers from detached rerender images",
+      "Optional gallery failure still renders product"
+    ],
+    "limits": [
+      "No exhaustive live availability check of all remote seller/QC image URLs; source rate limit remains a verification limit",
+      "53 products still lack verifiable dedicated style images",
+      "Guide still uses verified historical desktop screenshots; separate verified mobile screenshot set remains pending",
+      "Browser checks use local managed preview. Publication is verified by Sites deployment status."
+    ]
+  },
+  "style_spacing_correction": {
+    "trigger_product": "7935992801",
+    "root_cause": "Fractional grid tracks stretched the columns while thumbnail width remained capped at 70px, leaving large gaps between images.",
+    "fix": "Cap grid tracks at thumbnail width, align compact group to start, preserve two rows and vertical overflow.",
+    "style_count_cases": "Every count from 0 through 40, using one real catalogue product per count",
+    "catalogue_products_covered_by_shared_rule": 6171,
+    "viewports": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "browser_geometry_checks": 205,
+    "horizontal_gap_px": 8,
+    "button_to_styles_px": 14,
+    "desktop_panel_bottom_difference_px": 0,
+    "horizontal_overflow_failures": 0,
+    "representative_live_images": "All six style images of screenshot product decoded with naturalWidth 2142; visual screenshot confirmed compact two-row display."
+  },
+  "full_product_detail_audit": {
+    "checked_at": "2026-12-26",
+    "catalogue_products": 6171,
+    "implementation": "One shared product renderer and one consolidated product CSS block; all catalogue entries use it.",
+    "full_catalogue_geometry": {
+      "viewports": [
+        320,
+        1440
+      ],
+      "product_viewport_checks": 12342,
+      "batches": 124,
+      "failed_batches": 0,
+      "method": "All actual catalogue entries rendered through the production product() function and CSS. Lightweight images used for geometry only; remote image availability is not implied."
+    },
+    "edge_geometry": {
+      "languages": 24,
+      "viewports": [
+        320,
+        390,
+        601,
+        768,
+        1024,
+        1440
+      ],
+      "product_viewport_checks": 1698,
+      "batches": 144,
+      "failed_batches": 0,
+      "coverage": "Every style count 0–40; short/long titles; no price; minimum/maximum carousel and QC counts; translated long-title and missing-price cases."
+    },
+    "live_production_template": {
+      "viewports": [
+        320,
+        390,
+        601,
+        1440
+      ],
+      "cases": 24,
+      "products": [
+        "7935992801",
+        "7935994681",
+        "7894358305",
+        "7734057264",
+        "7738755306",
+        "7938249474"
+      ],
+      "results": "Main images decode; no observed failed images in inspected detail regions; no horizontal overflow; fixed square thumbnails; correct style selection. Main/style/QC viewer behavior verified separately."
+    },
+    "layout_contract": {
+      "main_height_desktop": 360,
+      "main_height_tablet": 340,
+      "main_height_mobile_max": 320,
+      "thumbnail_size_desktop": 70,
+      "thumbnail_size_mobile": 64,
+      "thumbnail_gap": 8,
+      "title_price_gap_desktop": 14,
+      "title_price_gap_mobile": 12,
+      "price_actions_gap_desktop": 20,
+      "price_actions_gap_mobile": 18,
+      "buttons_height": 46,
+      "buttons_gap": 12,
+      "actions_styles_gap": 14,
+      "style_rows_visible": "at most 2; automatic height for 1 row",
+      "style_overflow": "vertical",
+      "style_columns": "fill available columns first (maximum 6 desktop / 4 mobile); never split small sets in half",
+      "no_styles": "hide empty style block; align actions with desktop panel bottom",
+      "title": "3-line display cap; scrollable full text; mobile short titles have no reserved blank lines",
+      "QC": "square contain thumbnails; 148px maximum on desktop, 3 columns on phone; 32px section gap and 24px top padding"
+    },
+    "limits": [
+      "This is exhaustive geometry checking, not exhaustive fresh remote-image decoding. Source rate limiting remains a limitation on all-image availability verification.",
+      "53 catalogue items still lack verifiable distinct style photos.",
+      "No new external platform checkout or order was submitted."
+    ],
+    "style_row_correction": {
+      "reported_product": "7935992801",
+      "desktop_6_styles": "six 70px thumbnails in one 70px-high row, with 8px gaps",
+      "sparse_sets": "no reserved empty second row",
+      "overflow": "vertical after two filled rows",
+      "latest_full_catalogue_checks": 12342,
+      "latest_edge_checks": 1698,
+      "latest_failures": 0
+    }
+  },
+  "style_row_correction": {
+    "reported_product": "7935992801",
+    "desktop_6_styles": "six 70px thumbnails in one 70px-high row, with 8px gaps",
+    "sparse_sets": "no reserved empty second row",
+    "overflow": "vertical after two filled rows",
+    "latest_full_catalogue_checks": 12342,
+    "latest_edge_checks": 1698,
+    "latest_failures": 0
+  },
+  "whole_site_layout_review": {
+    "checked_at": "2026-12-26",
+    "pages": [
+      "home",
+      "spreadsheet",
+      "category listing",
+      "category directory",
+      "FAQ",
+      "buying guide",
+      "privacy",
+      "empty search",
+      "price-sorted listing"
+    ],
+    "languages": 24,
+    "widths": [
+      320,
+      375,
+      600,
+      601,
+      768,
+      900,
+      901,
+      1024,
+      1100,
+      1101,
+      1280,
+      1281,
+      1440
+    ],
+    "normal_viewport_height": 800,
+    "open_menu_viewport_height": 375,
+    "expanded_states": [
+      "navigation menu",
+      "language panel",
+      "currency panel",
+      "all FAQ answers"
+    ],
+    "baseline": {
+      "checks": 3456,
+      "affected_cases": 316,
+      "issues": {
+        "open_menu_or_panel_below_viewport": 312,
+        "page_horizontal_overflow": 4,
+        "control_outside_viewport": 1
+      },
+      "specific_pages": [
+        "320px privacy titles: de, sv, ru",
+        "601px Spanish empty-search toolbar",
+        "short-height open menus and desktop language/currency panels"
+      ]
+    },
+    "fixes": [
+      "Long privacy headings wrap and follow a smaller heading hierarchy",
+      "Tablet listing toolbar can wrap below its heading instead of overflowing",
+      "Menu max height accounts for header/announcement; dropdown panels respect short screens",
+      "Clipboard fallback field overlays the copy-button area; blur or Escape removes it without changing panel height"
+    ],
+    "final_page_audit": {
+      "checks": 4056,
+      "affected_cases": 0
+    },
+    "product_edge_regression": {
+      "checks": 1704,
+      "batches": 150,
+      "failed_batches": 0,
+      "includes": "All 0–40 style counts, translated long titles/missing price, and clipboard fallback field"
+    },
+    "live_app_verification": {
+      "privacy_de_320": {
+        "viewport": 305,
+        "scroll": 305
+      },
+      "empty_search_es_601": {
+        "viewport": 586,
+        "scroll": 586
+      },
+      "short_height_ar_menu": {
+        "bottom": 351.24,
+        "viewport_height": 375
+      },
+      "short_height_sv_language": {
+        "bottom": 336.99,
+        "viewport_height": 375
+      },
+      "short_height_sv_currency": {
+        "bottom": 336.99,
+        "viewport_height": 375
+      },
+      "homepage": "Visually reviewed at desktop width"
+    },
+    "static_checks": {
+      "product_gallery_id_pairs": 6171,
+      "broken_internal_links_or_assets": 0,
+      "regression_tests_passed": 4
+    },
+    "preserved": "Fill each available style row before wrapping; small square thumbnails; at most two visible rows; vertical overflow only after two rows.",
+    "limits": [
+      "Geometry scans use production renderers and lightweight image placeholders; they do not prove every remote image currently decodes.",
+      "Existing 53 unverified dedicated style-image gaps remain."
+    ]
+  },
+  "pagination": {
+    "checked_at": "2026-12-26",
+    "feature": "Numbered pagination and direct page selection below spreadsheet and category grids",
+    "page_size": 48,
+    "products": 6171,
+    "pages": 129,
+    "last_page_products": 27,
+    "controls": [
+      "Previous",
+      "Next",
+      "numbered page links",
+      "direct page selector"
+    ],
+    "state": "Paging retains q, sort, lang and category route. Changing sort or submitting a new search starts from page 1.",
+    "languages": 24,
+    "FAQ": "Pagination instructions updated in all 24 locales",
+    "unit_tests": [
+      "Every product occurs exactly once across all 129 pages",
+      "Exact-ID and empty searches work with out-of-range pages",
+      "Invalid and oversized page numbers are handled safely",
+      "Category, query, sort and locale survive page URLs",
+      "All 24 locale label sets and revised FAQ answer exist"
+    ],
+    "browser_verified": {
+      "phone": {
+        "width": 320,
+        "document_client_width": 305,
+        "document_scroll_width": 305,
+        "page": 64,
+        "selector_options": 129
+      },
+      "desktop": "Page 2 with low-to-high sort renders 48 products and page controls.",
+      "latest_e2e": {
+        "languages": 24,
+        "viewports": [
+          320,
+          1440
+        ],
+        "checks": 528,
+        "failures": 0,
+        "full_spreadsheet_last_page": "129 / 129; 27 records; previous and next verified"
+      }
+    },
+    "browser_limit": null,
+    "analytics": "Preview analytics remain disabled."
+  },
+  "search_hint": {
+    "confirmed": "Use category examples inside the search box",
+    "en": "Shoes, T-shirts, hoodies, bags…",
+    "zh-CN": "鞋子、T恤、卫衣、包袋…",
+    "locales": 24,
+    "scope": "Homepage, spreadsheet and category listings",
+    "matching": "Product names, exact IDs, category labels and displayed category examples"
+  },
+  "search_pagination_e2e": {
+    "checked_at": "2026-12-26",
+    "viewports": [
+      320,
+      1440
+    ],
+    "languages": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "nl",
+      "pl",
+      "sv",
+      "da",
+      "no",
+      "fi",
+      "cs",
+      "ro",
+      "hu",
+      "el",
+      "tr",
+      "ru",
+      "uk",
+      "ar",
+      "ja",
+      "ko",
+      "zh-CN",
+      "th"
+    ],
+    "category_examples_per_locale": 4,
+    "live_cases": 96,
+    "live_flow_checks": 528,
+    "failed_checks": 0,
+    "checks_per_language": {
+      "en": 22,
+      "de": 22,
+      "fr": 22,
+      "es": 22,
+      "it": 22,
+      "pt": 22,
+      "nl": 22,
+      "pl": 22,
+      "sv": 22,
+      "da": 22,
+      "no": 22,
+      "fi": 22,
+      "cs": 22,
+      "ro": 22,
+      "hu": 22,
+      "el": 22,
+      "tr": 22,
+      "ru": 22,
+      "uk": 22,
+      "ar": 22,
+      "ja": 22,
+      "ko": 22,
+      "zh-CN": 22,
+      "th": 22
+    },
+    "stages": {
+      "search": 192,
+      "next": 192,
+      "direct_last_page": 48,
+      "previous": 48,
+      "resubmit_search": 48
+    },
+    "asserted": [
+      "Exact localized placeholder",
+      "Typed query retained in URL and input",
+      "Category route retained",
+      "Sort selection retained",
+      "Language retained",
+      "Active page and total pages",
+      "Expected product count",
+      "Product IDs and numeric/new ordering",
+      "Alphabetic ordering and category membership",
+      "No horizontal page overflow"
+    ],
+    "repairs": [
+      "Search form now submits to the current category route and retains sorting and language; page resets to 1.",
+      "Category labels and example terms from all 24 locales remain searchable after a language switch."
+    ],
+    "supplemental_live_checks": {
+      "full_spreadsheet": [
+        {
+          "width": 320,
+          "last_page": 129,
+          "last_count": 27,
+          "previous_page": 128,
+          "previous_count": 48,
+          "sort": "low",
+          "language": "th",
+          "overlapping_ids": 0,
+          "repeated_last_page_stable": true,
+          "horizontal_overflow": false
+        },
+        {
+          "width": 1440,
+          "last_page": 129,
+          "last_count": 27,
+          "previous_page": 128,
+          "previous_count": 48,
+          "sort": "low",
+          "language": "th",
+          "overlapping_ids": 0,
+          "repeated_last_page_stable": true,
+          "horizontal_overflow": false
+        }
+      ],
+      "language_switch": {
+        "from": "th",
+        "to": "en",
+        "retained_query": "กระเป๋า",
+        "sort": "high",
+        "page": 2,
+        "product_ids_unchanged": true,
+        "next_page": 3,
+        "next_count": 48
+      },
+      "typed_search": [
+        {
+          "width": 320,
+          "query": "卫衣",
+          "language": "zh-CN",
+          "sort_before": "low",
+          "sort_after": "high",
+          "page_after_paging": 2,
+          "count": 48,
+          "horizontal_overflow": false
+        },
+        {
+          "width": 1440,
+          "query": "卫衣",
+          "language": "zh-CN",
+          "sort_before": "low",
+          "sort_after": "high",
+          "page_after_paging": 2,
+          "count": 48,
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    "preview_environment": "Live browser flows completed using the managed preview with a retained terminal session. Earlier incomplete pagination navigation verification is now resolved.",
+    "analytics": "Remain disabled in preview"
+  }
+}

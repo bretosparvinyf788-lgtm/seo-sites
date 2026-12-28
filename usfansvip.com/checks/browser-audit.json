@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-12-26",
+  "scope": "USFans VIP private preview; shared templates and full catalogue structure",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "english_shared_template_checks": 36,
+  "english_pages": [
+    "home",
+    "spreadsheet",
+    "category listing",
+    "category directory",
+    "40-style product",
+    "product without styles",
+    "FAQ",
+    "15-step guide",
+    "privacy"
+  ],
+  "horizontal_overflow_after_render": 0,
+  "faq_languages_checked": 24,
+  "faq_questions_per_language": 40,
+  "faq_viewport_checks": 96,
+  "faq_toggle_checks": "first mobile and last desktop question in all 24 locales",
+  "long_copy_checks": {
+    "locales": [
+      "de",
+      "ar",
+      "zh-CN",
+      "th"
+    ],
+    "templates": [
+      "home",
+      "categories",
+      "product",
+      "FAQ",
+      "guide"
+    ],
+    "product_checks_after_hydration": 20,
+    "overflow_after_hydration": 0
+  },
+  "functional_results": {
+    "search": "Exact recovered Weidian ID returns one correct product",
+    "pagination": "48 to 96 cards",
+    "sort": "Ascending reference prices verified",
+    "grid": "3-column selection applied and retained",
+    "currency": "EUR and GBP conversions work; gallery remains usable after rerender",
+    "mobile_navigation": "FAQ, language, currency and Join visible; Escape closes menu",
+    "styles": "40-style list scrolls vertically; last option updates main photo",
+    "image_viewer": "Main/QC open; Escape, Enter and close-button click verified on normal page; close button placed within dialog",
+    "copy_product": "Repeated copy succeeds; fallback input deduplicated",
+    "links": "All static internal link/asset references resolve; product referrals use verified ID and T2JMMC"
+  },
+  "resilience_tests": [
+    "Three-request thumbnail queue recovers from detached rerender images",
+    "Optional gallery failure still renders product"
+  ],
+  "limits": [
+    "No exhaustive live availability check of all remote seller/QC image URLs; source rate limit remains a verification limit",
+    "53 products still lack verifiable dedicated style images",
+    "Guide still uses verified historical desktop screenshots; separate verified mobile screenshot set remains pending",
+    "Browser checks use local managed preview. Publication is verified by Sites deployment status."
+  ],
+  "style_spacing_correction": {
+    "trigger_product": "7935992801",
+    "root_cause": "Fractional grid tracks stretched the columns while thumbnail width remained capped at 70px, leaving large gaps between images.",
+    "fix": "Cap grid tracks at thumbnail width, align compact group to start, preserve two rows and vertical overflow.",
+    "style_count_cases": "Every count from 0 through 40, using one real catalogue product per count",
+    "catalogue_products_covered_by_shared_rule": 6171,
+    "viewports": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "browser_geometry_checks": 205,
+    "horizontal_gap_px": 8,
+    "button_to_styles_px": 14,
+    "desktop_panel_bottom_difference_px": 0,
+    "horizontal_overflow_failures": 0,
+    "representative_live_images": "All six style images of screenshot product decoded with naturalWidth 2142; visual screenshot confirmed compact two-row display."
+  }
+}

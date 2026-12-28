@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const source=readFileSync('dist/app.js','utf8'),catalog=JSON.parse(readFileSync('dist/catalog.json','utf8'));
+const a=source.indexOf('const searchExamples=')+'const searchExamples='.length,b=source.indexOf(';\n',a),examples=JSON.parse(source.slice(a,b));
+const key='Shoes, T-shirts, hoodies, bags…',categories=[0,1,3,6],sorts=['new','low','high','az'];
+const data={groups:{},locales:{}};
+for(const cat of categories)data.groups[cat]=catalog.filter(p=>p.cat===cat||p.sourceCategories?.includes(cat)).map(p=>({id:p.id,price:p.price}));
+for(const [lang,terms] of Object.entries(examples)){const dict=JSON.parse(readFileSync('dist/locales/'+lang+'.json','utf8'));data.locales[lang]={terms,hint:dict[key]};}
+writeFileSync('dist/__search-page-data.json',JSON.stringify(data));
+const links=Object.keys(examples).flatMap((lang,i)=>categories.map((cat,j)=>`<a class="case-link" id="case-${lang}-${cat}" href="?lang=${lang}&cat=${cat}&sort=${sorts[(i+j)%4]}">${lang} / ${cat} / ${sorts[(i+j)%4]}</a>`)).join('');
+writeFileSync('dist/__search-page-qa.html',`<!doctype html><meta charset="utf-8"><title>Live category search and pagination QA</title><style>body{margin:0;font:14px Arial}details{padding:8px}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{padding:4px}pre{white-space:pre-wrap;max-height:120px;overflow:auto}.views{display:flex;gap:12px;align-items:start}iframe{height:850px;flex:none;border:1px solid #aaa}</style><details><summary>Test cases</summary><nav>${links}</nav></details><p id="case-label">Loading case</p><details><summary>Expected case data</summary><pre id="expected"></pre></details><div class="views"></div><script>
+const q=new URLSearchParams(location.search),lang=q.get('lang')||'en',cat=Number(q.get('cat')||0),sort=q.get('sort')||'new';fetch('/__search-page-data.json').then(r=>r.json()).then(data=>{const locale=data.locales[lang],term=locale.terms[[0,1,3,6].indexOf(cat)],rows=data.groups[cat].slice();if(sort==='low')rows.sort((a,b)=>(a.price>0?a.price:Infinity)-(b.price>0?b.price:Infinity));if(sort==='high')rows.sort((a,b)=>b.price-a.price);const expected={lang,cat,sort,term,hint:locale.hint,count:rows.length,pages:Math.ceil(rows.length/48),ids:rows.map(p=>p.id)};document.getElementById('expected').textContent=JSON.stringify(expected);document.getElementById('case-label').textContent=lang+' / '+term+' / '+sort;for(const width of [320,1440]){const f=document.createElement('iframe');f.id='v'+width;f.width=width;f.src='/category/'+cat+'/?'+new URLSearchParams({q:term,sort,lang});document.querySelector('.views').append(f)}document.body.dataset.ready='true'});
+</script>`);
+console.log('Generated 96 live category/language/sort cases at 320px and 1440px.');

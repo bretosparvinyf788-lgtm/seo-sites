@@ -1,0 +1,372 @@
+{
+  "groups": [
+    {
+      "id": "browse",
+      "label": "Browse and search",
+      "labelZh": "浏览与搜索"
+    },
+    {
+      "id": "prices",
+      "label": "Prices and currency",
+      "labelZh": "价格与货币"
+    },
+    {
+      "id": "photos",
+      "label": "Product photos and QC",
+      "labelZh": "商品图片与 QC"
+    },
+    {
+      "id": "orders",
+      "label": "Ordering on USFans",
+      "labelZh": "USFans 下单"
+    },
+    {
+      "id": "shipping",
+      "label": "Shipping and after-sales",
+      "labelZh": "运输与售后"
+    }
+  ],
+  "items": [
+    {
+      "id": "about-site",
+      "group": "browse",
+      "q": "Is USFans VIP the official USFans store?",
+      "a": "USFans VIP is an independent product directory, rather than the USFans checkout or your account dashboard. Use this website to explore the spreadsheet, compare reference prices and review available product photos. When you choose Buy on USFans or Join USFans, you continue on the USFans platform. Orders, payments and delivery are handled there; browsing a product here does not place an order.",
+      "qZh": "USFans VIP 是 USFans 官方商城吗？",
+      "aZh": "本站是独立商品推荐目录，不是 USFans 的结算页面或账户后台。你可以在这里浏览商品表格、对比参考价格、查看已有图片；点击 前往 USFans 购买 或 Join USFans 后，再进入 USFans 平台。订单、付款和配送均在该平台处理，在本站浏览商品不会自动下单。"
+    },
+    {
+      "id": "find-product",
+      "group": "browse",
+      "q": "How do I find a specific product or Weidian item?",
+      "a": "Use the search box to enter a product name or its Weidian item ID. For example, searching 7939180544 opens the results for the example hoodie in this directory. Open the matching product detail page and compare its item number before continuing to USFans. A USFans order number or a source catalogue record number is not the same as a Weidian item ID. If there is no match, try the original item ID or a shorter product name.",
+      "qZh": "怎样查找指定商品或微店商品 ID？",
+      "aZh": "在搜索框输入商品名称或微店商品 ID。例如，搜索 7939180544，可以找到本站示例连帽衫。打开对应详情页，先核对商品编号，再前往 USFans。USFans 订单号、主站记录编号和微店商品 ID 不是同一个编号；没有结果时，可以改用原始微店 ID 或更简短的商品名称搜索。"
+    },
+    {
+      "id": "categories",
+      "group": "browse",
+      "q": "How do the category links work on desktop and mobile?",
+      "a": "The ten category links sit in one centered row on wider desktop screens. On mobile they appear in two columns, with every category visible without swiping sideways. Selecting a category opens its own product listing. Use All finds to return to the complete spreadsheet. A category helps narrow the directory; it does not mean that every size, colour or item in that category is currently in stock.",
+      "qZh": "电脑和手机端怎样使用分类？",
+      "aZh": "宽屏电脑端的十个分类单排居中显示；手机端保持两列，全部展示，不需要左右滑动。点击分类可进入对应商品列表，点击 全部商品 可返回完整商品表格。分类只用于缩小浏览范围，不代表其中每件商品或每个尺码、颜色都仍有库存。"
+    },
+    {
+      "id": "sort-more",
+      "group": "browse",
+      "q": "How do I sort the spreadsheet and view more products?",
+      "a": "Choose a sort order above the results. Below the product grid, use the numbered pages, Previous/Next, or the page selector to browse more products. Changing the sort order starts at page 1. Search terms, category, language and sort order are kept when you change pages.",
+      "qZh": "怎样排序并查看更多商品？",
+      "aZh": "在商品表格或分类页，使用排序选项切换最新上架、价格升序、价格降序或名称排序。点击 显示更多 会继续加载当前结果中的商品。电脑端还可选择商品网格列数，手机端保持两列。搜索没有结果时，先清空关键词或缩短名称，再重新查看相应分类。"
+    },
+    {
+      "id": "browse-settings",
+      "group": "browse",
+      "q": "Can I browse without registering, and are my preferences saved?",
+      "a": "You can browse this directory, open product details and read the guide or FAQ without creating an account here. Language and currency are separate controls; your browser remembers them when local storage is available. If storage is blocked or cleared, the settings may return to their defaults. To place an order you need your own USFans account, and its login and payment details stay on that platform.",
+      "qZh": "不注册可以浏览吗？语言和货币会保存吗？",
+      "aZh": "浏览本站目录、商品详情、指南和 FAQ 不需要在本站注册。语言与货币分别设置，浏览器允许本地存储时会记住选择；如果存储被禁用或清除，设置可能恢复默认。实际下单需要使用你自己的 USFans 账户，登录和付款信息由该平台处理。"
+    },
+    {
+      "id": "online-catalogue",
+      "group": "browse",
+      "q": "Is this a downloadable spreadsheet or an online catalogue?",
+      "a": "This version is an online product catalogue. You browse the grid, use search and categories, then open an individual product page before continuing to USFans. The Spreadsheet menu does not start a file download, and no spreadsheet software is required. To return to a product later, bookmark its page in your browser rather than expecting a downloaded file to update automatically.",
+      "qZh": "这是可下载的表格，还是在线商品目录？",
+      "aZh": "本站目前是在线商品目录：通过网格、搜索和分类浏览，再打开独立商品页，最后前往 USFans。导航中的商品表格入口不会下载文件，也不需要安装表格软件。希望以后再次查看某件商品时，可以收藏它的网页，不必依赖离线文件自动更新。"
+    },
+    {
+      "id": "results-change",
+      "group": "browse",
+      "q": "Why do the product order or number of results change?",
+      "a": "The homepage is a selection of products, while the spreadsheet contains the wider directory. A category, search term or sort setting changes which items you see and in what order. The catalogue may also be revised as source records change. Before comparing results, return to All finds and check the search box and sort selection so you are comparing the same view.",
+      "qZh": "为什么商品顺序或结果数量会变化？",
+      "aZh": "首页展示的是精选商品，商品表格页则是更完整的目录。分类、关键词和排序选项会改变显示范围与顺序，源记录调整时目录也可能修订。比较结果前，先返回全部商品，并检查搜索词与排序设置，确认两次查看的是同一范围。"
+    },
+    {
+      "id": "share-product",
+      "group": "browse",
+      "q": "How do I save or share a product link?",
+      "a": "Use your browser bookmark or address bar to keep the internal product detail page, including its item ID. Copy product link on that page instead copies the corresponding USFans purchase URL with the referral parameter. These are two different destinations: one lets someone inspect this directory entry, and the other opens the item on USFans. Check the item number before sending either link.",
+      "qZh": "怎样保存或分享商品链接？",
+      "aZh": "可以使用浏览器收藏功能，或复制地址栏中的站内商品详情页链接，保留其中的商品 ID。详情页的复制产品链接按钮，复制的则是带推广参数的 USFans 购买地址。前者用于查看本站商品信息，后者直接打开平台商品；分享前都应再检查商品编号。"
+    },
+    {
+      "id": "price-includes",
+      "group": "prices",
+      "q": "What does the price shown on a product include?",
+      "a": "The displayed amount is a reference price for the item. It does not represent an all-inclusive delivered price: seller-to-warehouse delivery, international shipping, optional services, payment charges and applicable taxes may be additional. Open the item on USFans and review the selected variant and checkout breakdown before paying. Do not use the directory price alone as the total budget for your parcel.",
+      "qZh": "商品显示的价格包含哪些费用？",
+      "aZh": "本站金额是商品参考价格，不是包邮到手总价。卖家到仓库的运费、国际运费、增值服务、支付费用及适用税费等，可能需要另付。请在 USFans 选择具体款式后查看结算明细，再确认付款；不要只按本站标价估算整件包裹的总预算。"
+    },
+    {
+      "id": "price-difference",
+      "group": "prices",
+      "q": "Why is the price or availability different on USFans?",
+      "a": "The seller may change the listing after the directory was collected. A different size, colour, quantity or product option can also change the price, while a currency conversion may use a different reference rate. The directory is not a live stock reservation. Confirm the current item ID, chosen options, availability and payable amount on USFans before submitting the order.",
+      "qZh": "为什么进入 USFans 后价格或库存不一样？",
+      "aZh": "卖家可能在本站收录后调整商品；尺码、颜色、数量或其他选项不同，也可能影响价格，换算汇率也未必相同。本站目录不会替你实时锁定库存。提交订单前，请在 USFans 再核对商品 ID、所选规格、当前库存和应付金额。"
+    },
+    {
+      "id": "currency-display",
+      "group": "prices",
+      "q": "Does changing the currency change what USFans charges?",
+      "a": "No. The currency selector changes the comparison amounts displayed in this directory. These are indicative conversions, not a locked exchange rate or a payment instruction. USFans and your payment provider determine the currencies, exchange rates and any charges available at checkout. Keep the selected currency in mind when comparing a directory price with an amount shown on another page.",
+      "qZh": "切换货币会改变 USFans 实际扣款吗？",
+      "aZh": "不会。本站货币选项只改变用于比较的显示金额，属于参考换算，不是锁定汇率或付款指令。实际结算币种、汇率及相关费用，以 USFans 和支付渠道的结算页面为准。跨页面比价时，先确认两边显示的货币相同。"
+    },
+    {
+      "id": "unknown-price",
+      "group": "prices",
+      "q": "What does Check current price mean?",
+      "a": "This label means the directory does not have a usable reference amount for that product. It does not mean that the item is free. If a verified purchase link is available, open the item on USFans and inspect the current price for your chosen option. If the purchase link is unavailable as well, do not guess the item number or assume that a similarly named listing is the same product.",
+      "qZh": "查看当前价格 是什么意思？",
+      "aZh": "这表示本站暂时没有可用的商品参考金额，不代表商品免费。如果仍有已核实的购买链接，可进入 USFans 查看所选规格的实时价格；如果购买链接也不可用，不要猜测商品编号，也不要直接把同名商品当作同一件商品。"
+    },
+    {
+      "id": "shipping-cost",
+      "group": "prices",
+      "q": "Where can I check the current shipping cost?",
+      "a": "Check the shipping estimate and available routes on USFans using your destination and the type of items you intend to buy. A useful budget should include both the item purchase and the later international parcel stage. The final charge can depend on the packed weight, dimensions, selected route and services. This directory does not calculate or collect your final shipping payment.",
+      "qZh": "在哪里查看当前运费？",
+      "aZh": "请使用 USFans 的运费预估和线路信息，结合目的地与准备购买的商品类型进行估算。预算应分别考虑商品采购和后续国际包裹运输。最终费用可能取决于打包重量、体积、所选线路和服务；本站不计算或收取最终运费。"
+    },
+    {
+      "id": "single-set",
+      "group": "prices",
+      "q": "Does the listed price buy one item or everything in the photo?",
+      "a": "Do not infer the package contents from a collage or a photograph showing several colours. The listing may sell a single item, one selected option or a set, and a set may have a separate price. On USFans, read the option description and included contents, then check the quantity in your cart. Ask the agent to clarify the contents if the seller description is ambiguous.",
+      "qZh": "标价是单件价格，还是图片里整套的价格？",
+      "aZh": "不要仅凭拼图或多种颜色合照判断发货数量。商品可能按单件、某个规格或套装出售，套装也可能有独立价格。请在 USFans 查看选项说明和包含内容，再检查购物车数量；卖家说明不清楚时，先让采购代理确认。"
+    },
+    {
+      "id": "promotions-timing",
+      "group": "prices",
+      "q": "Are discounts, coupons or delivery dates guaranteed here?",
+      "a": "No offer or delivery deadline is reserved by viewing a product in this directory. A platform promotion can have eligibility, product, minimum-spend or timing conditions, and the seller and carrier control different stages of delivery. Check the current promotion and route information on USFans before making your decision. Do not treat a reference price or a guide screenshot as a confirmed coupon or arrival date.",
+      "qZh": "本站是否保证折扣、优惠券或到货日期？",
+      "aZh": "浏览本站商品不会锁定优惠或配送时间。平台活动可能有资格、商品、金额或时间限制，卖家发货和承运商配送也是不同阶段。决定购买前，应在 USFans 查看当前活动与线路信息；参考价格或指南截图不能当作已确认的优惠券或到货承诺。"
+    },
+    {
+      "id": "compare-items",
+      "group": "prices",
+      "q": "How can I compare similar products without mixing up their options?",
+      "a": "Open each product in a separate browser tab and compare its item ID, selected style and reference price in the same currency. Similar names and photos may refer to different sellers or specifications. Then compare the live options and included contents on USFans. Keep any domestic delivery or optional service charges separate so a lower displayed item price is not mistaken for a lower total order cost.",
+      "qZh": "怎样比较相似商品，避免混淆规格？",
+      "aZh": "可分别用浏览器标签页打开商品，先比较商品 ID、款式和同一货币下的参考金额。名称与照片相似，也可能是不同卖家或不同规格。随后在 USFans 核对实时选项及包含内容，并单独考虑国内运费和增值服务，不要把较低标价直接当作较低总费用。"
+    },
+    {
+      "id": "photo-types",
+      "group": "photos",
+      "q": "What is the difference between gallery, style and QC photos?",
+      "a": "The main gallery contains available seller listing images. Style thumbnails help you preview a colour or design and show that image in the main viewing area. QC reference photos are a separate section below the product information and come from the associated catalogue record. Seller photos and style previews are not warehouse inspections, and the reference QC section is not a record of an order you have just placed.",
+      "qZh": "轮播图、款式图和 QC 图有什么区别？",
+      "aZh": "上方图库展示已接入的卖家商品图；款式缩略图用于预览颜色或设计，点击后会显示在主图区域。商品信息下方单独展示对应目录记录的 QC 参考图。卖家图和款式预览不是仓库验货记录，而历史 QC 参考图也不是你刚刚下单的那件商品实拍。"
+    },
+    {
+      "id": "photo-controls",
+      "group": "photos",
+      "q": "How do I view a style or enlarge an image?",
+      "a": "Open the product detail page, then select a gallery thumbnail or style thumbnail to change the main image. Select the main image or a QC photo to open the larger viewer; use its close control, the outside area or Escape to leave it. Choosing a style image here only changes the preview. You still need to select the correct size and colour on USFans before buying.",
+      "qZh": "怎样切换款式或放大图片？",
+      "aZh": "进入商品详情后，点击轮播缩略图或款式缩略图，即可切换主图。点击主图或 QC 图可打开大图，使用关闭按钮、点击外侧区域或按 Escape 退出。本站选择款式图只会改变预览，购买前仍需在 USFans 重新选择正确的尺码和颜色。"
+    },
+    {
+      "id": "missing-photos",
+      "group": "photos",
+      "q": "Why does a product have only some types of photos?",
+      "a": "Available images differ by product. A seller may not provide separate style photos, some original images may not yet be connected, or an external image may stop loading. The product page identifies missing image types instead of presenting another product or a QC reference as the missing seller gallery. Open the live listing through USFans to inspect its current options and available seller images.",
+      "qZh": "为什么有的商品只有部分类型的图片？",
+      "aZh": "每件商品的可用图片不同：卖家可能没有独立款式图，部分原图可能尚未接入，外部图片也可能失效。详情页会说明缺少的图片类型，不会用其他商品或 QC 参考图冒充卖家轮播图。需要确认当前款式和卖家图片时，请通过购买链接查看 USFans 的实时商品页面。"
+    },
+    {
+      "id": "own-qc",
+      "group": "photos",
+      "q": "Do the QC reference photos show the exact item I will receive?",
+      "a": "No. They are historical reference images associated with that product record. They can help you examine visible details, but they do not prove the condition, measurements or authenticity of a future unit. After your own order reaches the USFans warehouse, review the photos linked to that order and request additional views or measurements if needed before submitting it for international shipping.",
+      "qZh": "QC 参考图就是我将收到的商品吗？",
+      "aZh": "不是。它们是对应商品记录的历史参考照片，可以帮助查看可见细节，但不能证明未来收到那件商品的状态、尺寸或真伪。自己的订单到达 USFans 仓库后，应查看该订单对应的实拍；需要补拍角度或测量时，先向平台提出要求，再决定是否提交国际运输。"
+    },
+    {
+      "id": "qc-checks",
+      "group": "photos",
+      "q": "What should I check in my own warehouse QC?",
+      "a": "Compare the stored item with your order: product type, chosen style, colour, size and quantity. Look at visible construction details, such as stitching, fasteners, soles or bag hardware, and compare any photographed measurements with the seller chart. If an important area is unclear, ask USFans for a specific additional photo or measurement. Resolve any concern before including that item in a parcel.",
+      "qZh": "自己的仓库 QC 应该检查哪些内容？",
+      "aZh": "先与订单核对商品类型、款式、颜色、尺码和数量，再检查缝线、扣件、鞋底或包袋五金等可见细节，并对照卖家尺码表检查已有测量图。关键位置看不清时，向 USFans 明确说明需要补拍的部位或测量项目。疑问解决前，不要把该商品提交进国际包裹。"
+    },
+    {
+      "id": "shared-photo",
+      "group": "photos",
+      "q": "Why can the same photo appear in both the gallery and style thumbnails?",
+      "a": "A seller can use a colour photo in the main listing gallery and also associate it with a specific style option. The same image may therefore appear in both places while serving two browsing purposes. It does not mean that the order includes several units or that the image is a separate QC inspection. Check the live option name and quantity on USFans when ordering.",
+      "qZh": "为什么同一张图会同时出现在轮播和款式缩略图里？",
+      "aZh": "卖家可能既把某张颜色图用于商品轮播，也把它关联到具体款式，因此同一图片会出现在两个位置，供不同浏览方式使用。这不表示订单包含多件商品，也不表示它是一张独立 QC 实拍。下单时仍需在 USFans 核对规格名称和数量。"
+    },
+    {
+      "id": "qc-measurement",
+      "group": "photos",
+      "q": "How do I compare QC measurements with a seller size chart?",
+      "a": "Check that the tape measure, its starting point and the measured part are visible. Compare the same measurement method and unit: a flat chest width, for example, is not the same value as a chest circumference. The photographed item should also match your order size. If the angle or tape position prevents a useful comparison, request a specific measurement photo through USFans before shipping.",
+      "qZh": "怎样把 QC 测量图与卖家尺码表进行比较？",
+      "aZh": "先看清软尺、起点和测量部位，再确认尺码表与实拍使用相同单位及方法。例如，胸部平铺宽度与胸围不是同一个数值。还应确认实拍对应自己的订单尺码；角度或软尺位置不清楚时，通过 USFans 请求补拍指定测量图，再决定是否发货。"
+    },
+    {
+      "id": "photo-colours",
+      "group": "photos",
+      "q": "Why can colours look different in seller photos and warehouse QC?",
+      "a": "Lighting, camera settings, fabric texture and your screen can affect how a colour appears. Compare the selected colour name with the order and inspect more than one view rather than judging a single photograph. If the difference could affect your decision, ask USFans to clarify the actual item or provide another photo. The directory cannot confirm a colour match from a reference image alone.",
+      "qZh": "为什么卖家图片与仓库 QC 的颜色看起来不同？",
+      "aZh": "光线、相机设置、面料质感和屏幕都会影响颜色显示。应结合所选颜色名称、订单记录和多个拍摄角度进行判断，不要只看一张照片。如果差异影响购买决定，可请 USFans 核实实物或补拍；本站不能仅凭参考图确认颜色完全一致。"
+    },
+    {
+      "id": "purchase-flow",
+      "group": "orders",
+      "q": "What happens after I choose Buy on USFans?",
+      "a": "The button opens the corresponding product on USFans using its verified marketplace item ID. Sign in there, confirm that the item matches, and select the size, style, colour and quantity on the live listing. Review the seller price, domestic delivery and any chosen services before adding it to your cart or submitting payment. Clicking the button in this directory does not itself buy the item.",
+      "qZh": "点击 前往 USFans 购买 后应该怎样操作？",
+      "aZh": "按钮会按已核实的商品 ID 打开 USFans 对应商品。请在该平台登录，确认商品相符，并在实时页面选择尺码、款式、颜色和数量。加入购物车或付款前，再检查商品价格、国内运费和所选服务。仅点击本站的购买按钮，不会自动购买商品。"
+    },
+    {
+      "id": "referral",
+      "group": "orders",
+      "q": "How do Join USFans and the referral links work?",
+      "a": "Join USFans opens the USFans registration page with referral code T2JMMC. The purchase links in this directory also include that referral code. We may earn a commission from eligible referrals, but a referral link is not a promise of a discount, coupon or shipping benefit. Check any current promotion and its conditions on USFans before relying on it when budgeting.",
+      "qZh": "Join USFans 和推广链接怎样使用？",
+      "aZh": "Join USFans 会打开带有邀请码 T2JMMC 的 USFans 注册页面；本站商品购买链接也使用该推广码。符合条件的推广可能产生佣金，但链接本身不保证折扣、优惠券或运费福利。规划预算时，请先在 USFans 核对当前活动及适用条件。"
+    },
+    {
+      "id": "size-colour",
+      "group": "orders",
+      "q": "How do I choose the correct size and colour?",
+      "a": "Use the seller size chart on the live USFans listing and compare it with measurements from an item that fits you. Check whether the chart uses centimetres or another unit, and whether a value is a flat width or a circumference. Do not rely only on a familiar size label or the style image selected here. Before payment, check the option names and the order summary on USFans.",
+      "qZh": "怎样选对尺码和颜色？",
+      "aZh": "在 USFans 实时商品页面查看卖家尺码表，并与自己穿着合适的同类商品实测数据比较。注意厘米等单位，以及平铺宽度、周长等测量方式的区别。不要只凭熟悉的尺码字母或本站选中的款式图片下单；付款前再次检查规格名称和订单摘要。"
+    },
+    {
+      "id": "unavailable-item",
+      "group": "orders",
+      "q": "Why is the purchase link unavailable or the item sold out?",
+      "a": "If the source record has no verified marketplace item ID, the directory disables its purchase link to avoid opening the wrong product. Separately, a live seller listing can become sold out, removed or unavailable for the selected option. If that happens on USFans, check with its support before choosing another listing. A similar name or photo does not confirm that a replacement is the same item.",
+      "qZh": "为什么购买链接不可用，或者商品已售罄？",
+      "aZh": "如果源记录没有经过核实的商品 ID，本站会停用购买链接，避免跳错商品。另外，卖家的实时商品也可能售罄、下架，或某个规格不再可选。在 USFans 遇到这些情况时，先向其客服确认，再决定是否选择其他链接；名称或照片相似，不代表替代链接就是同一商品。"
+    },
+    {
+      "id": "shipping-payment",
+      "group": "orders",
+      "q": "Does buying the item also pay for international delivery?",
+      "a": "Usually these are separate stages. First you order the item for delivery to the USFans warehouse. After it is stored and you have reviewed your own QC, you choose eligible items, submit a parcel and pay the international shipping amount shown by USFans. An item purchase confirmation is not proof that an international parcel has been submitted or dispatched.",
+      "qZh": "买了商品是否就已经支付国际运费？",
+      "aZh": "通常这是两个阶段：先采购商品并寄到 USFans 仓库；入库且查看自己的 QC 后，再选择可提交的商品、创建包裹，并支付平台显示的国际运费。商品采购付款成功，不等于国际包裹已经提交或发出。"
+    },
+    {
+      "id": "cart-check",
+      "group": "orders",
+      "q": "What should I check in my USFans cart before paying?",
+      "a": "Check the marketplace item, chosen style, size, colour, quantity and included contents for each line. Review the seller price, domestic delivery and any selected service, and read the remarks attached to that order. A style image you clicked in this directory is not automatically a confirmed cart selection. Resolve unclear options with the agent before submitting payment.",
+      "qZh": "在 USFans 购物车付款前，应检查哪些内容？",
+      "aZh": "逐项核对商品、款式、尺码、颜色、数量和包含内容，再看卖家价格、国内运费、所选服务及订单备注。本站点击过的款式图，不会自动成为购物车里已确认的规格。选项不清楚时，先与采购代理沟通，再提交付款。"
+    },
+    {
+      "id": "purchase-note",
+      "group": "orders",
+      "q": "How should I write a purchase request or measurement note?",
+      "a": "Use the order remarks or enquiry channel available in your USFans account. Identify the item and chosen option, then state one clear request, such as the exact part to measure and the unit you want. A reference photo can help explain the request where attachments are supported. Keep the request attached to the relevant order so the agent can connect it to the correct product.",
+      "qZh": "怎样填写采购要求或测量备注？",
+      "aZh": "使用 USFans 账户内可用的订单备注或咨询渠道，先说明商品与所选规格，再写清具体要求，例如要测量的部位和单位。支持附件时，可配参考图片说明。尽量把要求放在对应订单中，方便采购代理核对，避免不同商品的备注混淆。"
+    },
+    {
+      "id": "extra-payment",
+      "group": "orders",
+      "q": "What if USFans requests an additional payment or an option changes?",
+      "a": "Open the relevant order in your USFans account and review the reason and amount shown there. A seller price or domestic delivery difference can require confirmation before the purchase proceeds; an unavailable option can require a new decision. Compare the request with the item and ask the agent to explain anything unclear. This directory cannot approve the change or settle an extra payment on your behalf.",
+      "qZh": "如果 USFans 要求补款，或原规格发生变化怎么办？",
+      "aZh": "在 USFans 账户中打开对应订单，查看原因和金额。卖家价格、国内运费存在差额时，可能需要先确认；原规格不可用时，也需要重新决定。应对照商品信息核实，不清楚的地方请采购代理解释。本站不能替你批准变更或支付补款。"
+    },
+    {
+      "id": "order-tracking",
+      "group": "shipping",
+      "q": "Where do I check my order, warehouse photos and parcel tracking?",
+      "a": "Use your own USFans account. The order area shows purchasing and seller delivery updates; the warehouse area shows stored items and their photos; the parcel area shows submitted shipments and tracking information when available. This directory cannot access your private order status. If the screen looks different from an example in our guide, follow the live account controls or contact USFans support.",
+      "qZh": "在哪里查看订单、仓库照片和物流？",
+      "aZh": "请进入你自己的 USFans 账户：订单区域查看采购和卖家发货进度，仓库区域查看入库商品及照片，包裹区域查看已提交的运输记录和可用物流信息。本站无法读取你的私人订单状态。如果实际页面与指南示例不同，请以账户当前入口为准，或联系 USFans 客服。"
+    },
+    {
+      "id": "combine-parcel",
+      "group": "shipping",
+      "q": "How do I combine several items into one parcel?",
+      "a": "In the USFans warehouse area, select the eligible items you want to send together after checking their QC. Review the recipient details, postal code and phone number, then compare the available route and packaging options. Check the selected items and displayed charges before confirming. Items do not automatically become one international parcel just because they appear together in this directory or were purchased on the same day.",
+      "qZh": "怎样把多件商品合并成一个包裹？",
+      "aZh": "在 USFans 仓库区域，检查 QC 后勾选准备一起寄出的可用商品。核对收件信息、邮编和电话，再比较可用线路与包装选项，确认商品和显示费用后提交。商品在本站同一列表出现，或在同一天购买，都不会自动合成一个国际包裹。"
+    },
+    {
+      "id": "route-unavailable",
+      "group": "shipping",
+      "q": "Why is there no suitable shipping route for my parcel?",
+      "a": "Route availability can depend on the destination, the parcel weight and dimensions, and the attributes of its contents. Read the explanation shown for the route in USFans and ask its support to confirm eligibility. Check which item or parcel property is preventing the route before choosing a service. This directory cannot approve a shipping route or override platform and carrier restrictions.",
+      "qZh": "为什么包裹没有合适的运输线路？",
+      "aZh": "线路是否可用，可能取决于目的地、包裹重量和体积，以及内含商品的属性。请先阅读 USFans 给出的线路说明，再请客服确认是否符合要求。先确认是哪个商品或包裹属性影响了线路选择；本站不能批准线路，也不能解除平台或承运商限制。"
+    },
+    {
+      "id": "return-cancel",
+      "group": "shipping",
+      "q": "What should I do if QC shows a problem or I want to cancel or return?",
+      "a": "Open the relevant order on USFans and contact the agent or its after-sales service promptly. Describe the issue with clear photos and the selected option details. Cancellation and return eligibility depend on the order stage, the seller and the current platform rules; a refund is not automatic. Keep the packaging and accessories while the issue is being reviewed, and do not submit the item for international shipping until it is resolved.",
+      "qZh": "QC 有问题，或想取消、退换货怎么办？",
+      "aZh": "尽快在 USFans 打开对应订单，联系采购代理或售后服务，提供清晰照片及所选规格，说明具体问题。能否取消、退换，取决于订单阶段、卖家和平台当前规则，不是自动退款。处理期间保留包装和配件，问题解决前不要提交该商品进行国际运输。"
+    },
+    {
+      "id": "parcel-support",
+      "group": "shipping",
+      "q": "Who do I contact about a delayed, damaged or missing parcel?",
+      "a": "Start from the relevant parcel in your USFans account so its support can identify the shipment. Keep the tracking number, order details and, where relevant, photos of the received parcel and its packaging. Follow the support and carrier claim instructions shown for your shipment. This directory cannot investigate a private shipment, process a refund or promise compensation, and you should not send passwords or payment details here.",
+      "qZh": "包裹延误、破损或丢失应联系谁？",
+      "aZh": "从 USFans 账户中的对应包裹记录发起咨询，方便客服定位运输记录。保留物流单号、订单信息，以及必要时的收货包裹和外包装照片，并按该包裹对应的客服、承运商理赔要求处理。本站无法调查私人运单、处理退款或承诺赔付，也不需要你在这里提供密码或付款资料。"
+    },
+    {
+      "id": "delivery-address",
+      "group": "shipping",
+      "q": "Which address details should I check before submitting a parcel?",
+      "a": "Check the destination country, recipient name, complete street and unit information, city or region, postal code and contact number required by the form. Confirm that you are editing the parcel delivery address rather than a billing address. If you keep several saved addresses, review the one selected for this parcel. Ask USFans about a correction before dispatch if you notice a mistake.",
+      "qZh": "提交包裹前，应核对哪些收货地址信息？",
+      "aZh": "按平台表单检查目的地国家、收件人、完整街道与门牌、城市或地区、邮编和联系电话，并分清包裹收货地址与账单地址。保存了多个地址时，要重新确认本次包裹选中的是哪一个。发现错误，应在发出前联系 USFans 确认修改。"
+    },
+    {
+      "id": "billing-weight",
+      "group": "shipping",
+      "q": "What is the difference between actual weight and volumetric weight?",
+      "a": "Actual weight is the measured weight of the packed parcel. Volumetric weight relates to the space the parcel occupies, using the dimensions and calculation rules of the selected route. Some routes compare the two when determining the chargeable weight. Read that route's billing rules on USFans and check the final packed measurements; a lighter item or a different box does not automatically guarantee a lower shipping fee.",
+      "qZh": "实际重量和体积重量有什么区别？",
+      "aZh": "实际重量是打包后称得的重量；体积重量反映包裹占用的空间，按所选线路的尺寸及计算规则确定。有的线路会比较两者来决定计费重量。请在 USFans 查看对应线路规则及最终打包尺寸，不要仅凭商品更轻或换了纸箱，就认定运费一定下降。"
+    },
+    {
+      "id": "no-tracking-yet",
+      "group": "shipping",
+      "q": "Why does a stored item not yet have an international tracking number?",
+      "a": "Warehouse storage is different from an international shipment. A stored item still needs to be included in an eligible parcel and go through the required submission, payment, packing and dispatch stages. Check the order and parcel areas separately in USFans; a seller delivery number may only cover the journey to the warehouse. Carrier tracking events can appear after dispatch rather than at the moment an item is stored.",
+      "qZh": "商品已入库，为什么还没有国际物流单号？",
+      "aZh": "仓库存放不等于已经国际发货。商品还需加入符合条件的包裹，并完成相应的提交、付款、打包和发出环节。应分别查看 USFans 的订单和包裹区域；卖家的发货单号可能只对应到仓库的国内运输。国际物流记录通常在发出后逐步出现，而不是入库时就生成。"
+    }
+  ],
+  "ui": {
+    "USFans VIP FAQ": "USFans VIP 常见问题",
+    "Choose a topic": "选择问题分类",
+    "Current platform rules and account details are shown on USFans. For an existing order or parcel, contact support through your USFans account.": "平台规则和账户信息以 USFans 当前页面为准。已有订单或包裹的问题，请通过你的 USFans 账户联系其客服。",
+    "USFans official buying guide": "USFans 官方购买指南",
+    "USFans returns information": "USFans 退换货说明",
+    "40 practical answers about browsing this site, checking product photos and ordering through USFans.": "围绕本站浏览、商品图片核对和 USFans 购买流程，整理的 40 条实用问答。",
+    "View all 40 questions": "查看全部 40 条问答"
+  },
+  "official_sources": [
+    "https://usfans.com/page/beginnerGuide",
+    "https://www.usfans.com/help/HCON_STATIC_006",
+    "https://www.usfans.com/help/HCON_STATIC_007",
+    "https://www.usfans.com/help/HCON_STATIC_027",
+    "https://www.usfans.com/help/HCON_STATIC_045",
+    "https://www.usfans.com/help/HCON_STATIC_049",
+    "https://www.usfans.com/help/HCON_STATIC_052",
+    "https://www.usfans.com/help/HCON_STATIC_028"
+  ],
+  "reviewed_on": "2026-12-26",
+  "intro": "40 practical answers about browsing this site, checking product photos and ordering through USFans."
+}

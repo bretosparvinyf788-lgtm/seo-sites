@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-26",
+  "feature": "Numbered pagination and direct page selection below spreadsheet and category grids",
+  "page_size": 48,
+  "products": 6171,
+  "pages": 129,
+  "last_page_products": 27,
+  "controls": [
+    "Previous",
+    "Next",
+    "numbered page links",
+    "direct page selector"
+  ],
+  "state": "Paging retains q, sort, lang and category route. Changing sort or submitting a new search starts from page 1.",
+  "languages": 24,
+  "FAQ": "Pagination instructions updated in all 24 locales",
+  "unit_tests": [
+    "Every product occurs exactly once across all 129 pages",
+    "Exact-ID and empty searches work with out-of-range pages",
+    "Invalid and oversized page numbers are handled safely",
+    "Category, query, sort and locale survive page URLs",
+    "All 24 locale label sets and revised FAQ answer exist"
+  ],
+  "browser_verified": {
+    "phone": {
+      "width": 320,
+      "document_client_width": 305,
+      "document_scroll_width": 305,
+      "page": 64,
+      "selector_options": 129
+    },
+    "desktop": "Page 2 with low-to-high sort renders 48 products and page controls.",
+    "latest_e2e": {
+      "languages": 24,
+      "viewports": [
+        320,
+        1440
+      ],
+      "checks": 528,
+      "failures": 0,
+      "full_spreadsheet_last_page": "129 / 129; 27 records; previous and next verified"
+    }
+  },
+  "browser_limit": null,
+  "analytics": "Preview analytics remain disabled."
+}

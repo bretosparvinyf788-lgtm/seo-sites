@@ -1,0 +1,148 @@
+{
+  "checked_at": "2026-12-26",
+  "viewports": [
+    320,
+    1440
+  ],
+  "languages": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "pl",
+    "sv",
+    "da",
+    "no",
+    "fi",
+    "cs",
+    "ro",
+    "hu",
+    "el",
+    "tr",
+    "ru",
+    "uk",
+    "ar",
+    "ja",
+    "ko",
+    "zh-CN",
+    "th"
+  ],
+  "category_examples_per_locale": 4,
+  "live_cases": 96,
+  "live_flow_checks": 528,
+  "failed_checks": 0,
+  "checks_per_language": {
+    "en": 22,
+    "de": 22,
+    "fr": 22,
+    "es": 22,
+    "it": 22,
+    "pt": 22,
+    "nl": 22,
+    "pl": 22,
+    "sv": 22,
+    "da": 22,
+    "no": 22,
+    "fi": 22,
+    "cs": 22,
+    "ro": 22,
+    "hu": 22,
+    "el": 22,
+    "tr": 22,
+    "ru": 22,
+    "uk": 22,
+    "ar": 22,
+    "ja": 22,
+    "ko": 22,
+    "zh-CN": 22,
+    "th": 22
+  },
+  "stages": {
+    "search": 192,
+    "next": 192,
+    "direct_last_page": 48,
+    "previous": 48,
+    "resubmit_search": 48
+  },
+  "asserted": [
+    "Exact localized placeholder",
+    "Typed query retained in URL and input",
+    "Category route retained",
+    "Sort selection retained",
+    "Language retained",
+    "Active page and total pages",
+    "Expected product count",
+    "Product IDs and numeric/new ordering",
+    "Alphabetic ordering and category membership",
+    "No horizontal page overflow"
+  ],
+  "repairs": [
+    "Search form now submits to the current category route and retains sorting and language; page resets to 1.",
+    "Category labels and example terms from all 24 locales remain searchable after a language switch."
+  ],
+  "supplemental_live_checks": {
+    "full_spreadsheet": [
+      {
+        "width": 320,
+        "last_page": 129,
+        "last_count": 27,
+        "previous_page": 128,
+        "previous_count": 48,
+        "sort": "low",
+        "language": "th",
+        "overlapping_ids": 0,
+        "repeated_last_page_stable": true,
+        "horizontal_overflow": false
+      },
+      {
+        "width": 1440,
+        "last_page": 129,
+        "last_count": 27,
+        "previous_page": 128,
+        "previous_count": 48,
+        "sort": "low",
+        "language": "th",
+        "overlapping_ids": 0,
+        "repeated_last_page_stable": true,
+        "horizontal_overflow": false
+      }
+    ],
+    "language_switch": {
+      "from": "th",
+      "to": "en",
+      "retained_query": "กระเป๋า",
+      "sort": "high",
+      "page": 2,
+      "product_ids_unchanged": true,
+      "next_page": 3,
+      "next_count": 48
+    },
+    "typed_search": [
+      {
+        "width": 320,
+        "query": "卫衣",
+        "language": "zh-CN",
+        "sort_before": "low",
+        "sort_after": "high",
+        "page_after_paging": 2,
+        "count": 48,
+        "horizontal_overflow": false
+      },
+      {
+        "width": 1440,
+        "query": "卫衣",
+        "language": "zh-CN",
+        "sort_before": "low",
+        "sort_after": "high",
+        "page_after_paging": 2,
+        "count": 48,
+        "horizontal_overflow": false
+      }
+    ]
+  },
+  "preview_environment": "Live browser flows completed using the managed preview with a retained terminal session. Earlier incomplete pagination navigation verification is now resolved.",
+  "analytics": "Remain disabled in preview"
+}

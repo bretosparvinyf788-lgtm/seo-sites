@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-26",
+  "pages": [
+    "home",
+    "spreadsheet",
+    "category listing",
+    "category directory",
+    "FAQ",
+    "buying guide",
+    "privacy",
+    "empty search",
+    "price-sorted listing"
+  ],
+  "languages": 24,
+  "widths": [
+    320,
+    375,
+    600,
+    601,
+    768,
+    900,
+    901,
+    1024,
+    1100,
+    1101,
+    1280,
+    1281,
+    1440
+  ],
+  "normal_viewport_height": 800,
+  "open_menu_viewport_height": 375,
+  "expanded_states": [
+    "navigation menu",
+    "language panel",
+    "currency panel",
+    "all FAQ answers"
+  ],
+  "baseline": {
+    "checks": 3456,
+    "affected_cases": 316,
+    "issues": {
+      "open_menu_or_panel_below_viewport": 312,
+      "page_horizontal_overflow": 4,
+      "control_outside_viewport": 1
+    },
+    "specific_pages": [
+      "320px privacy titles: de, sv, ru",
+      "601px Spanish empty-search toolbar",
+      "short-height open menus and desktop language/currency panels"
+    ]
+  },
+  "fixes": [
+    "Long privacy headings wrap and follow a smaller heading hierarchy",
+    "Tablet listing toolbar can wrap below its heading instead of overflowing",
+    "Menu max height accounts for header/announcement; dropdown panels respect short screens",
+    "Clipboard fallback field overlays the copy-button area; blur or Escape removes it without changing panel height"
+  ],
+  "final_page_audit": {
+    "checks": 4056,
+    "affected_cases": 0
+  },
+  "product_edge_regression": {
+    "checks": 1704,
+    "batches": 150,
+    "failed_batches": 0,
+    "includes": "All 0–40 style counts, translated long titles/missing price, and clipboard fallback field"
+  },
+  "live_app_verification": {
+    "privacy_de_320": {
+      "viewport": 305,
+      "scroll": 305
+    },
+    "empty_search_es_601": {
+      "viewport": 586,
+      "scroll": 586
+    },
+    "short_height_ar_menu": {
+      "bottom": 351.24,
+      "viewport_height": 375
+    },
+    "short_height_sv_language": {
+      "bottom": 336.99,
+      "viewport_height": 375
+    },
+    "short_height_sv_currency": {
+      "bottom": 336.99,
+      "viewport_height": 375
+    },
+    "homepage": "Visually reviewed at desktop width"
+  },
+  "static_checks": {
+    "product_gallery_id_pairs": 6171,
+    "broken_internal_links_or_assets": 0,
+    "regression_tests_passed": 4
+  },
+  "preserved": "Fill each available style row before wrapping; small square thumbnails; at most two visible rows; vertical overflow only after two rows.",
+  "limits": [
+    "Geometry scans use production renderers and lightweight image placeholders; they do not prove every remote image currently decodes.",
+    "Existing 53 unverified dedicated style-image gaps remain."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source_url": "https://si.geilicdn.com/open1615844877-252808396-0f6c0000019fcab5d9620a22d249_800_800.jpg",
+  "checked": "2026-12-26",
+  "http_status": "200",
+  "original_sha256": "41a5c20bcfdf1b1283774e83bf4d2584aca2749e2189ca28d2eec94beb9772a3",
+  "original_bytes": 57135,
+  "status": "ok",
+  "local_path": "/assets/seller/8307c6228f1240af9775d022.webp",
+  "width": 800,
+  "height": 800,
+  "bytes": 52536,
+  "transform": "Fit inside 1400x1400 without cropping; WebP quality 88"
+}

@@ -1,0 +1,655 @@
+{
+  "version": "2026-11-25",
+  "exampleId": "7909517519",
+  "officialGuide": "https://www.usfans.com/page/beginnerGuide",
+  "helpCenter": "https://www.usfans.com/help/category/all",
+  "steps": [
+    {
+      "title": "Create an account and sign in",
+      "titleZh": "注册账号并登录",
+      "where": "Join USFans / Sign up",
+      "whereZh": "Join USFans / 注册页面",
+      "actions": [
+        "Click Join USFans on this website. The registration page should show invitation code T2JMMC; it is already filled by the link.",
+        "In Email, use an address you can access. Enter a password in Password and repeat it exactly in Confirm Password.",
+        "Read the linked agreement and statement. Select the agreement checkbox only if you accept them, then click Sign up yourself.",
+        "Complete any verification USFans requests. If you already have an account, use Log In instead; return to the product after signing in."
+      ],
+      "actionsZh": [
+        "点击本站的 Join USFans。注册页的邀请码应显示 T2JMMC，链接会自动填写。",
+        "在 Email 填写可正常收信的邮箱；在 Password 设置密码，并在 Confirm Password 再输入一次相同密码。",
+        "阅读页面上的协议和声明，确认同意后再自行勾选协议框，并点击 Sign up。",
+        "如平台要求验证，按实际提示完成。已有账号点击 Log In 登录，之后返回要购买的商品。"
+      ],
+      "check": "Continue when you can access your USFans account. Opening a registration page alone does not create an account.",
+      "checkZh": "确认已能进入自己的 USFans 账号后继续；仅打开注册页并不代表注册成功。",
+      "image": "registration.jpg",
+      "caption": "Actual registration form · captured 25 Nov 2026",
+      "captionZh": "真实注册表单 · 2026年11月25日截图",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1363,
+      "imageHeight": 936,
+      "visuals": [
+        {
+          "image": "registration.jpg",
+          "caption": "Actual registration form · captured 25 Nov 2026",
+          "captionZh": "真实注册表单 · 2026年11月25日截图",
+          "imageWidth": 1363,
+          "imageHeight": 936
+        }
+      ]
+    },
+    {
+      "title": "Find a product on Sheet Desk",
+      "titleZh": "在本站找到商品",
+      "where": "Sheet Desk / Spreadsheet or Categories",
+      "whereZh": "本站 / 商品表格或分类",
+      "actions": [
+        "Open Spreadsheet to browse the catalogue, or select a category such as Pants / Trousers.",
+        "Type a product name or item ID into Search. For the worked example in this guide, search 7909517519.",
+        "Click the product photo or name to open its internal detail page. Read the title, indicative item price and available reference images.",
+        "Keep the detail page open while comparing the original listing. Sheet Desk reference photos are not the QC photos for a new order you place."
+      ],
+      "actionsZh": [
+        "打开 Spreadsheet 浏览目录，或选择 Pants / Trousers 等商品分类。",
+        "在搜索框输入商品名或商品 ID。本指南的操作示例可以搜索 7909517519。",
+        "点击图片或商品名称，进入站内详情页，查看商品名、参考价及现有图片。",
+        "对照原商品时保留详情页。本站的历史参考图片不能代替你新订单入库后的专属 QC 照片。"
+      ],
+      "check": "You should be on an individual product page, not an external checkout or a popup.",
+      "checkZh": "确认已进入具体商品的站内详情页，再进行下一步。",
+      "image": "sheetdesk-product.jpg",
+      "caption": "Actual Sheet Desk product page · worked example",
+      "captionZh": "本站真实商品详情页 · 本指南示例商品",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "visuals": [
+        {
+          "image": "sheetdesk-product.jpg",
+          "caption": "Actual Sheet Desk product page · worked example",
+          "captionZh": "本站真实商品详情页 · 本指南示例商品",
+          "imageWidth": 1348,
+          "imageHeight": 926
+        }
+      ]
+    },
+    {
+      "title": "Open the matching USFans listing",
+      "titleZh": "打开对应的 USFans 商品",
+      "where": "Product page / Buy on USFans",
+      "whereZh": "商品详情 / Buy on USFans",
+      "actions": [
+        "Click Buy on USFans on the internal product page. Check the new page before selecting any options.",
+        "For this example, the URL contains /product/3/7909517519. The number must match the item you opened.",
+        "If you are starting from a Weidian link instead, paste the full link into the search field on USFans and run the search.",
+        "If Sheet Desk says Purchase link unavailable, do not substitute a similar-looking product ID. Use a verified original listing or contact the source store."
+      ],
+      "actionsZh": [
+        "在站内详情页点击 Buy on USFans，进入新页面后先核对商品，再选择款式。",
+        "本例页面地址中包含 /product/3/7909517519，其中的编号必须与要购买的商品一致。",
+        "如果你手上是微店原链接，也可以把完整链接粘贴到 USFans 搜索栏，再执行搜索。",
+        "若本站提示购买链接不可用，不要随意替换成外观相似商品的 ID，应先找到可核实的原链接或咨询来源店铺。"
+      ],
+      "check": "Match the listing image and item ID. A similar picture is not proof that two listings are the same.",
+      "checkZh": "同时核对商品图片与商品 ID，外观相似不代表是同一个商品链接。",
+      "image": "official-link-search.webp",
+      "caption": "USFans official tutorial screenshot · pasting a product link",
+      "captionZh": "USFans 官方教程截图 · 粘贴商品链接",
+      "example": {
+        "label": "Example Weidian link",
+        "value": "https://weidian.com/item.html?itemID=7909517519"
+      },
+      "exampleZh": {
+        "label": "微店链接示例",
+        "value": "https://weidian.com/item.html?itemID=7909517519"
+      },
+      "imageWidth": 1920,
+      "imageHeight": 1078,
+      "visuals": [
+        {
+          "image": "official-link-search.webp",
+          "caption": "USFans official tutorial screenshot · pasting a product link",
+          "captionZh": "USFans 官方教程截图 · 粘贴商品链接",
+          "imageWidth": 1920,
+          "imageHeight": 1078
+        }
+      ]
+    },
+    {
+      "title": "Select the exact colour or style",
+      "titleZh": "选择准确的颜色与款式",
+      "where": "USFans product page / Color or Style",
+      "whereZh": "USFans 商品页 / Color 或 Style",
+      "actions": [
+        "Look for Color or Style below the product information. Click the thumbnail for the version you want.",
+        "Check the selected option label and the main photo after clicking. Some stores use SKU numbers instead of colour names.",
+        "The captured shorts page shows SKU72. That is a demonstration selection, not a recommendation; compare the actual thumbnail you want.",
+        "Check whether the price changes with the selected option. Do not assume the lowest advertised amount applies to every variant."
+      ],
+      "actionsZh": [
+        "在商品信息下方找到 Color 或 Style，点击你想要的款式缩略图。",
+        "点击后核对已选标签和主图。有些店铺使用 SKU 编号，而不是具体颜色名称。",
+        "截图中当前选择为 SKU72，仅用于演示，不是推荐款式；请根据自己要买的缩略图选择。",
+        "观察切换款式后价格是否变化，不要默认封面上的最低价格适用于所有款式。"
+      ],
+      "check": "The selected option label and thumbnail should describe the version you intend to receive.",
+      "checkZh": "继续前确认已选 SKU、缩略图及你想收到的款式一致。",
+      "image": "product-options.jpg",
+      "caption": "Actual USFans product page · item 7909517519 · 25 Nov 2026",
+      "captionZh": "USFans 真实商品页 · 商品 7909517519 · 2026年11月25日",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "visuals": [
+        {
+          "image": "product-options.jpg",
+          "caption": "Actual USFans product page · item 7909517519 · 25 Nov 2026",
+          "captionZh": "USFans 真实商品页 · 商品 7909517519 · 2026年11月25日",
+          "imageWidth": 1348,
+          "imageHeight": 926
+        }
+      ]
+    },
+    {
+      "title": "Use measurements to choose the size",
+      "titleZh": "对照实测尺寸选择尺码",
+      "where": "Product details / seller size chart / Size",
+      "whereZh": "商品详情 / 卖家尺码表 / Size",
+      "actions": [
+        "Scroll through Product details to find the seller’s size chart. Note whether measurements are in cm, inches, flat width or circumference.",
+        "For clothing, measure a comfortable item you already own. Compare waist or chest, length and other relevant measurements.",
+        "For shoes, compare your measured foot length with the seller’s length column. Do not rely only on an EU or US number from another brand.",
+        "Return to Size and select an available option. The M visible in this screenshot is an interface example, not a size recommendation."
+      ],
+      "actionsZh": [
+        "在 Product details 中找到卖家的尺码表，先看清单位是厘米、英寸、平铺宽度还是围度。",
+        "服装可拿一件穿着合适的衣服或裤子实测，对比腰围或胸围、长度及其他关键尺寸。",
+        "鞋类请对照自己的实测脚长与卖家尺码表中的长度，不要只套用其他品牌的欧码或美码。",
+        "回到 Size 选择有货尺码。截图中的 M 仅演示按钮位置，并不代表建议你选择 M。"
+      ],
+      "check": "Check the chart’s measuring method before comparing numbers. Flat width and circumference are different measurements.",
+      "checkZh": "比较数字前先确认测量方式，平铺宽度与围度不能直接混用。",
+      "image": "product-size-quantity.jpg",
+      "caption": "Actual size chart beside Size and Quantity controls",
+      "captionZh": "真实尺码表，以及右侧 Size、Quantity 选择区",
+      "example": {
+        "label": "Measurement example",
+        "value": "38 cm laid-flat waistband × 2 = 76 cm circumference. Compare 76 cm only with a circumference column, then check the other measurements."
+      },
+      "exampleZh": {
+        "label": "测量示例",
+        "value": "裤腰平铺宽度 38 cm × 2 = 腰围 76 cm。只有尺码表写的是围度时才能这样比较，还需要继续核对其他尺寸。"
+      },
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "visuals": [
+        {
+          "image": "product-size-quantity.jpg",
+          "caption": "Actual size chart beside Size and Quantity controls",
+          "captionZh": "真实尺码表，以及右侧 Size、Quantity 选择区",
+          "imageWidth": 1348,
+          "imageHeight": 926
+        }
+      ]
+    },
+    {
+      "title": "Set quantity and leave a useful note",
+      "titleZh": "设置数量并填写必要备注",
+      "where": "USFans product page / Quantity / Leave Message",
+      "whereZh": "USFans 商品页 / Quantity / Leave Message",
+      "actions": [
+        "Under Quantity, use the number field or the minus/plus controls to set how many units you want.",
+        "Check the displayed inventory and minimum purchase quantity for the chosen variant. If the selection is unavailable, choose an available option or stop.",
+        "Use Leave Message for a concise purchasing instruction when needed. Identify the option clearly rather than writing only “same as picture”.",
+        "Check Color, Size, Quantity and Total together. Choose Buy now for this item, or Add To Cart if you want to review several items together."
+      ],
+      "actionsZh": [
+        "在 Quantity 输入框或减号、加号按钮处设置购买数量。",
+        "核对所选款式的库存和最低购买数量。如果无法选择，应先换有货选项或暂停购买。",
+        "有必要时在 Leave Message 留下明确采购备注，不要只写“与图片一样”。",
+        "最后同时核对 Color、Size、Quantity 与 Total。单件可点击 Buy now，多件一起核对可点击 Add To Cart。"
+      ],
+      "check": "A note does not replace selecting the correct variant and size in the form.",
+      "checkZh": "备注不能代替表单里的款式和尺码选择，两处信息应保持一致。",
+      "image": "product-size-quantity.jpg",
+      "caption": "Actual quantity, note and purchase controls · no order was submitted",
+      "captionZh": "真实数量、备注与购买入口 · 截图未提交订单",
+      "example": {
+        "label": "Example purchasing note",
+        "value": "Please confirm the selected colour and size before purchasing. Contact me if this exact option is unavailable."
+      },
+      "exampleZh": {
+        "label": "采购备注示例",
+        "value": "Please confirm the selected colour and size before purchasing. Contact me if this exact option is unavailable."
+      },
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "visuals": [
+        {
+          "image": "product-size-quantity.jpg",
+          "caption": "Actual quantity, note and purchase controls · no order was submitted",
+          "captionZh": "真实数量、备注与购买入口 · 截图未提交订单",
+          "imageWidth": 1348,
+          "imageHeight": 926
+        }
+      ]
+    },
+    {
+      "title": "Review the order confirmation",
+      "titleZh": "核对下单确认页",
+      "where": "USFans / Confirm Order",
+      "whereZh": "USFans / Confirm Order",
+      "actions": [
+        "On the order confirmation page, compare the product image, option or SKU, selected size and quantity against your notes.",
+        "Read the price breakdown: item amount, delivery to the warehouse, and any services or fees listed for this purchase.",
+        "If you use an optional photo service or message field, check the instruction and any additional charge before continuing.",
+        "If something is wrong, return to the cart or product to edit it. Read the agreement and proceed with Submit only after you personally approve the order."
+      ],
+      "actionsZh": [
+        "在订单确认页再次比对商品图、款式或 SKU、尺码及数量。",
+        "逐项查看商品金额、发往仓库的境内运费，以及本次采购页面列出的服务费或其他费用。",
+        "如选择额外拍照或填写备注，应核对说明与新增金额后再继续。",
+        "发现错误先返回购物车或商品页修改。阅读协议并由你本人确认无误后，再使用 Submit 继续。"
+      ],
+      "check": "This is the first purchase stage. It does not pay for a parcel to your home.",
+      "checkZh": "这是商品采购阶段，并不等于已支付发往你家的国际运费。",
+      "image": "official-payment.jpg",
+      "caption": "USFans official tutorial screenshot · order confirmation",
+      "captionZh": "USFans 官方教程截图 · 订单确认页",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1920,
+      "imageHeight": 1026,
+      "visuals": [
+        {
+          "image": "official-payment.jpg",
+          "caption": "USFans official tutorial screenshot · order confirmation",
+          "captionZh": "USFans 官方教程截图 · 订单确认页",
+          "imageWidth": 1920,
+          "imageHeight": 1026
+        }
+      ]
+    },
+    {
+      "title": "Complete the first payment",
+      "titleZh": "支付商品采购费用",
+      "where": "USFans / Pay For Product",
+      "whereZh": "USFans / Pay For Product",
+      "actions": [
+        "At the payment step, review the order number, amount and billing address. If the platform requests billing details, open the address edit action.",
+        "The tutorial’s Add Billing Address form shows Recipient, Country / Region, Detailed Address, Zip Code and Phone No. Enter your own correct details, then use Confirm; do not copy the demonstration values.",
+        "Return to Payment Method and choose one of the methods actually available to your account and destination. Review its fee and the final payable amount before confirming yourself.",
+        "Keep the payment confirmation. If the result is unclear, check Order before paying again. This first payment covers the purchase stage; international shipping is a later payment."
+      ],
+      "actionsZh": [
+        "进入付款步骤后，核对订单号、应付金额及账单地址。如平台要求补充账单资料，打开地址编辑入口。",
+        "教程中的 Add Billing Address 表单包含 Recipient、Country / Region、Detailed Address、Zip Code、Phone No。填写自己的真实信息并点击 Confirm，不要复制演示资料。",
+        "返回 Payment Method，从账号和目的地当前可用的方式中选择；由本人付款前再次核对渠道费用与最终金额。",
+        "保留付款确认信息；结果不明确时先查 Order，再决定是否重试。本次支付的是商品采购费用，国际运费之后另行支付。"
+      ],
+      "check": "The first payment covers the purchase stage; budget separately for international shipping after warehouse arrival.",
+      "checkZh": "首次付款对应采购阶段，入库后的国际运费需要另外预留预算。",
+      "image": "video-billing-address.jpg",
+      "caption": "Public USFans tutorial · billing-address dialog; personal values hidden",
+      "captionZh": "USFans 公开教程 · 账单地址表单；个人资料已遮挡",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-billing-address.jpg",
+          "caption": "Public USFans tutorial · billing-address dialog; personal values hidden",
+          "captionZh": "USFans 公开教程 · 账单地址表单；个人资料已遮挡",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        },
+        {
+          "image": "video-payment-methods.jpg",
+          "caption": "Public tutorial · payment methods; personal details and wallet amount hidden. Historical fees are not a current quote.",
+          "captionZh": "公开教程 · 付款方式选择；个人资料和余额已遮挡，图中费率不是当前报价。",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        }
+      ]
+    },
+    {
+      "title": "Follow the purchase in Order",
+      "titleZh": "在 Order 查看采购进度",
+      "where": "User Center / Order",
+      "whereZh": "User Center / Order",
+      "actions": [
+        "Open your user centre and select Order in the sidebar.",
+        "Use the item name or order number to find the relevant record. Check its current status and messages.",
+        "If an additional amount or confirmation is requested, open the record and read the reason before responding.",
+        "Use the order’s enquiry or support action for a purchasing issue. Include the order number and your exact question."
+      ],
+      "actionsZh": [
+        "进入用户中心，在侧栏点击 Order。",
+        "使用商品名或订单号找到对应记录，查看当前状态和消息。",
+        "如提示补款或待确认，应先打开记录查看原因，再决定如何处理。",
+        "采购方面的问题请使用该订单的咨询或客服入口，并提供订单号和明确问题。"
+      ],
+      "check": "An item being purchased or sent by the seller is not yet ready for international dispatch.",
+      "checkZh": "采购中或卖家已发货，不代表商品已经可以国际发出。",
+      "image": "video-purchase-orders.jpg",
+      "caption": "Public tutorial · populated Order list, with status and item actions",
+      "captionZh": "公开教程 · 有商品记录的 Order 列表，以及状态和操作入口",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-purchase-orders.jpg",
+          "caption": "Public tutorial · populated Order list, with status and item actions",
+          "captionZh": "公开教程 · 有商品记录的 Order 列表，以及状态和操作入口",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        }
+      ]
+    },
+    {
+      "title": "Inspect your own warehouse QC",
+      "titleZh": "检查自己订单的仓库 QC",
+      "where": "User Center / Warehouse / your item",
+      "whereZh": "User Center / Warehouse / 自己的商品",
+      "actions": [
+        "After the order is stored, open Warehouse and locate the item by name or order number.",
+        "Open the item’s inspection summary. In the historical tutorial it is labelled Expand; open the available details and photo attachments for your own order.",
+        "Compare the variant, size label, quantity and visible condition. For a pair of shoes, check both shoes; for a set, check all pieces.",
+        "Zoom into labels and details. Save the relevant photo or note the exact discrepancy before asking the agent to check it."
+      ],
+      "actionsZh": [
+        "订单入库后，进入 Warehouse，使用商品名或订单号找到该商品。",
+        "打开该商品的检查摘要。历史教程中入口标为 Expand；进入后查看自己订单可用的详情及照片附件。",
+        "核对款式、尺码标签、数量和可见外观。鞋类要看左右两只，套装要核对所有组成件。",
+        "放大检查标签和细节；需要咨询时，先保留相关照片并指出具体差异。"
+      ],
+      "check": "The two QC photos below are historical examples of different product views. Match your own selected variant and order; they do not approve or authenticate a new item.",
+      "checkZh": "下方两张 QC 是历史商品正反面示例。检查时必须对应自己的所选款式与订单，不能据此认定新商品已通过检查或鉴定。",
+      "image": "video-stored-inspection.jpg",
+      "caption": "Public tutorial · stored-item record and inspection summary with Expand",
+      "captionZh": "公开教程 · 入库商品记录及带 Expand 的检查摘要",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-stored-inspection.jpg",
+          "caption": "Public tutorial · stored-item record and inspection summary with Expand",
+          "captionZh": "公开教程 · 入库商品记录及带 Expand 的检查摘要",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        },
+        {
+          "image": "qc-example-front.jpg",
+          "caption": "Historical QC example from source item 7909517519 · front view and measurement mat; not your new order",
+          "captionZh": "商品 7909517519 的历史 QC 示例 · 正面及测量垫，不是你新订单的照片",
+          "imageWidth": 1200,
+          "imageHeight": 900
+        },
+        {
+          "image": "qc-example-back.jpg",
+          "caption": "Same historical QC example · back view; compare the two views and request labels or measurements if missing",
+          "captionZh": "同一历史 QC 示例 · 反面；对照正反面，缺少标签或尺寸时再申请补拍",
+          "imageWidth": 1200,
+          "imageHeight": 900
+        }
+      ]
+    },
+    {
+      "title": "Request a measurement or resolve a problem",
+      "titleZh": "申请补拍测量或处理问题",
+      "where": "Your order / item support or after-sales",
+      "whereZh": "对应订单或商品 / 咨询、售后入口",
+      "actions": [
+        "If a label, measurement or detail cannot be checked, identify exactly what additional photo or measurement you need.",
+        "For an after-sales issue, open the relevant stored item or order. The historical item row shows Apply for return; photo requests and support actions can appear separately. Check any charge and eligibility first.",
+        "If the item is wrong or damaged, explain the mismatch and attach the relevant photo when the form permits it.",
+        "Keep the item out of the international parcel while the issue is being resolved. Check the current seller and USFans return conditions and any deadline."
+      ],
+      "actionsZh": [
+        "如果看不清标签、尺寸或细节，先明确需要补拍哪里、测量哪个部位。",
+        "售后问题应进入对应入库商品或订单。历史商品行显示 Apply for return；补拍和客服可能有独立入口，先核对费用和适用条件。",
+        "若商品款式错误或存在损坏，应说明具体差异，并在表单允许时附上相关照片。",
+        "处理完成前不要把该商品提交国际发货。及时核对卖家与 USFans 当前的退换条件和申请期限。"
+      ],
+      "check": "Do not assume a return is guaranteed, and do not remove packaging or tags before checking the applicable conditions.",
+      "checkZh": "不要默认一定可以退货；核对适用条件前，不要先拆除必要包装或吊牌。",
+      "image": "video-stored-inspection.jpg",
+      "caption": "Stored-item example · Apply for return is beside the item; use the relevant record and check its conditions",
+      "captionZh": "入库商品示例 · 商品旁有 Apply for return；应在对应记录内处理，并核对适用条件",
+      "example": {
+        "label": "Example measurement request",
+        "value": "Please measure the waistband laid flat in cm and take a clear photo of the size label. Please show the tape measure in the measurement photo."
+      },
+      "exampleZh": {
+        "label": "补拍测量英文示例",
+        "value": "Please measure the waistband laid flat in cm and take a clear photo of the size label. Please show the tape measure in the measurement photo."
+      },
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-stored-inspection.jpg",
+          "caption": "Stored-item example · Apply for return is beside the item; use the relevant record and check its conditions",
+          "captionZh": "入库商品示例 · 商品旁有 Apply for return；应在对应记录内处理，并核对适用条件",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        }
+      ]
+    },
+    {
+      "title": "Select stored items and enter the address",
+      "titleZh": "选择入库商品并填写收件地址",
+      "where": "Warehouse / parcel submission",
+      "whereZh": "Warehouse / 提交包裹",
+      "actions": [
+        "In Warehouse, tick the checkbox beside each stored item you have checked and want to send. Confirm the selected count, rather than assuming every warehouse item is included.",
+        "Use Submit at the bottom of the selected-item list. The tutorial shows this action after the item is ticked; an empty or ineligible selection cannot create a usable parcel.",
+        "In the parcel form, find Shipping Address. Use Select to choose an existing address, or the edit action to correct it. Check the recipient, destination, street, unit, city/region, postal code and phone.",
+        "Compare every address detail with the intended recipient before continuing. A billing address used for the earlier payment is not automatically proof that the parcel shipping address is correct."
+      ],
+      "actionsZh": [
+        "在 Warehouse 勾选已检查并准备寄出的商品，核对已选数量，不要默认仓库里所有商品都会包含在本次包裹中。",
+        "勾选后使用商品列表底部的 Submit。教程中该操作在选中商品后进行；空列表或不可用商品无法生成可提交的包裹。",
+        "进入包裹表单后找到 Shipping Address。点击 Select 选择已有地址，或使用编辑入口修改，逐项核对收件人、目的地、街道门牌、单元、城市地区、邮编和电话。",
+        "继续前与真实收件资料逐项对照。此前商品付款使用的账单地址，并不能证明包裹收货地址也正确。"
+      ],
+      "check": "The first image shows selecting a stored item; the second shows the following parcel form. Private sample values are hidden while the address and action controls remain visible.",
+      "checkZh": "第一张图展示勾选入库商品，第二张展示后续包裹表单。演示用个人资料已遮挡，地址栏目和操作入口保留完整。",
+      "image": "video-warehouse-select.jpg",
+      "caption": "Public tutorial · item selected, Select All and Submit visible",
+      "captionZh": "公开教程 · 已勾选商品，Select All 与 Submit 完整可见",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-warehouse-select.jpg",
+          "caption": "Public tutorial · item selected, Select All and Submit visible",
+          "captionZh": "公开教程 · 已勾选商品，Select All 与 Submit 完整可见",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        },
+        {
+          "image": "video-shipping-options.jpg",
+          "caption": "Next parcel form · Shipping Address with Select/edit controls, plus packaging and route sections; private details hidden",
+          "captionZh": "后续包裹表单 · Shipping Address、Select/编辑入口、包装和线路区域；个人资料已遮挡",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        }
+      ],
+      "fieldRows": [
+        [
+          "Recipient",
+          "Use the real recipient’s full name.",
+          "收件人",
+          "填写真实收件人完整姓名。"
+        ],
+        [
+          "Destination / region",
+          "Choose the actual destination and correct region/city offered by the form.",
+          "目的地/地区",
+          "选择真实目的地以及表单中的正确地区、城市。"
+        ],
+        [
+          "Street / unit",
+          "Street name, building number and apartment or unit where needed.",
+          "街道/单元",
+          "填写街道、门牌及必要的公寓或单元号。"
+        ],
+        [
+          "Postal code / phone",
+          "Use the postal code matching the address and a reachable recipient number.",
+          "邮编/电话",
+          "邮编须与地址匹配，电话须能联系到收件人。"
+        ]
+      ]
+    },
+    {
+      "title": "Compare routes, packaging and the parcel details",
+      "titleZh": "比较线路、包装与包裹信息",
+      "where": "Parcel submission / available delivery options",
+      "whereZh": "包裹提交 / 可用配送方案",
+      "actions": [
+        "In the parcel form, review Outer Packing Method and Packing Details. Choose only services you need, such as reinforcement or protective packaging, and check any charged-service label.",
+        "Find Shipping Method. If the interface offers Modify Route, open it to compare routes eligible for your real destination and the selected goods.",
+        "Compare the offered transit estimate, tracking, item/weight/size restrictions and final quote. Prices and limits in a historical screenshot are examples, not a recommendation or current rate.",
+        "Review the parcel contents and every required description or value field. Use accurate information about the goods; ask USFans about an unclear field instead of copying a demonstration amount."
+      ],
+      "actionsZh": [
+        "在包裹表单查看 Outer Packing Method 与 Packing Details。只选择需要的加固、防护包装等服务，并核对 Charged Services 等收费提示。",
+        "找到 Shipping Method；如果界面提供 Modify Route，打开后比较适用于实际目的地和所选商品的线路。",
+        "比较预计时效、追踪能力、商品/重量/尺寸限制与最终报价。历史截图中的价格、限制只是演示，不是当前报价或推荐。",
+        "核对包裹商品及所有必填描述、金额栏。应填写货物的真实信息；不明确时咨询 USFans，不要复制演示金额。"
+      ],
+      "check": "Match the Shipping Address, selected items, packaging and eligible route before continuing. Changing packaging or contents may change the quote.",
+      "checkZh": "继续前确认 Shipping Address、已选商品、包装与可用线路相互对应；更改包装或商品后，报价也可能变化。",
+      "image": "video-shipping-options.jpg",
+      "caption": "Complete parcel-form example · packaging, Shipping Method, Modify Route, declared-value field and Submit",
+      "captionZh": "完整包裹表单示例 · 包装、Shipping Method、Modify Route、申报信息及 Submit",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-shipping-options.jpg",
+          "caption": "Complete parcel-form example · packaging, Shipping Method, Modify Route, declared-value field and Submit",
+          "captionZh": "完整包裹表单示例 · 包装、Shipping Method、Modify Route、申报信息及 Submit",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        }
+      ],
+      "fieldRows": [
+        [
+          "Outer Packing Method",
+          "Review the outer package and its charge.",
+          "外包装",
+          "核对包装方式和费用。"
+        ],
+        [
+          "Packing Details",
+          "Check each selected protection/removal service.",
+          "包装细节",
+          "逐项核对已选防护、去包装服务。"
+        ],
+        [
+          "Shipping Method / Modify Route",
+          "Compare eligible choices for this parcel, not an old screenshot quote.",
+          "线路/更改线路",
+          "比较本次包裹可用方案，不照抄旧截图报价。"
+        ],
+        [
+          "Parcel information",
+          "Use accurate goods descriptions, quantities and required values.",
+          "包裹信息",
+          "商品描述、数量和所需金额应与实际货物相符。"
+        ]
+      ]
+    },
+    {
+      "title": "Pay the international shipping amount",
+      "titleZh": "支付国际运费",
+      "where": "Parcel / Payment Pending or shipping payment step",
+      "whereZh": "Parcel / Payment Pending 或运费付款步骤",
+      "actions": [
+        "After the parcel form is ready, review the Check Details and Confirm screen if it appears. Recheck the shipping address and the listed packaging or removal choices.",
+        "Use Edit if anything is wrong. Only mark It’s Correct and continue with Submit after you personally confirm the details.",
+        "Follow the shipping-payment prompt or open the matching parcel under Payment Pending. Check the parcel number and the payable amount, then choose a currently available payment method.",
+        "Read whether the quoted charge is an estimate or deposit and how final packed size or weight may adjust it. Complete payment yourself, keep the confirmation and verify the parcel status before retrying."
+      ],
+      "actionsZh": [
+        "完成包裹表单后，如出现 Check Details and Confirm，先重新核对收件地址及列出的包装、去包装等选项。",
+        "发现错误使用 Edit 返回修改。只有本人确认无误后，才勾选 It’s Correct 并通过 Submit 继续。",
+        "按国际运费付款提示继续，或在 Payment Pending 找到对应包裹。核对包裹号、应付金额，再选择当前可用的付款方式。",
+        "读清费用是否为估算或预付，以及最终尺寸、重量如何影响调整。由本人完成付款并保留确认信息，重试前先核对包裹状态。"
+      ],
+      "check": "The picture is the parcel review before payment, not a successful-payment receipt. Product payment and international shipping payment remain separate stages.",
+      "checkZh": "图片展示的是付款前的包裹核对页，不是付款成功凭证。商品采购付款与国际运费付款仍是两个独立阶段。",
+      "image": "video-parcel-confirmation.jpg",
+      "caption": "Check Details and Confirm · address, packaging checks, It’s Correct, Edit and Submit; private details hidden",
+      "captionZh": "Check Details and Confirm · 地址、包装核对、It’s Correct、Edit 与 Submit；个人资料已遮挡",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1280,
+      "imageHeight": 652,
+      "visuals": [
+        {
+          "image": "video-parcel-confirmation.jpg",
+          "caption": "Check Details and Confirm · address, packaging checks, It’s Correct, Edit and Submit; private details hidden",
+          "captionZh": "Check Details and Confirm · 地址、包装核对、It’s Correct、Edit 与 Submit；个人资料已遮挡",
+          "imageWidth": 1280,
+          "imageHeight": 652
+        }
+      ]
+    },
+    {
+      "title": "Track delivery and check the parcel on arrival",
+      "titleZh": "追踪物流并在收货后核对",
+      "where": "User Center / Parcel / matching parcel record",
+      "whereZh": "User Center / Parcel / 对应包裹记录",
+      "actions": [
+        "Open Parcel and find the matching parcel number. Use the available status tabs, such as In transit or Received, to narrow the list.",
+        "Open that parcel’s logistics or detail action and read the latest tracking event. An item purchase date is not the parcel dispatch date.",
+        "If tracking needs attention, contact USFans with the parcel number and the specific missing update or delivery issue.",
+        "On arrival, check the outer packaging and contents. Keep clear photos and the packaging if something is missing or damaged, then use the relevant parcel support route."
+      ],
+      "actionsZh": [
+        "进入 Parcel，找到对应包裹编号；可使用 In transit、Received 等状态标签筛选。",
+        "打开该包裹的物流或详情入口，查看最新轨迹；商品采购日期并不等于包裹发出日期。",
+        "如果物流需要处理，向 USFans 提供包裹编号，并说明具体缺少哪段更新或遇到了什么配送问题。",
+        "收到后检查外包装和商品数量、状态。如有缺失或破损，保留清晰照片及包装，再通过该包裹的客服入口处理。"
+      ],
+      "check": "Received is a status filter, not a button that proves you have checked your goods. Handle any receipt confirmation only after inspection.",
+      "checkZh": "Received 是状态筛选，不代表你已检查完商品。应先核对实物，再处理需要你确认的收货操作。",
+      "image": "official-tracking.webp",
+      "caption": "USFans official tutorial screenshot · parcel list and tracking entry",
+      "captionZh": "USFans 官方教程截图 · 包裹列表与物流入口",
+      "example": null,
+      "exampleZh": null,
+      "imageWidth": 1920,
+      "imageHeight": 855,
+      "visuals": [
+        {
+          "image": "official-tracking.webp",
+          "caption": "USFans official tutorial screenshot · parcel list and tracking entry",
+          "captionZh": "USFans 官方教程截图 · 包裹列表与物流入口",
+          "imageWidth": 1920,
+          "imageHeight": 855
+        }
+      ]
+    }
+  ],
+  "revision": "2026-11-25-full-images-and-parcel-forms",
+  "illustrationNote": "Historical tutorial frames supplement live captures. Personal values are concealed without changing interface controls. Screenshots are shown in full, not cropped.",
+  "illustrationNoteZh": "实时截图辅以历史教程画面；仅遮挡个人资料，不改动界面控件。所有截图直接完整展示，不做局部裁切。"
+}

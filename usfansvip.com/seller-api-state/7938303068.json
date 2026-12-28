@@ -1,0 +1,1 @@
+{"weidian_id": "7938303068", "checked": "2026-12-26", "source_endpoint": "https://www.usfans.com/api/goods/info?channel=3&goodsId=7938303068&refresh=false&queryDelivery=false", "response_code": 90000, "status": "source_error", "error": "search risk error", "response_sha256": "88042706b0dd7e9d08819d44c974d262118222cceedeb4e974cf1fdea8554df0"}

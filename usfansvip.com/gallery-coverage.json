@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-26",
+  "catalogue_products": 6171,
+  "products_with_seller_gallery": 6164,
+  "products_with_style_photos": 6118,
+  "remaining_unverified_styles": 53,
+  "unique_seller_images": 151534,
+  "delivery": "Per-product manifests, local cache and allowlisted public-image caching Worker; max 3 gallery image requests per page; visible-area loading.",
+  "verification_limit": "All 6171 product/gallery manifest pairs validated; representative desktop and mobile browser checks passed. Remote images not exhaustively decoded: source-health bulk stopped on HTTP 429; one later same-source HEAD succeeded. Official live API stopped on search risk error.",
+  "qr_contact_audit": "not completed"
+}
