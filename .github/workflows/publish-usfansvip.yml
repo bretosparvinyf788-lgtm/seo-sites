@@ -1,0 +1,40 @@
+name: Publish USFans VIP
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-usfansvip-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_WENGXIANXIAN2 }}
+      CLOUDFLARE_ACCOUNT_ID: c37c7c3c0846d354bef5e1af0f292753
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: usfansvip.com
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify credential access to the existing project
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/usfansvip-com" \
+            | jq -e '.success == true and .result.name == "usfansvip-com" and any(.result.domains[]?; . == "usfansvip.com")' >/dev/null
+      - name: Build the production website
+        working-directory: usfansvip.com
+        run: |
+          sh build.sh
+          node --check dist/app.js
+      - name: Publish only USFans VIP
+        run: >-
+          npx --yes wrangler@4.177.0 pages deploy usfansvip.com/dist
+          --project-name=usfansvip-com --branch=main --commit-hash="$GITHUB_SHA"
