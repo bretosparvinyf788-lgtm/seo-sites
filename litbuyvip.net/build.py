@@ -39,3 +39,6 @@ stage.rename(out)
 print(f"Verified current release: {len(catalog)} products; {manifest['files']} files; {manifest['sha256']}")
 from locale_sitemaps import apply
 apply(out)
+
+from apply_media_repairs import apply as apply_media_repairs
+apply_media_repairs()
